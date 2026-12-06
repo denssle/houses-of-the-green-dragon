@@ -392,8 +392,11 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 		if (verfolge === undefined) return;
 		// **Der erste, der so heißt, und dann nur noch der.** Namen sind in dieser Welt
 		// nicht eindeutig (im Messlauf standen zwei Odilias nebeneinander); wer verfolgt
-		// wird, entscheidet sich beim ersten Treffer und bleibt dabei.
-		if (verfolgterId === undefined && eintrag.name === verfolge) verfolgterId = eintrag.npcId;
+		// wird, entscheidet sich beim ersten Treffer und bleibt dabei. **Oder die Kennung**
+		// (0.11.4): In Grünau trugen sechs Leute den Namen Odilia, und die Spur erwischte ein
+		// Kind statt der Hausbesitzerin, um die es ging.
+		if (verfolgterId === undefined && (eintrag.name === verfolge || eintrag.npcId === verfolge))
+			verfolgterId = eintrag.npcId;
 		if (eintrag.npcId !== verfolgterId) return;
 		verfolgt.push(
 			`  ${eintrag.tick}: ${eintrag.action}` +

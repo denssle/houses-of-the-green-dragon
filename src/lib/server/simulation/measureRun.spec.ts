@@ -36,7 +36,9 @@ const saat: number | undefined =
 /**
  * **`MEASURE_TRACE=Reimar`** schreibt das Leben eines Einzelnen Tick für Tick mit (5.88):
  * gewählte Handlung, Stufe, Fehlschlag und die rohen Schalter seines Zustands. Für die
- * Frage, die kein Aggregat beantwortet — warum tut *der* nichts.
+ * Frage, die kein Aggregat beantwortet — warum tut *der* nichts. Statt des Namens geht auch
+ * die Kennung des Charakters (0.11.4), denn Namen sind nicht eindeutig: In Grünau hießen
+ * sechs Leute Odilia.
  *
  * **`MEASURE_MONEY=400`** gibt jedem so viel in die Hand, auch jedem Zugezogenen. Ein
  * Werkzeug, um eine Sperre auszuschließen: Wenn niemand pachtet und niemand baut, ist die

@@ -5,6 +5,7 @@ import {
 	eatingThreshold,
 	type NpcState,
 	idleReason,
+	savingsGoal,
 	savingsTarget
 } from '$lib/game/npc.logic';
 import { PERSONALITY_AXES, type Personality } from '$lib/game/personality.logic';
@@ -744,6 +745,57 @@ describe('Was ein NPC tut', () => {
 			});
 
 			expect(decideNpcAction(mitWerkstatt)).toBe('HARVEST');
+		});
+	});
+
+	describe('erhalten, was steht (0.12.0)', () => {
+		// Norbert in Grünau, November 2026: Haus bei Zustand 1, sechsunddreißig Münzen, die
+		// Rücklage genau sechsunddreißig, achtundvierzig Punkte unbenutzt. Das Brett kostete
+		// sechs, und er hätte es erst über der Rücklage gekauft — auf die er nie kam.
+		const baufaellig = (mehr: Partial<NpcState> = {}): NpcState =>
+			zufrieden({
+				repairNeeded: true,
+				materialMissing: true,
+				materialPrice: 6,
+				money: 36,
+				tonicInStock: 0,
+				// Wie im Spiel (`npcService`): Herrichten kostet seit 5.78 Kraft und
+				// Bretter, keine Münze. Das Gerüst oben trägt noch die vierzig von davor.
+				repairCost: 0,
+				...mehr
+			});
+
+		it('spart auf das Brett, statt an der Rücklage stehen zu bleiben', () => {
+			expect(savingsTarget(baufaellig())).toBe(6);
+			expect(decideNpcAction(baufaellig())).toBe('WORK');
+		});
+
+		it('kauft es, sobald es über die Rücklage hinaus reicht', () => {
+			// Dieselbe Zahl wie das Sparziel: Sonst spart er auf etwas, das er nicht kauft.
+			expect(decideNpcAction(baufaellig({ money: 42 }))).toBe('BUY_MATERIAL');
+		});
+
+		it('richtet her, wenn das Brett da ist — ohne weiteres Sparziel', () => {
+			const mitBrett = baufaellig({ materialMissing: false });
+
+			expect(savingsTarget(mitBrett)).toBeNull();
+			expect(decideNpcAction(mitBrett)).toBe('RENOVATE');
+		});
+
+		it('spart nicht, wenn das Material nirgends zu haben ist', () => {
+			// Ein Ziel ohne Preis ist keins — dieselbe Regel wie beim Baumaterial (Punkt 63).
+			expect(savingsTarget(baufaellig({ materialPrice: null }))).toBeNull();
+		});
+
+		it('geht dem Anbau vor', () => {
+			const engUndBaufaellig = baufaellig({
+				homeHasRoom: false,
+				homeUpgradePrice: 150,
+				upgradeMaterialMissing: true,
+				upgradeMaterialPrice: 24
+			});
+
+			expect(savingsGoal(engUndBaufaellig)?.art).toBe('Material für die Reparatur');
 		});
 	});
 

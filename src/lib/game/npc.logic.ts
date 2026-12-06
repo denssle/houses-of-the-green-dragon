@@ -314,6 +314,23 @@ export function savingsGoal(state: NpcState): SavingsGoal | null {
 		if (state.materialPrice !== null) return ziel('Baumaterial fürs Haus', state.materialPrice);
 	}
 
+	// **Was steht, wird erhalten — und darauf wird gespart** (0.12.0). Bis hierher fehlte
+	// die Reparatur in dieser Liste, und Sparen und Handeln liefen genau so auseinander, wie
+	// es die Fälle oben beschreiben: Ein Verheirateter mit eigenem Haus hatte kein Ziel,
+	// arbeitete bis zur Rücklage und hörte auf. Das Brett für die Reparatur kauft er aber
+	// erst, wenn es **über** die Rücklage hinaus bezahlbar ist (`sicherheit`). Er kam nie
+	// hin. In Grünau standen im November 15 von 36 Erwachsenen auf die Münze genau an ihrer
+	// Rücklage, mit vollem Kraftvorrat, und binnen 80 Ticks verfielen fünf Wohnhäuser, zwei
+	// Bäckereien und eine Mühle — fast alle von Leuten, die das Brett nicht zahlen konnten.
+	//
+	// **Vor dem Anbau und der Werkstatt:** Erhalten geht vor Erweitern. Wer sein Haus
+	// verliert, braucht keinen Anbau mehr. Der Preis ist derselbe, mit dem `sicherheit`
+	// kauft — ein Brett für einen Anlauf, nicht das Holz für das ganze Haus (5.78).
+	if (state.repairNeeded && state.materialMissing) {
+		const reparatur = ziel('Material für die Reparatur', state.materialPrice);
+		if (reparatur) return reparatur;
+	}
+
 	// **Und ein volles Haus spart auf den Anbau** (5.30). Dieselbe Bedingung wie in
 	// `eigenesDach`: Laufen Sparen und Handeln auseinander, spart einer auf etwas, das er
 	// nie tut.

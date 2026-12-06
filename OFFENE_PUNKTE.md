@@ -53,7 +53,7 @@ offenen, nach Nummer sortiert.
 | 90  | Die NPC-Entscheidung hat kein Gedächtnis — **zuerst das Verkaufsgedächtnis**                       | —                          | entschieden |
 | 91  | Der Takt ist nicht atomar — **NPC-Ausnahmen behoben (5.73)**; Tick-Vermerk offen                   | —                          | teilweise   |
 | 92  | Der Verwalter arbeitet ohne Ende — **Lohngrenze gebaut mit 0.6.2**, Monokultur offen               | —                          | teilweise   |
-| 98  | Renoviert wird fast nie — und ein Brand kann die Stadt ihr einziges Handwerk kosten                | —                          | Befund      |
+| 98  | Renoviert wird fast nie — **Sparziel gebaut mit 0.11.4**; Ersetzbarkeit nach Brand offen           | —                          | teilweise   |
 | 114 | Der Zuzug fragt nach Gebäuden, nicht nach Bedarf                                                   | 115                        | Befund      |
 | 115 | Wer nichts absetzt, sattelt nicht um — **5.98 und 5.99 gebaut, Schritt 4 offen**                   | 117                        | teilweise   |
 | 117 | Wer Grund hat, soll ihn nutzen — oder dafür zahlen                                                 | —                          | Entwurf     |
@@ -66,6 +66,7 @@ offenen, nach Nummer sortiert.
 | 125 | Familien ziehen zu — **gebaut mit 0.9.0**; jetzt fehlen ledige Männer                              | —                          | teilweise   |
 | 126 | Zufriedenheit am Charakter — Grundlage für Amt, Wahl, Kündigen und Wegzug                          | 122                        | Entwurf     |
 | 127 | Wegziehen: wer lange unzufrieden ist, verlässt die Stadt — Haus, Grund und Familie                 | 126                        | Entwurf     |
+| 128 | Ausbaumaterial für 9.000 Münzen in 300 Ticks, aber nur 4 Ausbauten — wo bleibt es?                 | —                          | Befund      |
 
 ## Die Bauordnung
 
@@ -2003,6 +2004,36 @@ mit Bretter am Markt auch reparieren, ist offen: Mehrere haben keine Münze.
 jetzt da sind. Die Frage dahinter (brennt das Handwerk ab, oder entsteht es nie?) gehört zu
 Punkt 103 und wird am nächsten vollen Lauf entschieden, nicht hier.
 
+**Befund vom 30.11.2026 in Grünau, behoben mit 0.11.4: Wer arm ist, kommt an das Brett nie
+heran.** Binnen 80 Ticks (7322–7404) verfielen fünf Wohnhäuser, zwei Bäckereien und eine
+Mühle, alle von lebenden Besitzern. Die Ursache stand in `savingsGoal`: Die Reparatur fehlte
+dort. Ein Verheirateter mit eigenem Haus hatte damit kein Sparziel, arbeitete bis zur
+Rücklage und hörte auf. Das Brett kauft `sicherheit` aber erst, wenn es **über** die Rücklage
+hinaus bezahlbar ist. Norbert stand mit 36 Münzen bei 36 Rücklage, das Brett kostete 6,
+sein Haus bei Zustand 1; 15 von 36 Erwachsenen standen auf ±2 Münzen an ihrer Rücklage. Damit
+ist die offene Frage vom 07.11. beantwortet: Bretter waren am Markt, es fehlte das Geld.
+
+Seit 0.11.4 spart, wer ein baufälliges Gebäude hat, auf das Material für **einen** Anlauf,
+vor Anbau und Werkstatt. **Gemessen am 06.12.2026** aus der Sicherung desselben Tages (Tick
+~7550), 300 Ticks, Saaten 1 und 2, vorher gegen nachher:
+
+- **Odilia** (Haus bei 45, 41 Münzen, Rücklage 40, kein Brett), mit `MEASURE_TRACE` verfolgt:
+  vorher 150 Ticks untätig („zufrieden"), kein Kauf, keine Reparatur, das Haus fällt auf 30.
+  Nachher zwei Schichten über die Rücklage, Brett gekauft, bei Tick 7557 repariert.
+- Das neue Sparziel trugen 5 bzw. 6 Leute (66 bzw. 41 Fälle).
+- **Ruinen 0 in allen vier Läufen — ohne Aussage, und zwar weil keine möglich war:** Das
+  schlechteste private Gebäude stand in der Sicherung bei 45, und 300 Ticks Verfall sind
+  30 Punkte. Einstürzen konnte in diesem Fenster nichts, mit oder ohne Fix.
+- `RENOVATE` insgesamt 195 → 188 und 189 → 161 — **kein Gegenbeleg**, aus zwei Gründen: Die
+  Zahl zählt die Arbeit am eigenen Rohbau mit, und zwei Läufe gehen nach der ersten anders
+  getroffenen Entscheidung auseinander. Bei Saat 2 brannte es nachher zweimal, vorher nie,
+  und Brände hängen nicht an der Reparatur. Den Unterschied zeigt die Einzelspur, nicht die
+  Summe.
+
+Für einen Lauf, in dem auch die Ruinen etwas sagen, braucht es mindestens 500 Ticks aus
+derselben Sicherung. Ein Tick der Grünau-Welt kostet rund sechs Sekunden; 1000 Ticks
+passen allein nicht in die zwei Stunden, die der Messlauf hat.
+
 ### 122. Die Hungersnot von Grünau — behoben mit 0.11.0, der Zehnt springt noch
 
 **Nicht zu verwechseln mit Punkt 100** (`ERLEDIGTE_PUNKTE.md`), „Die Stadt verhungert an ihrer
@@ -2443,3 +2474,16 @@ geführte zieht sie an. Damit hinge auch der Zuzug nicht mehr allein an Gebäude
 **Zu entscheiden:** Was mit Haus, Grund und Werkstatt geschieht (Verkauf, Heimfall, Erbe wie
 beim Tod?), wer mitgeht (Ehepartner, Kinder, Mündel), was Bindung ausmacht (Familie, Grund,
 Amt halten fest) und ob Weggezogene zurückkehren können.
+
+### 128. Ausbaumaterial wird gekauft, aber kaum verbaut
+
+**Befund vom 06.12.2026**, nebenbei beim Messen für 0.11.4 (aus der Sicherung vom selben Tag,
+300 Ticks, Saat 1): `BUY_UPGRADE_MATERIAL` 957-mal, im Kassenbuch −9.036 Münzen, dazu nur
+**4** `UPGRADE_HOME` und kein einziges `UPGRADE_WORKSHOP`. Mit dem Fix aus 0.11.4 fast
+gleich (980, −9.576, 4), der Befund bestand also schon vorher. Im 20-Tick-Probelauf waren
+es 102 Käufe.
+
+**Offen ist, wohin das Material geht.** Möglich: Es wird für einen Ausbau gekauft, der dann
+an etwas anderem scheitert, und die Kammer läuft voll. Oder es geht als Reparaturholz oder
+im Verkauf wieder weg, und gekauft wird von vorn. Erster Schritt: `MEASURE_TRACE` auf
+einen der Käufer, Kammer und Ausbau-Schalter Tick für Tick ansehen.
