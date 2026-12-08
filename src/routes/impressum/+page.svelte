@@ -21,12 +21,14 @@
 
 <h2>Impressum</h2>
 
+<!-- Bewusst ohne Postanschrift: Das Spiel ist ein privates Testprojekt ohne
+     Gewinnabsicht und ohne Kundschaft, also kein geschäftsmäßiger Dienst nach § 5 DDG.
+     Bekommt es echte Spielende, gehört eine ladungsfähige Anschrift wieder hierher –
+     dann über eine c/o-Adresse, nicht die Wohnung. (Wie bei Festival, v0.7.81.) -->
 <section>
-	<h3>Angaben gemäß § 5 DDG</h3>
+	<h3>Wer dahintersteckt</h3>
 	<address>
 		Dominik Hellweg<br />
-		Preinstraße 116<br />
-		44265 Dortmund<br />
 		E-Mail:
 		{#if mailAddress}
 			<a href="mailto:{mailAddress}" class="link">{mailAddress}</a>
@@ -34,7 +36,6 @@
 			<span>{mailUser} (at) {mailHost}</span>
 		{/if}
 	</address>
-	<p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Dominik Hellweg (Anschrift wie oben).</p>
 </section>
 
 <section>
@@ -44,6 +45,12 @@
 		keine Werbung und keine Weitergabe von Daten zu Werbezwecken. Was gespeichert wird, steht in der
 		<a href="{base}/datenschutz" class="link">Datenschutzerklärung</a>; was im Spiel gilt, in den
 		<a href="{base}/regeln" class="link">Spielregeln</a>.
+	</p>
+	<p>
+		Noch ist das Haus eher eine Baustelle als eine Burg: Das Spiel ist im Werden, Regeln ändern
+		sich, und gelegentlich bricht eine Dynastie aus Gründen zusammen, die nichts mit Erbfolge zu tun
+		haben. Wer trotzdem mitspielen, mitdenken oder einfach Hallo sagen möchte, schreibt mir am
+		besten eine E-Mail an die Adresse oben – ich freue mich über jede Nachricht.
 	</p>
 </section>
 

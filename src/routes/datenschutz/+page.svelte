@@ -20,7 +20,7 @@
 	<h3>Verantwortlicher</h3>
 	<p>
 		Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Seite ist Dominik
-		Hellweg. Anschrift und Kontaktmöglichkeit stehen im
+		Hellweg, erreichbar per E-Mail an die Adresse im
 		<a href="{base}/impressum" class="link">Impressum</a>.
 	</p>
 	<p>
