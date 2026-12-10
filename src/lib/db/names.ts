@@ -112,22 +112,56 @@ export const NEUGEBORENE = {
  * Fremde von irgendwoher, und genau so entstanden Herkunftsnamen. Nebenbei erkennt man
  * einen Zugezogenen dadurch am Namen, und die Chronik erzählt von selbst, wer wann kam.
  *
+ * **Verdreifacht mit 0.11.7**, von 14 auf 42 Orte. Mit 14 gab es in Grünau vier
+ * lebende Dynastien „von Nesselberg“, die nichts miteinander zu tun hatten — als wäre halb
+ * Nesselberg ausgewandert. Gleiche Herkunft unter Fremden bleibt möglich und ist realistisch,
+ * nur nicht mehr so häufig. Neue Orte sollen sich nicht bloß in der Endung von einem alten
+ * unterscheiden.
+ *
  * Die Orte gibt es in dieser Welt nicht — sie liegen hinter dem Rand der Karte. Sobald es
  * eine zweite Stadt gibt (Punkt 31), sollten hier deren Namen stehen.
  */
 export const HERKUNFT = [
 	'von Ahlen',
+	'von Altenrode',
 	'von Bergheim',
+	'von Birkenfeld',
+	'von Brachfeld',
+	'von Brunnhausen',
+	'von Buchenau',
 	'von Dornbach',
+	'von Eichstedt',
 	'von Elmstein',
+	'von Erlenbruch',
 	'von Falkenau',
+	'von Fichtenhain',
+	'von Gernrode',
+	'von Grafenwald',
 	'von Hagen',
+	'von Hirschberg',
+	'von Holzhausen',
+	'von Kaltenborn',
 	'von Kirchdorf',
+	'von Kranichfeld',
+	'von Lauterstein',
 	'von Lindau',
 	'von Moorbach',
+	'von Mühlhausen',
 	'von Nesselberg',
+	'von Ochsenfurt',
+	'von Quellingen',
+	'von Reichenbach',
 	'von Rodach',
+	'von Rosenthal',
+	'von Schwarzach',
+	'von Sonnenwinkel',
 	'von Steinfurt',
 	'von Talheim',
-	'von Wehrbach'
+	'von Tannberg',
+	'von Uhlstedt',
+	'von Waldeck',
+	'von Wehrbach',
+	'von Weidenhof',
+	'von Wolfsgrund',
+	'von Zeil'
 ] as const;
