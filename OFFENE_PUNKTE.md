@@ -10,8 +10,9 @@ sinnvoll gebaut werden kann. Ein Strich heißt: Er steht für sich und kann jede
 
 **Erledigtes steht in `ERLEDIGTE_PUNKTE.md`** — mit seinem vollen Abschnitt, denn Code und
 Text verweisen weiter auf „Punkt 63" und Co., und die Messungen darin sind der Grund für
-vieles, was heute im Code steht. Die Nummern bleiben, wo sie sind; hier stehen nur die
-offenen, nach Nummer sortiert.
+vieles, was heute im Code steht. Die Nummern bleiben, wo sie sind. Hier stehen nur die
+offenen: **in der Tabelle nach Nummer, darunter nach den Strängen der Bauordnung** (seit dem
+10.12.2026; vorher in der Reihenfolge, in der sie dazukamen).
 
 | #   | Punkt                                                                                              | Baut auf                   | Art         |
 | --- | -------------------------------------------------------------------------------------------------- | -------------------------- | ----------- |
@@ -24,7 +25,7 @@ offenen, nach Nummer sortiert.
 | 20  | Verschleiß von Gegenständen — **entschieden: am Gebrauch, Ausrüstung einzeln**                     | 77                         | entschieden |
 | 23  | Räuber als Beruf: Bande, Überfälle, Einbrüche — **Überfälle brauchen einen Täter**                 | 6, 44, 47                  | Entwurf     |
 | 24  | NPC-Eltern und die Schule: wer sein Kind hinschickt                                                | 45                         | Entwurf     |
-| 30  | Was NPCs noch nicht tun: Wohnhäuser, Anstellungen, Ausbau, Renovierung                             | laufend                    | Entwurf     |
+| 30  | Was NPCs noch nicht tun — **bis auf die Schule (24) alles gebaut**                                 | laufend                    | Entwurf     |
 | 31  | Die Karte als Sechseckraster — Umbau von `regionLink` auf Lagen                                    | —                          | Entwurf     |
 | 32  | Die Ämter — **Zuschnitt entschieden**: zwei Wahlen, drei Ernennungen                               | —                          | entschieden |
 | 33  | Lohn: Aushang und Verhandlung — Entlassen gebaut mit 5.31, Frist und Abfindung offen               | 90                         | Entwurf     |
@@ -66,18 +67,18 @@ offenen, nach Nummer sortiert.
 | 125 | Familien ziehen zu — **gebaut mit 0.9.0**; jetzt fehlen ledige Männer                              | —                          | teilweise   |
 | 126 | Zufriedenheit am Charakter — Grundlage für Amt, Wahl, Kündigen und Wegzug                          | 122                        | Entwurf     |
 | 127 | Wegziehen: wer lange unzufrieden ist, verlässt die Stadt — Haus, Grund und Familie                 | 126                        | Entwurf     |
-| 128 | Ausbaumaterial gekauft und wieder verkauft — **behoben mit 0.11.8**                                | —                          | erledigt    |
 
 ## Die Bauordnung
 
-Stand 11.10.2026. Keine Phasen, sondern **Stränge**: Innerhalb eines Strangs baut jeder Schritt auf
+Stand 11.10.2026, aufgeräumt am 10.12.2026. Keine Phasen, sondern **Stränge**: Innerhalb eines Strangs baut jeder Schritt auf
 dem davor auf, zwischen den Strängen gibt es kaum Abhängigkeiten. Welcher Strang drankommt,
 ist eine Frage der Lust und nicht der Reihenfolge.
 
 **Jederzeit, für sich** — klein, keine Voraussetzung, gut für einen Abend:
-122 (Armenspeisung gegen die hortende Kasse), 121 (Geburten bei Saat 86), 92 (Rest: immer dasselbe
-Handwerk), 91 (Tick-Vermerk), 98, 61, 64 (Seiten je Gebäude). Erledigt am
-07.11.2026: 87, 88, 94, 105; am 08.11.2026: 101.
+121 (Geburten bei Saat 86), 92 (Rest: immer dasselbe Handwerk), 91 (Tick-Vermerk), 61 (Ledige
+bauen nie), 64 (Seiten je Gebäude). Erledigt am 07.11.2026: 87, 88, 94, 105; am 08.11.2026:
+101; am 10.12.2026: 128. Die Armenspeisung (122, mit 0.11.0) und das Sparziel für Reparaturen
+(98, mit 0.11.4) sind gebaut; was von beiden bleibt, steht unter den Befunden.
 
 **Handwerk:** **34 + 45** (Meisterpflicht und Lehre, ein Schritt) → 46 (Zünfte) — und
 89 (ein Betrieb je Handwerk) hängt an 34. Daneben 24 (Schule), weil Lehre und Schule sich
@@ -88,6 +89,9 @@ die Aktionspunkte eines Kindes teilen.
 
 **Umsatteln und Zuzug:** **117** (Grund nutzen oder zahlen) → 115 Schritt 4 → 114 (Zuzug nach
 Bedarf) und 70 (Handwerke lernen, die es noch nicht gibt).
+
+**Zufriedenheit:** **126** (Zufriedenheit am Charakter) → 127 (Wegziehen). 126 ist zugleich die
+Grundlage für Amt, Wahl und Kündigen — und die Gegenbewegung zum Zuzug, die bisher fehlt.
 
 **Recht und Schuld:** **32** (Ämter, Richter zuerst) → 44 (Schuldturm) — und unabhängig davon
 **118** (Verträge). Beide zusammen tragen 43 (Geldverleih); 118 allein trägt 35 (Bauherr).
@@ -112,91 +116,714 @@ Bedingung jedes Schritts, kein eigener), 12 (öffentliche Gebäude wachsen mit),
 **Was am meisten freischaltet:** 118 (Verträge) trägt drei Punkte, 32 und 47 je zwei, 90 zwei,
 31 die ganze größere Welt. Wer einen Strang öffnen will, fängt dort an.
 
-#### Noch zu erfassen:
+## Klein und für sich
 
-_(Die Notizen vom 22.08.2026 sind als Punkte 78 bis 83 erfasst.)_
+Keine Voraussetzung, kein Strang — gut für einen Abend, wenn auch selten so klein, wie
+es klingt (Stand 10.12.2026: 91 und 61 brauchen erst eine Entscheidung).
 
-## Leib, Kampf und Stadtbild
+### 91. Der Takt ist nicht atomar — erste Hälfte behoben (5.73)
 
-### 5. Krankheiten
+**Befund vom 23.08.2026.** `schlagen()` stellt zuerst die Weltuhr (`advanceWorld` schreibt
+`currentTick` und `lastTickAt`), und **danach** handelt die Stadt. Alles Weitere ergibt sich
+aus `lastTickAt` — also kommt eine angefangene Stunde nie wieder.
 
-Beides soll es geben — Krankheit als Folge von Not, Seuche oder Alter. Zu entwerfen:
-Ansteckung, Verlauf, Heilung (Kräuter als Ware? Ein Bader als Beruf?), Auswirkung auf
-Aktionspunkte und Sterberisiko. Berührt die Ereignisse aus 4.8 (Seuchenzug) und den
-Brunnen als öffentliches Gebäude.
+**Zwei Wege, auf denen eine Stunde halb stattfindet:**
 
-### 6. Kämpfe und Verletzungen
+- **Der Prozess endet mitten in `actForNpcs`** (Absturz, Deploy zur vollen Stunde). Die
+  vordere Hälfte der Einwohner hat gehandelt, die hintere nicht. Wegen Punkt 88 trifft es
+  reproduzierbar dieselben Leute.
+- **Ein einzelner NPC wirft.** `ausfuehren` hatte keinen eigenen Schutz; die Ausnahme lief
+  bis in das `try` von `schlagen()`. Der Rest der Schleife fiel aus — und mit ihm
+  **alles, was danach steht**: Zuzug, Wahl, Amtshandlungen, Versteigerungen, Grundsteuer,
+  Sold, Unglück und das Sterben. Ein kaputter Datensatz legte also nicht einen Einwohner
+  still, sondern die ganze Stunde, und im Log stand eine Zeile.
 
-Feindliche Interaktion soll körperliche Folgen haben, nicht nur Beziehungswerte
-verschieben. Zu entwerfen: Wer darf wen angreifen, was schützt (Wachen, Mauern, Stand?),
-was kostet es an Aktionspunkten und Ansehen, und wie verhindert man, dass Stärkere
-Schwächere beliebig zurichten — gerade Neulinge. Am Rand hängt daran auch, ob Mord ein
-Weg ist, an ein Erbe oder ein Amt zu kommen.
+**Der zweite ist behoben (5.73).** `actForNpcs` fängt je Einwohner: Der Fehlschlag wird
+unter `UNKNOWN/EXCEPTION` gebucht — dort, wo der Ticker ohnehin warnt — und mit der Kennung
+des Betroffenen protokolliert. Ein stillschweigend gefangener Fehler wäre schlimmer als der
+Absturz, weil ihn niemand fände.
 
-**Die Auflösung steht inzwischen fest:** über die Fertigkeit **Kämpfen** (siehe
-`KONZEPT.md`, Abschnitt 7). Damit ist geklärt, _womit_ gekämpft wird — nicht aber, was
-dabei herauskommt. Offen bleiben die Anlässe (Überfall auf einen Transport, Raub, Streit
-mit der Konkurrenz, Dienst in der Stadtwache), der Ausgang bei ungleichen Stufen und
-die Frage, ob ein Kampf tödlich enden kann. Letzteres hängt unmittelbar an 4.2: Ein Tod
-durch Gewalt läuft durch dieselbe Erbfolge wie der Tod durch Alter, und damit wäre Mord
-tatsächlich ein Weg an ein Erbe.
+**Nicht als `IDLE` gebucht**, und das ist die Überlegung dahinter: Das läge nahe, verletzte
+aber die Zusicherung, dass zu jedem Müßiggang ein Grund gehört — und die Gründe in
+`IDLE_REASONS` sind Entscheidungen über ein Leben, kein Unfall im Code. Wer abstürzt, hat
+nichts gewählt und steht deshalb in keiner Handlungszählung.
 
-Wichtig für den Zuschnitt: Der Raub braucht Ware, die unterwegs ist — also `shipment`
-aus 4.9 oder wenigstens den Transport innerhalb einer Region. Ohne das gibt es nichts zu
-überfallen.
+**Wie das geprüft wird, ist der interessante Teil.** Ein kaputter Charakter lässt sich
+nicht herstellen: `RegionId` darf nicht `null` sein, und ein Verweis ins Leere bricht am
+Fremdschlüssel — die Datenbank ist strenger als der Code. Gemockt wird in diesem Projekt
+nirgends. Also nimmt `actForNpcs` den Schritt als Parameter, wie `reapTheDead` den Würfel,
+und der Test lässt genau einen Einwohner werfen. Belegt ist beides: Mit der Naht, aber ohne
+den `catch` fliegt die Ausnahme aus `actForNpcs` heraus und reißt den Lauf mit; mit ihm
+handeln alle übrigen weiter.
 
-_Fertig, wenn:_ Ein Überfall geht aus, ohne dass jemand die Regeln kennen muss, um ihn zu überleben. (aus dem alten Phasenplan)
+**Offen bleibt die erste Hälfte:** ein Vermerk, bis wohin ein Tick abgearbeitet ist. Das
+ist die Voraussetzung dafür, den Takt später aus einem Cron gegen einen geschützten
+Endpunkt zu rufen — was in `ticker.ts` ohnehin als der robustere Weg vermerkt ist.
 
-### 7. Verhaltensregeln der NPCs
+### 92. Der Verwalter arbeitet ohne Ende
 
-**Zum großen Teil erledigt (Phase 4.6b).** NPCs essen, arbeiten, ziehen unter ein Dach
-und werben — entschieden aus den Persönlichkeitsachsen, nicht aus einer Regel je Lage.
-Die Kadenz ist entschieden: **so oft wie Spielercharaktere**, also über dasselbe
-Aktionsbudget gedrosselt. Ein eigener Test lässt die Welt fünf Spieljahre ohne Spieler
-laufen.
+**Befund vom 23.08.2026.** `decideCaretakerAction` lässt für abwesende Spieler nur die
+erhaltenden Handlungen zu und schickt alles andere zur Arbeit:
 
-Offen bleiben die Gewichte der übrigen drei Achsen — **Mut**, **Ehrgeiz** und
-**Verträglichkeit** tragen noch keine Handlung. Sie bekommen sie mit den Systemen, zu
-denen sie gehören: Kampf und Wachdienst (Punkt 6), Kandidatur und Ämter (4.7), Fehde und
-Nachgeben (4.7). Dazu kommen die Handlungen, die es noch nicht gibt: einkaufen, was nicht
-Nahrung ist, renovieren, ausbauen, ein Grundstück kaufen, sich anstellen lassen.
+```ts
+if (state.workAvailable && state.actionPoints > 0) return 'WORK';
+```
 
-Und die indirekten Befehle an eigene Geschwister-NPCs (anstellen, verheiraten, ins Amt
-schicken) fehlen weiterhin — sie brauchen Anstellung (4.6c) und Ämter (4.7).
+Die Begründung ist gut (Zeit, die am Deckel verfällt, ist ohnehin verloren). Zwei Folgen
+sind es nicht:
 
-### 12. Weitere öffentliche Gebäude, ihr Ausbau und ihre Wirkung
+- **Wer wegbleibt, kommt reicher zurück.** Ein Anwesender gibt Punkte für Werben, Bauen,
+  Herstellen und Ausbauen aus; der Verwalter darf nichts davon und verdingt sich stattdessen
+  jede Stunde. Abwesenheit ist damit die ertragreichste Spielweise — das Gegenteil dessen,
+  was 5.5 wollte.
+- **Er übt immer dasselbe.** Die Lohnarbeit ist seit 5.26 `REPAIR_FOR_HIRE`, und die übt
+  `CONSTRUCTION` — jede Schicht, ein Leben lang. Punkt 70 beschreibt dieselbe Monokultur
+  noch mit `SMITHING`; das stammt aus der Zeit der städtischen Schmiede und ist dort seit
+  dem 10.12.2026 richtiggestellt: Der Befund gilt weiter, nur heißt das Handwerk inzwischen anders.
 
-**Entschieden (Phase 4.7c):** Öffentliche Gebäude verfallen wie private — der Zustand
-senkt den Ertrag, die Unterkunft nimmt weniger Leute auf. Einstürzen können sie nicht:
-Ein Rathaus, das zusammenfällt, nähme der Stadt die Wahl, und neu bauen kann es niemand.
-Der Bürgermeister richtet sie aus der Stadtkasse her; ein NPC im Amt tut das von selbst,
-sobald ein Bau unter die halbe Güte fällt.
+**Zu entscheiden ist, wie viel ein Verwalter verdienen darf.** Denkbar: gar keine
+Lohnarbeit über das hinaus, was Essen und Instandhaltung kosten; oder ein Anteil der
+Punkte, der ungenutzt verfällt. „Erhalten ja, entscheiden nein" ist der richtige Satz — er
+sollte nur auch für den Geldbeutel gelten.
 
-**Entschieden (4.7e, noch nicht gebaut):** Von jeder Art darf es **mehrere** geben. Die
-Begrenzung auf eins war eine Startannahme: Ein Rathaus je Stadt ist richtig, eine einzige
-Unterkunft nicht. Wächst die Bevölkerung, braucht sie mehr Dach. Einmalig bleiben nur die
-Bauten, die die Stadt als Ganzes betreffen — Rathaus, Marktplatz, Mauer. Die Grenze ist
-damit nicht mehr das Limit, sondern die Knappheit: Bauland, Kasse und der Unterhalt, denn
-drei Unterkünfte sind drei Bauten, die verfallen.
+**Entschieden am 11.10.2026:** Ein Verwalter arbeitet für Lohn nur so weit, wie Essen und
+Instandhaltung es verlangen — dann ruht er. „Erhalten ja, entscheiden nein" gilt auch für den
+Geldbeutel: Wer zurückkommt, findet sein Haus und seinen Hunger versorgt, aber keinen Schatz.
+**Umgesetzt mit 0.6.2** in `decideCaretakerAction`: Lohnarbeit nur, solange das Geld unter
+`caretakerNeed` liegt — Rücklage plus, wenn das Haus verfällt und Material fehlt, dessen
+Preis (das Herrichten selbst kostet seit 5.78 keine Münze). Auch die Arbeit, die die
+Hierarchie selbst vorschlägt, fällt darunter: Sparen auf ein Grundstück oder ein Haus ist
+ein Vorhaben, und das fasst der Spieler. Fällt der Tagelohn weg, fragt der Verwalter die
+Hierarchie ein zweites Mal ohne ihn — so kommt er zum Renovieren, das sonst hinter dem
+Sparen stand. Ungemessen: wie oft Verwalter in der laufenden Welt überhaupt greifen.
 
-Offen bleibt der **Katalog**: Welche Bauten gibt es noch, was kosten sie, was bewirken
-sie? Brunnen und Schule konkurrieren mit Wohnhäusern um knappes Bauland (eine echte
-politische Abwägung), eine Stadtmauer umschließt dagegen die ganze Region und braucht
-deshalb eine eigene Regel. Und ihr **Ausbau**: Bisher hat das Wachhaus eine Stufe und
-damit eine Stelle — wer eine größere Wache will, müsste ausbauen können, und das kann
-heute nur ein privater Eigentümer. Ausbauen oder ein zweites danebenstellen sind zwei
-Wege zum selben Ziel; vermutlich braucht es nur einen.
+**Erweitert mit 0.7.1:** Der Verwalter verkauft, was im Betrieb liegt, zum Katalogpreis. Er
+stellt nichts her und bedient keinen Marktstand. Anlass war Grünau am 07.11.2026: Die einzige
+Zimmerei gehörte `testt`, der seit Tick 5650 fort war, und ihre 56 Bretter kamen nie an den
+Markt. Damit stand auch die Instandsetzung still (Punkt 98). Erledigt ist die Frage damit
+nicht: Was der Verwalter verkauft, wird nicht nachproduziert. Ist das Lager leer, fehlt die
+Zimmerei wieder, solange der Spieler fort bleibt.
 
-**Die Kirche gehört ausdrücklich nicht dazu** (Punkt 39): Sie ist ein privater Betrieb, der
-von Gottesdiensten, Hochzeiten und Begräbnissen lebt, kein Bau aus der Stadtkasse. Der
-**Friedhof** dagegen schon — der Ort gehört der Stadt, die Feier der Kirche.
+**Offen bleibt die zweite Hälfte** (immer dasselbe Handwerk).
 
-Der Prüfstein ist derselbe wie bei Waren und Fertigkeiten: **Wo wirkt der Bau?** Ein
-Brunnen gegen Seuchen setzt Punkt 5 voraus; eine Mauer gegen Räuber und ein Löschteich
-gegen Brände hätten seit 4.8 dagegen sofort eine Wirkung — die Unglücke sind da, nur
-fehlt bisher jeder Bau, der gegen sie hilft. Die Wache ist der einzige.
+### 61. Wer ledig ist, baut nie etwas
 
-## Die Ämter
+Bei der Arbeit an 55 aufgefallen und bewusst stehen gelassen: In der Bedürfnishierarchie
+steht **Zugehörigkeit vor Entfaltung**. Ein Lediger, für den es jemanden zu umwerben gibt,
+wirbt deshalb in jeder Runde, in der er Aktionspunkte hat — und kommt nie zu der Stufe, auf
+der Grundstücke gekauft und Werkstätten gebaut werden.
+
+Solange jeder irgendwann heiratet, ist das folgenlos. Sobald Partner knapp sind — mehr
+Männer als Frauen, eine Stadt mit wenigen Erwachsenen —, wirbt ein Teil der Bevölkerung
+lebenslang und tut sonst nichts.
+
+Die Rangfolge selbst ist richtig und soll bleiben. Was fehlt, ist eine Grenze: **Werben,
+solange es Aussicht hat.** Denkbar ist, nach einigen erfolglosen Versuchen bei derselben
+Person weiterzuziehen oder das Werben zu beenden, wenn die Zuneigung schon hoch genug wäre
+und es nur an der Gegenseite hängt. Zu klären, wenn die Zuneigung mehr Zustände kennt als
+heute.
+
+### 64. Jedes Gebäude und jede Pachtfläche braucht eine eigene Seite
+
+Zurzeit ist ein Gebäude eine Zeile in einer Liste, und eine gepachtete Fläche steht als
+„deine Pacht" im Umland. Was daran hängt — Zustand, Angestellte, Lohn, Bestand, Erträge,
+wer es errichtet hat und wann — ist entweder gar nicht zu sehen oder über mehrere Seiten
+verteilt.
+
+**Ein Gebäude ist ein Ding mit Geschichte, keine Zeile.** Es soll eine eigene Übersicht
+bekommen, erreichbar aus jeder Liste, in der es vorkommt — private Bauten, öffentliche
+Bauten und die genutzten Abbauflächen gleichermaßen. Für öffentliche Bauten schließt das
+an Punkt 12 an, für die Flächen an den Pachtvertrag.
+
+Offen ist der Zuschnitt: Was steht auf so einer Seite, was davon sieht nur der Besitzer,
+und was ist für jeden Einwohner sichtbar. Die Chronik ist der Maßstab — sie zeigt, dass
+öffentlich Sichtbares dem Spiel guttut.
+
+### 121. Weniger Geburten bei Saat 86 — Zufall oder Mechanismus?
+
+**Befund vom 11.10.2026**, beim Messlauf zu 0.5.111 (Punkt 116, siehe `ERLEDIGTE_PUNKTE.md`).
+Dieselbe Stadt, je 2000 Ticks:
+
+| Saat 86         | vorher | nur Vorrat 3 | Vorrat 3 + Signal |
+| --------------- | -----: | -----------: | ----------------: |
+| Lebende am Ende |     58 |           49 |                45 |
+| Geburten        |     36 |           26 |                25 |
+| Häuser          |     74 |           78 |                61 |
+
+Bei Saat 7 leben nachher sieben **mehr** (46 → 53, Geburten 29 → 28), bei Saat 42 gleich
+viele (43, Geburten 21 → 21). Eine von drei Städten also, und eine kleine Änderung verschiebt
+jeden späteren Verlauf — **Zufall ist möglich.** Was dagegen spricht: Der Rückgang tritt bei
+86 in **beiden** Varianten auf, mit fast derselben Zahl, obwohl die eine 78 Häuser hat und
+die andere 61. Am Wohnraum allein liegt es demnach eher nicht.
+
+**Der Verdacht, ausdrücklich ungeprüft:** Mit dem kleineren Vorrat liegt weniger Mehl auf
+Lager und mehr Brot am Markt; wer Kinder will, braucht nach `npc.logic` Rücklage und Dach.
+Ob sich an der Rücklage junger Paare etwas verschoben hat — weil weniger Lohn in der Kette
+fließt, seit weniger Mühlen gebaut werden —, ist eine Vermutung und keine Messung.
+
+**Nachtrag vom 08.11.2026 — erst neu messen, dann deuten.** Zwei Läufe mit derselben Saat
+waren bis 0.8.4 nicht zwingend gleich: Die Ids kamen aus `randomUUID()` statt aus dem
+Saat-Würfel, und jede Abfrage, die in Id-Folge liefert, brachte so echten Zufall in den
+Lauf (nachgewiesen: 2 × 400 Ticks Saat 86 gingen ab Tick 250 auseinander). Seit 0.8.4
+zählen die Ids im Messlauf hoch, und die Läufe sind bitgleich. Wie viel von der Tabelle
+oben Zufall dieser Art war, ist offen — sie gehört mit 0.8.4 wiederholt, ehe jemand nach
+einem Mechanismus sucht.
+
+**Zu klären, bevor jemand eingreift:** Wann im Lauf gehen die Geburten auseinander? Woran
+scheitern die Paare, die keine Kinder bekommen — Ehe, Dach, Platz, Geld? `MEASURE_TRACE`
+auf ein Paar aus 86 und die Zahlen je 250 Ticks im Bericht reichen dafür. Und: eine vierte
+und fünfte Saat, um zu sehen, ob 86 die Ausnahme ist.
+
+## Handwerk
+
+### 34. Wer einen Handwerksbetrieb führen darf
+
+**Die Richtung steht** (`KONZEPT.md`, Abschnitte 3 und 4): Eine Schmiede zu betreiben
+setzt voraus, dass jemand schmieden kann — der Eigentümer selbst oder ein Angestellter mit
+der Qualifikation. Damit bekommen Fertigkeiten wirtschaftliches Gewicht und die Lehre
+einen handfesten Wert: Wer keinen Nachfolger ausbildet, hinterlässt eine Werkstatt, die
+stillsteht.
+
+Zu entscheiden ist die **Schwelle und was bei ihrem Verlust geschieht**:
+
+- **Welche Stufe?** Zu hoch, und ein Neuling kann nie einen eigenen Betrieb aufmachen —
+  das trifft genau die Gruppe, die Punkt 14 ohnehin Sorgen macht. Zu niedrig, und die Regel
+  ändert nichts.
+- **Was passiert beim Tod des Meisters?** Der Betrieb steht still, bis der Erbe jemanden
+  findet — das ist die gewollte Dramatik. Aber steht er still oder verfällt er? Und
+  bekommt der Erbe eine Frist, oder trifft es ihn am Tag der Beerdigung?
+- **Der Weg daran vorbei muss zuerst stehen.** Die Regel ohne die **Lehre im eigenen
+  Betrieb** (`KONZEPT.md`, Abschnitt 10) wäre eine Falle: Ein Erbe könnte die Werkstatt
+  seines Vaters nie übernehmen, wenn niemand ihn ausgebildet hat, und die Härte träfe
+  genau die Häuser, die etwas aufgebaut haben. Beides gehört deshalb in denselben Schritt
+  — die Voraussetzung und der Weg, sie zu erfüllen.
+- **Gilt das auch für NPCs?** Sie bauen seit 4.13 selbst Werkstätten. Die Regel muss auf
+  ihrer Seite dieselbe sein, sonst entsteht eine Schattenwirtschaft aus NPC-Betrieben ohne
+  Meister.
+- **Wie sieht man es?** Ein Betrieb, der nichts produziert, weil eine Bedingung fehlt,
+  muss das sagen — sonst sucht ein Spieler den Fehler bei sich.
+
+**Entschieden am 11.10.2026:**
+
+- **Die Schwelle ist Stufe 5.** Ein Meister soll einer sein (75 Übungen von null). Das ist
+  bewusst streng; ob ein Erbe sie mit der Lehre ab zwölf und halbem Lerntempo bis zur
+  Volljährigkeit erreicht, zeigt der Messlauf zum Bau — reicht es nicht, steht der Betrieb
+  eben still, bis er so weit ist oder einen Meister einstellt.
+- **Beim Tod des Meisters steht der Betrieb still**, ohne Frist: keine Herstellung, bis der
+  Erbe die Stufe hat oder einen Meister anstellt. Das Gebäude verfällt nur im üblichen Tempo.
+- **NPCs nach derselben Regel**, und **die Betriebsseite sagt, woran es hängt.**
+- **Gebaut zusammen mit der Lehre** (Punkt 45).
+
+_Fertig, wenn:_ Eine Schmiede ohne Schmied steht still, und man sieht, warum. (aus dem alten Phasenplan)
+
+### 45. Die Lehre im eigenen Betrieb
+
+**Die Richtung steht** (`KONZEPT.md`, Abschnitt 10): Das Kind arbeitet in der Werkstatt der
+Eltern mit, bringt dabei weniger ein als ein Geselle und lernt im Gegenzug das Handwerk.
+Es ist der Weg, der die Meisterpflicht aus Punkt 34 erträglich macht, und gehört deshalb in
+denselben Schritt wie sie.
+
+Zu entscheiden ist das Verhältnis von Ertrag und Lernen:
+
+- **Wie viel bringt ein Lehrling ein?** Nichts wäre einfach und falsch — dann ist er reine
+  Kosten, und niemand nähme ihn. Voller Ertrag wäre auch falsch, denn dann kostete die
+  Ausbildung nichts und die Entscheidung wäre keine. Naheliegend: Der Ertrag hängt am
+  Können wie bei jedem anderen auch, nur ist das Können eben klein — dann braucht es gar
+  keine eigene Regel, sondern nur die Erlaubnis, dass Kinder mitarbeiten dürfen.
+- **Wie schnell lernt er dabei?** Langsamer als in einer Lehrstunde, für die beide ihre
+  Zeit hergeben, aber stetig. Sonst schlägt der bequeme Weg den guten, und die Lehrstunde
+  aus 4.5a wird sinnlos.
+- **Ab welchem Alter?** Zu früh, und Kinder sind Arbeitskräfte ab dem Laufenlernen; zu
+  spät, und bis zur Volljährigkeit bleibt keine Zeit. Es muss ein Alter geben, ab dem es
+  geht, und es sollte deutlich unter der Volljährigkeit liegen — sonst ist der Erbe am Tag
+  seiner Mündigkeit immer noch nicht Meister.
+- **Steht es gegen die Schule?** Ja, und das ist gewollt: Beide kosten dieselben
+  Aktionspunkte des Kindes. Die Schule ist breit und kostet Geld, die Werkstatt ist eng und
+  kostet Ertrag. Zu klären ist nur, ob ein Kind beides an verschiedenen Tagen tun darf
+  (vermutlich ja — die Aktionspunkte sind die Schranke, mehr braucht es nicht).
+- **Tun NPCs das auch?** Sie müssen, sonst stirbt das Handwerk in NPC-Häusern mit jeder
+  Generation aus und die Stadt verliert ihre Betriebe. Die Regel dafür ist dieselbe wie bei
+  der Schule (Punkt 24): Ein NPC-Elternteil entscheidet nach seinen Achsen — Fleiß und
+  Ehrgeiz dafür, Gier dagegen, weil der Lehrling im Betrieb weniger einbringt.
+- **Nur die eigenen Kinder?** Ein fremdes Kind als Lehrling wäre eine Anstellung mit
+  niedrigem Lohn und hohem Lerngewinn — und damit ein Geschäft zwischen zwei Häusern, das
+  dem Spiel guttäte. Es setzt allerdings voraus, dass die Eltern zustimmen, und berührt
+  damit dieselbe Frage wie die Adoption (Punkt 38).
+
+**Entschieden am 11.10.2026: der Vorschlag oben.**
+
+- **Ertrag nach Können** wie bei jedem anderen — keine eigene Regel, nur die Erlaubnis.
+- **Lernen halb so schnell** wie in einer Lehrstunde, dafür ohne Lehrgeld.
+- **Ab zwölf**, dieselbe Grenze wie für jede Arbeit (Punkt 84).
+- **Schule und Werkstatt teilen sich die Aktionspunkte**, auch an verschiedenen Tagen.
+- **NPC-Eltern** entscheiden nach ihren Achsen: Fleiß und Ehrgeiz dafür, Gier dagegen.
+- **Vorerst nur eigene Kinder.**
+
+Gebaut wird es zusammen mit Punkt 34 — die Pflicht nicht ohne den Weg dorthin.
+
+_Fertig, wenn:_ Ein Kind, das mit zwölf in die Werkstatt geht, kann sie als Erwachsener führen. (aus dem alten Phasenplan)
+
+### 46. Zünfte
+
+**Die Richtung steht** (`KONZEPT.md`, Abschnitt 17): Eine Körperschaft je Handwerk, mit
+Mitgliedern, Kasse und gewähltem Zunftmeister. Sie verleiht die Meisterwürde, ordnet die
+Lehre in Lehrling/Geselle/Meister, setzt Mindestpreise für ihr Gewerbe, begrenzt den
+Zutritt und versorgt Mitglieder in Not. Die Preisregeln wandern dafür vom Bürgermeister zu
+ihr.
+
+Das ist der größte der neuen Punkte und hängt an Punkt 34 — ohne Meisterpflicht hat eine
+Zunft nichts zu verleihen. Zu entscheiden:
+
+- **Wer gründet die erste?** Eine Zunft mit einem Mitglied ist keine. Entweder existieren
+  sie von Anfang an je Handwerk (dann sind sie Weltinventar wie die städtische Schmiede),
+  oder sie entstehen ab einer Mindestzahl von Meistern — was schöner ist und die junge
+  Stadt zunftfrei lässt.
+- **Wie kommt man hinein?** Prüfung durch die Zunft heißt: Ein Meister muss zustimmen. Bei
+  einem NPC-Zunftmeister braucht das eine Regel (Können plus Zuneigung plus Ruf), bei einem
+  Spieler die Möglichkeit, willkürlich abzulehnen — und genau die macht die Zunft
+  interessant und gefährlich.
+- **Was, wenn sie niemanden mehr aufnimmt?** Eine Zunft, die den Zutritt zumacht, ist
+  historisch der Normalfall und spielerisch eine Sperre für Neulinge (Punkt 14). Es braucht
+  ein Gegengewicht: ein Höchstmaß im Code, ein Recht des Rats einzugreifen, oder die
+  Möglichkeit, in einer anderen Stadt anzufangen.
+- **Wie verhält sich der Mindestpreis zum Festpreisprinzip?** Jeder Betrieb setzt seinen
+  Preis selbst; die Zunft zieht eine Untergrenze ein. Das ist verträglich, solange die
+  Grenze nur nach unten wirkt.
+- **Was kostet die Mitgliedschaft?** Ein Beitrag füllt die Zunftkasse, aus der die Fürsorge
+  bezahlt wird. Damit ist die Zunft ein kleines Gemeinwesen mit denselben Fragen wie die
+  Stadt — und vermutlich mit derselben Mechanik zu bauen.
+- **Sitzen Zünfte im Rat?** Historisch ja, und es wäre der stärkste Zug: Zunftmeister als
+  geborene Ratsherren. Das berührt Punkt 32 unmittelbar und sollte zusammen entschieden
+  werden.
+
+_Fertig, wenn:_ Zwei Häuser streiten sich um eine Zunftmeisterwahl, und der Rat kann nichts dagegen tun. (aus dem alten Phasenplan)
+
+### 89. Ein Betrieb je Handwerk, für immer
+
+**Befund vom 23.08.2026.** `fehlendeWerkstatt` baut, was noch nicht steht — und nur das.
+Die Begründung im Kommentar ist richtig (wer die vierte Bäckerei danebenstellt, ruiniert
+sich und den Markt), aber die Regel kennt kein Maß:
+
+- **Keine zweite, wenn die Stadt wächst.** Eine Bäckerei für zweihundert Einwohner kann nur
+  über `UPGRADE_WORKSHOP` wachsen — und das kann sich niemand leisten (Punkt 76).
+- **Kein Nachrücken, wenn einer wegfällt.** Stirbt die einzige Zimmerin ohne Erben, fällt
+  der Bau an die Stadt und kommt unter den Hammer (Punkt 79). Findet sich kein Bieter,
+  steht er weiter da, in städtischer Hand, ohne dass jemand darin arbeitet — und **belegt
+  die Lücke dauerhaft**. Der Beruf ist tot, die Stelle gilt als besetzt. (Dasselbe Muster
+  wie Punkt 86, nur nicht vom Weltaufbau, sondern von einem Erbfall ausgelöst.)
+- **Kein Ausstieg.** Ein Betrieb, der nichts absetzt, wird nicht aufgegeben, nicht verkauft
+  und geht nicht ein. Er bleibt stehen und hält den Platz.
+
+**Damit ist die Zahl der Betriebe keine Größe der Wirtschaft, sondern eine Konstante der
+Vorlagenliste** — heute sieben CRAFT-Vorlagen, davon eine durch die Stadt gesperrt. Das ist
+die Obergrenze, unabhängig davon, wie groß Grünau wird.
+
+**Zu entwerfen ist, woran sich „die Stadt braucht noch eine" bemisst.** Einwohnerzahl je
+Betrieb wäre die einfachste Zahl, unbediente Nachfrage die ehrlichere (wer wollte kaufen
+und fand nichts?) — letztere setzt aber voraus, dass irgendwo mitgeschrieben wird, was
+nicht zustande kam, und das ist Punkt 90. Gehört zusammen mit Punkt 34 (wer einen Betrieb
+führen darf) und Punkt 15 entschieden.
+
+**Gebaut mit 5.95 — für Nahrung.** `fehlendeWerkstatt` gibt ein Handwerk wieder frei, wenn
+seine Ware knapp ist: Liegt am Markt und in den Betriebslagern weniger, als die Stadt in
+einem Spieljahr isst (`supplyNeeded` in `need.logic.ts`, ein Laib alle vierzig Ticks und
+Kopf), steht der Betrieb wieder zur Wahl. Ein Rohbau desselben Handwerks zählt als
+Antwort, damit nicht alle zugleich dieselbe Bäckerei beginnen (Punkt 88). Der Kornspeicher
+zählt bewusst **nicht** als Versorgung — sonst wäre Brot nie knapp.
+
+**Gemessen hat es nichts bewegt**, und der Grund ist lehrreich: Gefragt wird nur, wer noch
+keine Werkstatt hat, und der einzige Bäcker der Stadt hatte 180 Münzen gegen ein Backhaus
+für 220. Die Knappheit wurde erkannt; bezahlen konnte sie niemand. Für Bretter und Quader
+bleibt es bei einem Betrieb je Handwerk — für sie gibt es keine Verzehrzahl.
+
+**Ein Fehler im ersten Anlauf, festgehalten:** Die Knappheit wurde nur geprüft, wenn
+**jedes** Handwerk schon vergeben war. Fehlte irgendeines, kam die zweite Bäckerei nie zur
+Wahl. Der Test dazu war rot, die beiden Gegenproben grün — und keiner prüfte die Knappheit,
+weil die Bäckerin kein Baumaterial hatte und die Wahl auf die Zimmerei auswich (5.87).
+
+### 70. Niemand lernt ein Handwerk, das es nicht gibt
+
+**Der Befund aus dem Messlauf nach 5.19** (2000 Ticks, frische Seed-Welt). Nach vierzig
+Spieljahren können alle acht Einwohner dasselbe:
+
+```
+Alheid   kann=[CONSTRUCTION:6 FORESTRY:8 SMITHING:6]
+Bertram  kann=[SMITHING:5]
+Cunne    kann=[CONSTRUCTION:5 SMITHING:7]
+...      kann=[SMITHING:5]
+```
+
+**`SMITHING` bei jedem, `BAKING` bei niemandem.** _(Richtiggestellt am 10.12.2026, siehe
+Punkt 92: Die Lohnarbeit ist seit 5.26 `REPAIR_FOR_HIRE` und übt `CONSTRUCTION`. Die
+Monokultur gilt weiter, nur heißt das Handwerk heute anders.)_ Der Grund ist einfach: Fertigkeiten
+wachsen durch Tun (`addPractice`), und getan wird, wo ein Gebäude steht. Die städtische
+Schmiede ist der einzige Arbeitsplatz für Tagelöhner, also schmieden alle. `CONSTRUCTION`
+haben die, die gebaut oder in der Zimmerei gearbeitet haben; `FORESTRY` hat, wer erntet.
+
+Damit läuft die Werkstattwahl aus 5.19 in eine Falle, die sie nicht selbst öffnen kann:
+Sie bevorzugt das eigene Handwerk — aber **wer nie gebacken hat, wird nie ein Backhaus
+bauen**, und backen kann nur, wo ein Backhaus steht. Ein Henne-Ei-Problem auf der Ebene
+der Fertigkeiten, und diesmal ein echtes: Anders als beim Baumaterial (Punkt 63) gibt es
+keine Ausnahme, die es von selbst auflöst.
+
+Drei Wege, und keiner ist offensichtlich richtig:
+
+- **Die Schule** (Punkt 24 und 4.7e). Sie bildet aus, und zwar unabhängig davon, was in
+  der Stadt schon steht — genau das wäre der Sinn: Wissen kommt von außen, nicht aus der
+  Nachahmung. Dann müssten NPCs ihre Kinder allerdings hinschicken **und** ein Fach
+  wählen, und beides ist offen.
+- **Ein Grundstock bei der Geburt.** Jeder bringt ein zufälliges Handwerk mit, in dem er
+  ein wenig kann. Billig zu bauen, aber es erklärt nicht, woher es kommt.
+- **Wer keinen Betrieb seines Fachs findet, baut den, den die Stadt braucht.** Also die
+  Regel aus 5.19 umkehren, sobald das eigene Können nirgends greift. Das löst die
+  Brotkette, macht die Wahl aber wieder zur Sache einer Preisliste.
+
+Der erste Weg ist der stimmigste und der teuerste. Solange keiner davon gebaut ist, bleibt
+Grünau eine Stadt aus Schmieden, die kein Brot backen kann.
+
+**Nachtrag: Es gibt einen vierten, und er ist vermutlich der beste** — der **Zuzug**
+(Punkt 71). Ein Bäcker, der von außerhalb ankommt, bringt sein Handwerk mit; damit kommt
+Wissen in die Stadt, ohne dass jemand es dort erst erlernen müsste. Das ist zugleich die
+historisch richtige Antwort: Handwerk wanderte mit den Handwerkern.
+
+**Mit 5.96 hat das Mahlen eine eigene Fertigkeit** (`MILLING`). Mühle und Backhaus trugen
+bis dahin beide `BAKING`, und das hatte zwei Folgen, die der Messlauf vom 02.10.2026 zeigt:
+Die Bäckerin baute eine **Mühle**, weil unter gleich gut Beherrschtem das billigere Haus
+gewann — und solange die Mühle stand, galt Backen beim Zuzug als versorgt, obwohl in der
+Stadt niemand einen Laib backte. Migration 0027 gibt jedem, der eine Mühle besitzt oder in
+einer arbeitet, sein Können als `MILLING` mit.
+
+**Was der Zuzug trotzdem nicht leistet, steht in Punkt 114:** In 2000 Ticks kamen zwei
+Bäcker, auch in den tausend Ticks, in denen keine Mühle und kein Backhaus in Bürgerhand
+war.
+
+### 24. NPC-Eltern und die Schule
+
+Der Schulbesuch ist bisher eine **Spielerhandlung**: Ein Spieler schickt seine Kinder
+hin, NPC-Eltern schicken niemanden. Damit bleibt die Bildung ein Vorrecht der Häuser, die
+jemand spielt — und eine Schule, die der Bürgermeister für die Stadt gebaut hat, steht die
+meiste Zeit leer.
+
+Nachzutragen ist die Regel, nach der ein NPC entscheidet. Die Persönlichkeitsachsen aus
+4.4a liegen bereit und sagen unterschiedliche Dinge: **Ehrgeiz** spricht dafür (wer nach
+oben will, will es auch für seine Kinder), **Geiz** dagegen (Schulgeld ist Geld, das jetzt
+weg ist und erst in Jahren wiederkommt), **Fleiß** ist zweischneidig — ein fleißiger Vater
+könnte sein Kind ebenso gut arbeiten lassen, denn der Schultag kostet dieselben
+Aktionspunkte.
+
+Zu klären ist außerdem, **wovon es sonst abhängt**: vom Vermögen (wer nichts hat, kann
+nicht), vom Schulgeld (ein Bürgermeister, der es auf null setzt, sollte einen sichtbaren
+Zulauf sehen — das ist der Reiz an der Stellschraube) und davon, ob überhaupt ein Lehrer
+da ist, der etwas beibringen kann.
+
+## Das Gedächtnis der NPCs
+
+### 90. Die NPC-Entscheidung hat kein Gedächtnis
+
+**Befund vom 23.08.2026** — eine Einordnung, kein neuer Einzelfehler: Er benennt, was die
+Punkte 73, 76 und 89 gemeinsam voraussetzen.
+
+`decideNpcAction` ist eine reine Funktion über einen Zustand, der **ausschließlich aus dem
+Jetzt** besteht. Kein NPC weiß, was er letzte Woche versucht hat, was sich verkauft hat,
+wem er etwas schuldet oder was er vorhat. Vier Folgen:
+
+- **Keine Rückkopplung von Absatz auf Produktion.** `if (state.canCraft) return 'CRAFT'`
+  fragt, ob Zutaten da sind — nie, ob das Erzeugnis je einen Käufer fand. Das ist Punkt 76,
+  und dort steht der Weg schon: „Wer viel unverkauft aushängen hat, stellt nichts mehr
+  her." Hier ist nachzutragen, **warum das keine Bedingung ist, die man ergänzt**:
+  `NpcState` hat kein Feld dafür. Verkäufe je Zeitraum sind eine neue Art von Wissen und
+  müssen irgendwo stehen — am ehesten am Betrieb.
+- **Keine Preisbildung.** `SELL` hängt immer `basePrice` aus, jeder Kauf nimmt
+  `cheapestOffer`. Damit gibt es in dieser Welt keinen Preis, sondern eine Konstante:
+  Knappheit erzeugt kein Signal, Überfluss auch nicht. Ein Lager mit 725 Brettern und ein
+  leeres kosten dasselbe. Niemand zieht je ein Angebot zurück — `withdrawOffer` hat genau
+  einen Aufrufer, die Marktseite eines Spielers. Solange das so ist, dreht jedes Balancing
+  an Zahlen, auf die niemand reagiert.
+- **Zwei der sechs Achsen sind tot.** `courage` und `agreeableness` werden gewürfelt,
+  vererbt und weitergereicht, aber in keiner Entscheidung ausgewertet (Punkt 7 nennt das
+  bereits). Der Unterschied zwischen zwei NPCs ist heute: wann sie essen, wie viel sie
+  horten, ob sie werben und Kleidung kaufen, ob sie unternehmen — vier Schwellen.
+- **Determinismus ohne Streuung.** Gleicher Zustand ergibt gleiche Handlung. In einer Stadt
+  mit acht ähnlichen Lagen ist das Herdenverhalten, und es verstärkt Punkt 88.
+
+**Zu entscheiden ist die Reihenfolge.** Das Gedächtnis für Verkäufe trägt zugleich Punkt 76
+und Punkt 89 (unbediente Nachfrage) und ist deshalb der erste Kandidat. Die Preisbildung
+ist die größere Arbeit und gehört hinter Punkt 15, weil sie ohne Verwendungen nichts zu
+bewerten hat.
+
+**Entschieden am 11.10.2026: zuerst das Verkaufsgedächtnis.** Es trägt Punkt 76 und die
+unbediente Nachfrage aus Punkt 89 gleich mit. Die Preisbildung folgt danach und bleibt
+hinter Punkt 15.
+
+### 73. NPCs kaufen nur nach dem Preis, nicht nach dem Menschen
+
+**Wo einer kauft, ist im Spiel eine Beziehung und keine Rechenaufgabe.** Heute nimmt jeder
+NPC das billigste Angebot (`cheapestOffer`) — bei gleichem Preis entscheidet die
+Reihenfolge der Datenbank, und wer jahrelang beim selben Bäcker gekauft hat, wechselt für
+eine Münze.
+
+Das lässt eine Mechanik ungenutzt, die es längst gibt: **Zuneigung** (`relationshipService`)
+steht zwischen je zwei Personen und wird bereits bei Wahlen ausgewertet. Beim Einkauf wäre
+sie an der richtigen Stelle — und sie gäbe dem Zeitverbringen einen wirtschaftlichen Wert,
+der bisher fehlt.
+
+Zu entwerfen ist, **wie stark sie wiegt**: Bei ungefähr gleichem Preis soll die sympathische
+Alternative gewinnen, nicht bei jedem. Naheliegend ist ein Aufschlag, den ein Käufer
+gedanklich hinzurechnet — wer mir zuwider ist, verlangt für mich gefühlt mehr. Dann bleibt
+der Preis das Hauptargument, und die Zuneigung entscheidet das Kopf-an-Kopf-Rennen.
+
+Zwei Dinge hängen daran: Ein Betrieb, der Kundschaft an sich bindet, hat einen Grund, sie
+gut zu behandeln — und ein Neuankömmling (Punkt 71) muss sich seine erst erarbeiten.
+
+### 33. Lohn: Aushang, Verhandlung, wer wen einstellt
+
+**Gebaut ist die halbe Sache:** Ein Betrieb hängt einen Lohn aus (4.14), wer will, tritt
+ein, und `employment` hält das Verhältnis. Damit ist der Lohn ein Preis, den eine Seite
+setzt und die andere nimmt oder lässt.
+
+**Die Richtung steht** (`KONZEPT.md`, Abschnitt 3): Über den Lohn soll verhandelt werden.
+Zu entwerfen ist, wie — und das ist schwieriger, als es klingt, weil auf der anderen Seite
+meist ein NPC steht:
+
+- **Wonach entscheidet ein NPC?** Er kennt die anderen Aushänge in der Stadt, sein eigenes
+  Können und seine Zuneigung zum Arbeitgeber. Naheliegend ist eine Schwelle: Unter dem
+  ortsüblichen Satz tritt er nicht ein, über der Zuneigungsschwelle bleibt er auch für
+  weniger. Damit zahlt sich aus, was ein Haus über Generationen aufgebaut hat.
+- **Kündigt er auch?** Ein Angestellter, der geht, sobald nebenan mehr geboten wird, macht
+  aus dem Lohn eine echte Größe — und aus dem Betrieb eine Sorge. Ohne das ist der einmal
+  gesetzte Satz für immer richtig.
+- **Kann man jemanden aktiv einstellen?** Heute bewirbt sich, wer will. Wer einen
+  bestimmten Schmied haben will (siehe Punkt 34), braucht einen Weg, ihn anzusprechen — und
+  der NPC einen Grund, zuzusagen.
+- **Das Stellenangebot als eigenes Ding — wie ein Preisschild.** Der Vorschlag vom
+  16.08.2026: Ein Arbeitgeber hängt ein Angebot aus wie eine Ware, Interessierte sagen
+  direkt zu wie bei einem Kauf. Der **Ablauf** existiert bereits (`offeredWage` ist der
+  Aushang, `takeJob` die Zusage, `/jobs` die Liste für die ganze Stadt) — was fehlt, ist
+  die Bauart: Heute ist ein Angebot **ein Feld am Gebäude**, kein Gegenstand mit eigenem
+  Leben. Daraus folgt dreierlei, das man heute nicht kann: **mehrere Angebote je Betrieb**
+  (ein Meister für acht, zwei Gehilfen für drei), ein Angebot **zurückziehen** statt ein
+  Feld auf `null` zu setzen, und eine **Laufzeit**. Ein `JobOffer` in derselben Bauart wie
+  `ShopOffer` brächte das mit — samt allem, was dort schon gilt. Der Haken ist, dass daran
+  sofort die Verhandlung hängt: Wer ein Angebot annehmen kann, will auch eines machen
+  können.
+- **Was kostet Kündigen?** Eine Anstellung mit Laufzeit, die jederzeit folgenlos endet,
+  ist keine. Eine Frist oder eine Abfindung macht daraus eine Bindung — und beides muss
+  auch für den Arbeitgeber gelten, sonst ist es Willkür.
+
+**Zwei Dinge fehlten schon vor dem Entwurf** — beim Durchsehen der Gebäudeseite am
+16.08.2026 aufgefallen. Das erste ist mit 5.31 gebaut, das zweite steht noch:
+
+- **~~Der Arbeitgeber kann niemanden entlassen.~~** Gebaut mit 5.31:
+  `employmentService.dismiss`, ein Knopf bei der Belegschaft, und die Befugnis dieselbe wie
+  beim Aushang (`darfBestimmen`). **Bewusst die kleine Lösung** — sofort und folgenlos, für
+  beide Seiten gleich. Die Frage nach **Frist und Abfindung** ist damit nicht beantwortet,
+  sondern freigelegt: Solange Gehen nichts kostet, ist eine Anstellung eine Verabredung von
+  Tag zu Tag. Sie gehört zur Verhandlung und wird mit ihr entschieden.
+- **Der Lohn eines Bestehenden ist nicht änderbar.** Das ist bisher Absicht
+  (`employment.attributes.ts`: vereinbart wird zwischen zwei Seiten, ein neuer Aushang gilt
+  für den Nächsten). Sobald verhandelt wird, muss diese Entscheidung mit — sonst ist die
+  Verhandlung eine Ansage.
+
+Beides gehört in einen Zug: Wer über Lohn verhandeln kann, muss auch gehen können, und wer
+entlassen kann, braucht dafür einen Preis.
+
+**Was 5.31 nebenbei entschieden hat:** Wenn im Betrieb das Material fehlt, arbeitet der
+Angestellte trotzdem und wird bezahlt — Leerlauf statt Fehlschlag. Das ist eine Aussage
+über das Verhältnis und gehört deshalb hierher: **Ein Angestellter schuldet seine Zeit,
+nicht den Erfolg.** Für Arbeit zu sorgen ist Sache des Arbeitgebers, und er zahlt, wenn er
+es versäumt. Was daran noch fehlt, ist die andere Richtung: Ein NPC, der Tag für Tag in
+einer leeren Werkstatt steht, sollte irgendwann kündigen — das hängt an der Frage weiter
+oben, ob ein NPC überhaupt kündigt.
+
+_Fertig, wenn:_ Eine Stadt mit drei Schmieden und zwei Gesellen hat steigende Löhne. (aus dem alten Phasenplan)
+
+## Umsatteln und Zuzug
+
+### 117. Wer Grund hat, soll ihn nutzen — oder dafür zahlen
+
+**Aus der Entscheidung zu Punkt 113 (03.10.2026).** „Manchmal ist haben besser als
+brauchen — man kann ja bauen und dann Leute einstellen, dann trägt sich das vielleicht
+selbst." Mit 5.100 bietet für Bauland nur, wer darauf bauen will; das schneidet den Horter
+ab, aber auch den Unternehmer, den der Satz meint. Zwei Dinge fehlen dafür:
+
+- **Ein zweiter Betrieb.** In der Entscheidungslogik gibt es niemanden, der eine weitere
+  Werkstatt gründet und Leute darin arbeiten lässt — `BUILD` wählt nur, wer noch keine hat.
+  Ein Unternehmer, der das tut, wäre der Grund, warum Haben besser ist als Brauchen. Sobald
+  es ihn gibt, gehört seine Absicht in `bauabsicht` (auctionService).
+- **Eine Last auf unbebautem Grund** (Variante A aus Punkt 113). Wer Bauland hält und nicht
+  bebaut, zahlt — etwa eine höhere Grundsteuer auf leere Parzellen. Wer hortet, verliert
+  Geld; wer baut, nichts. Historisch nicht fern: Bauzwang und Heimfall bei Brachliegen
+  kannten viele Stadtrechte. Das wäre eine Gesetzesart für den Bürgermeister und gehört zu
+  Punkt 50 (Bauordnung).
+
+**Die Lücke, die beides berührte, ist mit 0.8.0 geschlossen:** Grund ließ sich nicht wieder
+abgeben. In Grünau waren am 07.11.2026 20 von 52 privaten Grundstücken unbebaut, und auf jedes
+lief Grundsteuer. Jetzt gibt ein NPC leeren Grund bis fünf Ticks vor dem Steuertermin auf, wenn
+er die Schuld nicht zahlen kann, Spieler können es jederzeit. Der Boden fällt ohne Entschädigung
+an die Stadt und kommt unter den Hammer. Das spät gelegte Fenster verhindert, dass jemand
+Land ersteigert, abgibt und wieder ersteigert. Ungemessen, ob es die Hungerlage spürbar lindert.
+Verwalter geben nichts auf, das bleibt dem Spieler vorbehalten. Wer zu
+viel hat, kann ihn weder verkaufen noch der Stadt zurückgeben.
+
+### 115. Wer nichts absetzt, sattelt nicht um
+
+**Befund vom 02.10.2026.** Am Ende eines Laufs lagen 500 Bretter bei der Zimmerei, 617
+Quader bei der Steinmetzhütte und 98 Gewänder bei der Schneiderei — während die Stadt
+verhungerte. Niemand, dessen Ware liegen bleibt, wechselt zu einer, die fehlt:
+
+- Die Werkstattwahl fragt nur, wer **noch keine** Werkstatt hat, und dort entscheidet das
+  eigene Können vor der Knappheit.
+- Eine Anstellung nimmt nur, wer **keine** hat (`TAKE_JOB` in `sicherheit`).
+- Ein Betrieb, der nichts absetzt, wird nicht aufgegeben (Punkt 89).
+
+**Entschieden am 02.10.2026:** Alle drei Wege sollen gehen — in dieser Reihenfolge, je
+ein Schritt mit eigener Messung:
+
+1. **Werkstattwahl nach Bedarf.** Knappheit schlägt Können: Ein Zimmermann, dessen Bretter
+   auf Halde liegen, baut die Bäckerei, wenn Brot fehlt.
+2. **Anstellung im knappen Betrieb.** Wer nichts absetzt, nimmt eine Stelle dort an, auch
+   wenn er schon eine hat — und lernt dabei das Handwerk. Daran hängt
+   `WORK/EMPLOYER_BROKE` (300 Fehlschläge je Lauf): Wer einstellt, muss zahlen können.
+3. **Den eigenen Betrieb umstellen.** Wer eine Werkstatt voller unverkäuflicher Ware hat,
+   gibt sie auf und sattelt um. Hängt an Punkt 113, denn die aufgegebene Werkstatt braucht
+   einen Abnehmer.
+
+**Offen ist das Maß für „liegt auf Halde".** Für Nahrung gibt es die Verzehrzahl aus
+Punkt 89; für Bretter und Quader gibt es keine, ihr Bedarf hängt daran, wer gerade baut.
+
+**Die ersten beiden Wege sind gebaut (02.10.2026), gemessen ist noch keiner:**
+
+- **5.98 — Werkstattwahl nach Bedarf.** Knappes geht in `fehlendeWerkstatt` vor dem
+  Können. Damit das nicht Bäckereien neben eine Stadt ohne Mühle stellt, kennt die
+  Knappheit jetzt auch **Zutaten**: Ein Handwerk ist knapp, wenn seine Ware gegessen
+  **oder** von bestehenden Betrieben verarbeitet wird und weniger bereitliegt als nötig —
+  für Zutaten zehn Durchgänge je Verarbeiter (`INPUT_BUFFER_BATCHES`). Steht ein Backhaus
+  ohne Mehl, ist die Mühle knapp. Die Knappheitsfrage liegt dafür in `supplyService`.
+- **5.99 — Anstellung im knappen Betrieb.** Wer keinen eigenen Betrieb hat, wechselt in
+  eine Stelle bei einem Betrieb mit knapper Ware, auch aus einer bestehenden heraus
+  (`takeJob(…, kuendigen)`, alte und neue Stelle in einer Transaktion). Nur, wenn seine
+  jetzige Stelle nicht selbst knapp ist — sonst pendelte er —, und nur, wenn der
+  Arbeitgeber zehn Schichten bezahlen kann (`canCarryNewHand`). Bei der Arbeit lernt er
+  das Handwerk.
+
+Der dritte Weg — den eigenen Betrieb aufgeben — steht aus. Vor ihm gehört 5.97 (Punkt 113) entschieden, denn wer aufgibt, braucht eine Versteigerung, die an den Richtigen geht.
+
+**Gemessen am 03.10.2026 (Stand 5.99, Saat 86, 2000 Ticks)** gegen die Basis 5.96 und den
+Einbruch von 5.97:
+
+|                     |   5.96 |  5.97 |  5.99 |
+| ------------------- | -----: | ----: | ----: |
+| Häuser am Ende      |     52 |    30 |    28 |
+| Bäckereien / Mühlen |  8 / 1 | 1 / 0 | 2 / 1 |
+| `BUY_INPUT`         |    254 |     1 |   104 |
+| Tode (davon Not)    | 10 (1) | 9 (4) | 7 (2) |
+| `GRANARY`           |   3728 |  5700 |  4972 |
+| Bauland versteigert |     12 |    24 |    45 |
+
+**Die Kette kommt zurück, die Stadt wächst nicht.** Mühle mit Mehl im Laden, Bäckereien,
+die einkaufen, dreizehn Stellenwechsel, die wenigsten Toten der drei Läufe — und **zwei**
+Bäckereien statt acht, was zu Punkt 116 passt: Seit die Knappheit Zutaten kennt, liest sie
+fehlendes Mehl nicht mehr als fehlende Bäckerei. Gewachsen ist die Stadt trotzdem nicht;
+der Grund lag beim Bauland (Punkt 113, behoben mit 5.100 und 5.101).
+
+**Für Schritt 4 vorgemerkt:** Am Ende lagen 1336 Quader bei der Steinmetzhütte, 5056 Holz
+und 1832 Erz am Markt.
+
+### 114. Der Zuzug fragt nach Gebäuden, nicht nach Bedarf
+
+**Befund vom 02.10.2026.** `skillToBring` bringt bevorzugt ein Handwerk, das in der Stadt
+fehlt, und „fehlt" heißt: kein Gebäude dieses Fachs in Bürgerhand. Ackerbau, Holzarbeit
+und Bergbau haben aber **kein eigenes Werkstattgebäude**; sie hängen an Pachtflächen und
+gelten deshalb **immer** als fehlend. Im Messlauf kamen in 2000 Ticks zwei Bäcker — auch in
+den tausend Ticks, in denen keine Mühle und kein Backhaus in Bürgerhand standen, war Backen
+nur eines von fünf, sechs Losen.
+
+**Zu entwerfen:** Der Zuzug sollte nach dem fragen, was knapp ist — dieselbe Rechnung wie
+in Punkt 89 —, statt nach dem, was fehlt. Gehört zu Punkt 115.
+
+### 125. Familien ziehen zu — und wer allein kommt, folgt dem Heiratsmarkt
+
+**Anlass, 08.11.2026:** Grünau hatte keine einzige ledige erwachsene Frau mehr. Von 22
+Zuzügen waren 14 Männer und 8 Frauen — ein Münzwurf, der schiefging. Jede der acht hat
+geheiratet, vier Männer blieben ledig. Geburten hängen an Frauen.
+
+**Gebaut mit 0.9.0:**
+
+- **Haushaltsformen** (`planHousehold`): allein 50 %, Paar 20 %, Familie mit ein bis drei
+  Kindern 20 %, Großfamilie mit ein oder zwei Großeltern 10 %. Passt der Haushalt nicht in
+  die freien Betten, schrumpft er. Eine Familie gründet ein Haus; Ehe und Abstammung sind
+  gesetzt (der Vater ist Kind der Großeltern), damit Erbe und Vormundschaft greifen. Jeder
+  Erwachsene bringt Geld und ein Handwerk mit, möglichst ein anderes als der Partner;
+  Kinder ziehen sofort in die Unterkunft. Ehrgeiz und Fleiß fest nur für die Eltern.
+- **Wer allein kommt, folgt dem Heiratsmarkt** (`arrivalGender`): Chance auf eine Frau =
+  (ledige Männer + 1) / (alle Ledigen + 2).
+- **Gemessen** im Abschnitt `=== ZUZUG UND HEIRATSMARKT ===`: Ankünfte je Form, Köpfe,
+  ledige Erwachsene im Mittel, Ticks mit einseitigem Heiratsmarkt.
+- Nebenbei: Die Chronik schrieb bei jeder Ankunft „ist **sein** Handwerk“, auch bei Frauen.
+
+**Vorher/nachher, 1000 Ticks:**
+
+|                            | Saat 86 alt | Saat 86 neu | Saat 1 alt | Saat 1 neu |
+| -------------------------- | ----------: | ----------: | ---------: | ---------: |
+| Lebende am Ende            |          31 |      **45** |         25 |     **37** |
+| Geburten                   |          11 |          12 |          5 |         10 |
+| Zuzug (Köpfe)              |          14 |          26 |         12 |         19 |
+| Frauen-Ticks ledig (18–45) |          75 |         988 |         54 |       1610 |
+
+**Was offen ist: Jetzt kippt der Heiratsmarkt nach der anderen Seite.** Im Mittel warten
+1,0 bis 1,6 ledige Frauen auf 0,1 ledige Männer; 614 bzw. 875 Ticks lang gab es keinen
+ledigen Mann, während eine Frau wartete. Die Regel für den Einzelnen gleicht das aus — aber
+nur 4 von 17 Ankünften kamen allein (erwartet die Hälfte; am Würfel liegt es nicht, ein
+Probelauf über fünf Millionen Würfe ergab 49,7 %). Und mitgebrachte Töchter werden
+erwachsen, ohne dass jemand für sie mitkommt.
+
+**Mögliche Hebel:** Bei einseitigem Heiratsmarkt öfter einen Einzelnen schicken; oder die
+Form selbst nach dem Bedarf richten. Erst mit mehr Saaten nachmessen, ob 4 von 17 Pech war.
+
+## Zufriedenheit
+
+### 126. Zufriedenheit am Charakter
+
+**Anlass, 10.11.2026 (Punkt 122):** Der Bürgermeister sah nur seine Kasse und erhöhte die
+Steuer, während die Stadt verhungerte. Ein Steuerausfall ist ein Hinweis, aber kein Maß dafür,
+wie es den Leuten geht. Und gewählt wird bisher allein nach Zuneigung (`npcService`, `VOTE`):
+Was ein Amtsinhaber im Amt tut, spielt für seine Wiederwahl keine Rolle.
+
+**Die Idee:** Ein Wert am Charakter, abgeleitet aus der Bedürfnishierarchie, die es seit 5.88
+gibt (Überleben, Sicherheit, Zugehörigkeit, Ansehen, Entfaltung) — wer nur ums Überleben
+kämpft, ist unzufrieden, wer bei Entfaltung ist, nicht. Dazu Abzüge für Lasten, die man
+spürt: Hunger, eine Steuer, die einen großen Teil des Geldes nimmt, keine Arbeit. **Träge**,
+wie die Zuneigung: Ein hungriger Tag treibt niemanden fort, ein hungriges Jahr schon.
+
+**Wer ihn nutzt, je ein eigener Schritt:**
+
+- **Der Bürgermeister** liest die Stimmung der Stadt und senkt Steuern, ehe gestorben wird.
+- **Die Wahl:** Unzufriedenheit belastet die Zuneigung zum Amtsinhaber — dann hat ein
+  ehrgeiziger Bürgermeister einen Grund für Steuergeschenke, gerade vor der Wahl. Gehört zu
+  Punkt 47 (Ruf aus Taten, hier aus der Amtsführung). Die Wahl allein reicht als Bremse nicht:
+  Sie kommt alle fünf Jahre, die Hungerwelle von 2026 war in fünf Jahren durch.
+  **Auch Auszahlungen zählen** (Wunsch vom 10.11.2026): Armenspeisung und Armengeld aus
+  0.11.0 sollen die Beliebtheit des Amtsinhabers heben — wer in der Not hilft, wird
+  wiedergewählt. Das ist zugleich die Bremse gegen das Horten: Eine volle Kasse bringt keine
+  Stimmen, eine, die in der Not gibt, schon.
+- **Kündigen:** Wer unzufrieden ist und anderswo eine Stelle sieht, geht. Bisher kann nur der
+  Arbeitgeber das Verhältnis beenden. Gehört zu Punkt 33.
+- **Wegziehen:** Punkt 127.
+
+**Zuerst messen:** Im ersten Schritt steht der Wert nur im Messbericht, damit sich prüfen
+lässt, ob er zeigt, was er soll, ehe etwas an ihm hängt.
+
+### 127. Wegziehen
+
+**Die Stadt wächst bisher nur und schrumpft nur durch den Tod.** Wer lange sehr unzufrieden
+ist, soll gehen können — dann verliert eine schlecht geführte Stadt ihre Leute, und eine gut
+geführte zieht sie an. Damit hinge auch der Zuzug nicht mehr allein an Gebäuden (Punkt 114).
+
+**Zu entscheiden:** Was mit Haus, Grund und Werkstatt geschieht (Verkauf, Heimfall, Erbe wie
+beim Tod?), wer mitgeht (Ehepartner, Kinder, Mündel), was Bindung ausmacht (Familie, Grund,
+Amt halten fest) und ob Weggezogene zurückkehren können.
+
+## Recht und Schuld
 
 ### 32. Die Ämter: Zuschnitt, Wahl und Ernennung
 
@@ -290,297 +917,52 @@ dass der Ernannte stirbt. Das ist der Preis der Ernennung und gehört in die Abw
 
 _Fertig, wenn:_ Ein Bürgermeister muss mit einem Richter auskommen, den er nicht wollte. (aus dem alten Phasenplan)
 
-## Entwürfe
+### 44. Der Schuldturm
 
-### 31. Die Karte als Sechseckraster
+**Die Richtung steht** (`KONZEPT.md`, Abschnitte 3 und 4): Ein öffentliches Gebäude, in das
+kommt, wer überführt wurde — als Räuber oder als Schuldner, der nichts mehr zu pfänden hat.
+Wer sitzt, handelt nicht. Wer die Schuld begleicht, holt ihn heraus, und das darf jeder
+tun, nicht nur er selbst.
 
-**Entschieden (`KONZEPT.md`, Abschnitt 2):** Die Karte wird ein Raster aus Sechsecken.
-Jede Kachel hat eine Lage und eine Art — Gebirge, Wald, Grasland, Sumpf, Gewässer —, und
-die Art bestimmt, welche Rohstoffe dort zu gewinnen sind. Eine Kachel fasst eine begrenzte
-Zahl von Gebäuden; eine wachsende Stadt erstreckt sich über mehrere.
+Der Turm ist damit der erste Ort im Spiel, an dem einem Charakter **etwas gegen seinen
+Willen geschieht**, das ihn nicht umbringt. Das ist ein neuer Zustand und verlangt Sorgfalt:
 
-**Das Gebaute weicht ab.** Heute steht `regionLink` mit einer Entfernung je Verbindung, aus
-der Zeit der Ortsliste. Der Umbau ist die eigentliche Arbeit an diesem Punkt und noch nicht
-zugeschnitten. Offen ist:
+- **Wie lange?** Beim Räuber ist die Dauer ein Urteil, beim Schuldner müsste sie an der
+  Schuld hängen. Eine Haft, die endet, wenn abgesessen ist, macht aus dem Schuldturm eine
+  Wartezeit; eine, die nur durch Zahlung endet, kann ewig dauern. Beides ist unbrauchbar in
+  Reinform.
+- **Kann man dort arbeiten?** Naheliegend ja — wer im Turm schuftet, tilgt langsam. Das
+  gibt dem Zustand einen Ausweg aus eigener Kraft und nimmt ihm das Ausgeliefertsein. Und
+  es beantwortet nebenbei, wovon ein Häftling isst.
+- **Was geschieht draußen?** Der Besitz verfällt weiter, die Angestellten arbeiten oder
+  nicht, die Familie isst oder nicht. Ein halbes Jahr Haft könnte ein Haus vernichten, das
+  die Haft selbst nur bremsen sollte. Vermutlich braucht es eine Vertretung — wer im Turm
+  sitzt, kann Anweisungen geben (siehe die Trennung Handgriff/Anweisung in Punkt 41), nur
+  eben nichts selbst tun.
+- **Wer richtet?** Ein gewählter **Richter** (Punkt 32) — ausdrücklich nicht der
+  Bürgermeister und nicht der Wachmeister, der den Räuber fängt. Wer aufgreift, soll nicht
+  auch urteilen. Ein Amt, das über Freiheit entscheidet, braucht trotzdem ein Gegengewicht
+  im Code: eine Höchstdauer, so wie es Höchstsätze bei den Steuern gibt.
+- **Und was, wenn niemand einen Turm gebaut hat?** Dann kann eine Stadt nicht vollstrecken.
+  Das ist keine Lücke, sondern ein Zustand mit Folgen — dort verleiht niemand an
+  Besitzlose. Eine Stadt bekommt damit einen Charakter, den ihre Bürger gewählt haben.
+- **Trifft es auch Spieler?** Ja, sonst ist es keine Regel. Aber ein Spieler, der nach
+  einer Woche Abwesenheit im Turm sitzt, weil sein selbstverwalteter Charakter (Punkt 40)
+  sich verschuldet hat, ist ein Fall, der nicht eintreten darf — die Selbstverwaltung
+  nimmt keine Kredite auf.
 
-- **Wie groß ist eine Kachel?** Daran hängt alles Weitere. Zu klein, und eine Stadt ist ein
-  Fleckenteppich aus zehn Kacheln; zu groß, und die Expansion findet nie statt. Der
-  Prüfstein: Grünau soll in absehbarer Spielzeit an seine erste Grenze stoßen.
-- **Wie entsteht die Landschaft?** Von Hand entworfen (schön, aber endlich) oder erzeugt
-  (unendlich, aber beliebig). Für eine Welt mit einer Startstadt reicht Handarbeit; für
-  die zweite und dritte Stadt vermutlich nicht.
-- **Was gibt der Sumpf her?** Und allgemein: die Zuordnung Kachelart → Rohstoff. Das
-  gehört zum Warenkatalog (Punkt 15). Nicht jede Kachel muss etwas abwerfen — eine
-  Landschaft, in der alles nutzbar ist, ist ein Vorratsschrank.
-- **Was wird aus der Entfernung?** Sie soll sich aus den Lagen rechnen statt gespeichert zu
-  werden. Das berührt Reisezeit, Transportkosten und `shipment` — alles, was heute an
-  `regionLink` hängt.
-- **Wie stark mindert Bebauung den Ertrag?** Das ist die Stellschraube, an der die ganze
-  Mechanik hängt. Zu schwach, und niemand verdichtet; zu stark, und die erste Hütte
-  ruiniert eine Kachel. Gesucht ist eine Kurve, bei der die ersten Bauten wenig kosten und
-  die letzten viel — dann entsteht der dichte Kern von selbst.
-- **Was ist eine Stadt, wenn sie eine Fläche ist?** Heute ist `region` ein Ort und ein
-  Charakter hält sich in einem auf. Erstreckt sich eine Stadt über Kacheln, muss die
-  Zugehörigkeit zur Stadt von der Lage getrennt werden — und der Transport innerhalb der
-  Stadt braucht dieselbe Rechnung wie der zwischen Städten, nur kürzer.
-- **Wann verschmelzen zwei Städte?** Berühren sich ihre Gebiete, ist die Verschmelzung
-  naheliegend — und niemand will sie, dessen Amt dabei verschwindet. Denkbar sind eine
-  Abstimmung beider Bürgerschaften, ein Übergewicht nach Einwohnern, oder gar keine
-  Verschmelzung: zwei Städte, die aneinandergrenzen, bleiben zwei Städte. Die letzte
-  Variante ist die billigste und vermutlich die klügste, solange nicht klar ist, was der
-  Konflikt spielerisch hergibt.
+_Fertig, wenn:_ Jemand sitzt, jemand anderes holt ihn heraus, und beides steht in der Chronik. (aus dem alten Phasenplan)
 
-Fällig ist das nicht sofort: Solange es eine Stadt gibt, tut die Ortsliste ihren Dienst.
-Fällig wird es mit der **zweiten Stadt** oder mit der **Erschließung**, denn beides fragt
-nach einer Richtung, und eine Richtung hat eine Liste nicht.
+### 118. Verträge zwischen Charakteren
 
-_Fertig, wenn:_ Eine Stadt verdichtet sich von selbst, ohne dass es eine Vorschrift gibt. (aus dem alten Phasenplan)
+Es gibt bisher genau einen Vertrag — die Anstellung. Es kommen drei dazu: **Bauauftrag**
+(Punkt 35), **Kredit** (Punkt 43) und **Lehrvertrag** für fremde Kinder (Punkt 45). Statt
+dreimal „A bietet, B nimmt an" zu bauen, entsteht die Form einmal: ein Angebot mit
+Bedingungen, das jemand annehmen oder ablehnen kann, und das danach in beide Richtungen
+bindet.
 
-### 33. Lohn: Aushang, Verhandlung, wer wen einstellt
-
-**Gebaut ist die halbe Sache:** Ein Betrieb hängt einen Lohn aus (4.14), wer will, tritt
-ein, und `employment` hält das Verhältnis. Damit ist der Lohn ein Preis, den eine Seite
-setzt und die andere nimmt oder lässt.
-
-**Die Richtung steht** (`KONZEPT.md`, Abschnitt 3): Über den Lohn soll verhandelt werden.
-Zu entwerfen ist, wie — und das ist schwieriger, als es klingt, weil auf der anderen Seite
-meist ein NPC steht:
-
-- **Wonach entscheidet ein NPC?** Er kennt die anderen Aushänge in der Stadt, sein eigenes
-  Können und seine Zuneigung zum Arbeitgeber. Naheliegend ist eine Schwelle: Unter dem
-  ortsüblichen Satz tritt er nicht ein, über der Zuneigungsschwelle bleibt er auch für
-  weniger. Damit zahlt sich aus, was ein Haus über Generationen aufgebaut hat.
-- **Kündigt er auch?** Ein Angestellter, der geht, sobald nebenan mehr geboten wird, macht
-  aus dem Lohn eine echte Größe — und aus dem Betrieb eine Sorge. Ohne das ist der einmal
-  gesetzte Satz für immer richtig.
-- **Kann man jemanden aktiv einstellen?** Heute bewirbt sich, wer will. Wer einen
-  bestimmten Schmied haben will (siehe Punkt 34), braucht einen Weg, ihn anzusprechen — und
-  der NPC einen Grund, zuzusagen.
-- **Das Stellenangebot als eigenes Ding — wie ein Preisschild.** Der Vorschlag vom
-  16.08.2026: Ein Arbeitgeber hängt ein Angebot aus wie eine Ware, Interessierte sagen
-  direkt zu wie bei einem Kauf. Der **Ablauf** existiert bereits (`offeredWage` ist der
-  Aushang, `takeJob` die Zusage, `/jobs` die Liste für die ganze Stadt) — was fehlt, ist
-  die Bauart: Heute ist ein Angebot **ein Feld am Gebäude**, kein Gegenstand mit eigenem
-  Leben. Daraus folgt dreierlei, das man heute nicht kann: **mehrere Angebote je Betrieb**
-  (ein Meister für acht, zwei Gehilfen für drei), ein Angebot **zurückziehen** statt ein
-  Feld auf `null` zu setzen, und eine **Laufzeit**. Ein `JobOffer` in derselben Bauart wie
-  `ShopOffer` brächte das mit — samt allem, was dort schon gilt. Der Haken ist, dass daran
-  sofort die Verhandlung hängt: Wer ein Angebot annehmen kann, will auch eines machen
-  können.
-- **Was kostet Kündigen?** Eine Anstellung mit Laufzeit, die jederzeit folgenlos endet,
-  ist keine. Eine Frist oder eine Abfindung macht daraus eine Bindung — und beides muss
-  auch für den Arbeitgeber gelten, sonst ist es Willkür.
-
-**Zwei Dinge fehlten schon vor dem Entwurf** — beim Durchsehen der Gebäudeseite am
-16.08.2026 aufgefallen. Das erste ist mit 5.31 gebaut, das zweite steht noch:
-
-- **~~Der Arbeitgeber kann niemanden entlassen.~~** Gebaut mit 5.31:
-  `employmentService.dismiss`, ein Knopf bei der Belegschaft, und die Befugnis dieselbe wie
-  beim Aushang (`darfBestimmen`). **Bewusst die kleine Lösung** — sofort und folgenlos, für
-  beide Seiten gleich. Die Frage nach **Frist und Abfindung** ist damit nicht beantwortet,
-  sondern freigelegt: Solange Gehen nichts kostet, ist eine Anstellung eine Verabredung von
-  Tag zu Tag. Sie gehört zur Verhandlung und wird mit ihr entschieden.
-- **Der Lohn eines Bestehenden ist nicht änderbar.** Das ist bisher Absicht
-  (`employment.attributes.ts`: vereinbart wird zwischen zwei Seiten, ein neuer Aushang gilt
-  für den Nächsten). Sobald verhandelt wird, muss diese Entscheidung mit — sonst ist die
-  Verhandlung eine Ansage.
-
-Beides gehört in einen Zug: Wer über Lohn verhandeln kann, muss auch gehen können, und wer
-entlassen kann, braucht dafür einen Preis.
-
-**Was 5.31 nebenbei entschieden hat:** Wenn im Betrieb das Material fehlt, arbeitet der
-Angestellte trotzdem und wird bezahlt — Leerlauf statt Fehlschlag. Das ist eine Aussage
-über das Verhältnis und gehört deshalb hierher: **Ein Angestellter schuldet seine Zeit,
-nicht den Erfolg.** Für Arbeit zu sorgen ist Sache des Arbeitgebers, und er zahlt, wenn er
-es versäumt. Was daran noch fehlt, ist die andere Richtung: Ein NPC, der Tag für Tag in
-einer leeren Werkstatt steht, sollte irgendwann kündigen — das hängt an der Frage weiter
-oben, ob ein NPC überhaupt kündigt.
-
-_Fertig, wenn:_ Eine Stadt mit drei Schmieden und zwei Gesellen hat steigende Löhne. (aus dem alten Phasenplan)
-
-### 34. Wer einen Handwerksbetrieb führen darf
-
-**Die Richtung steht** (`KONZEPT.md`, Abschnitte 3 und 4): Eine Schmiede zu betreiben
-setzt voraus, dass jemand schmieden kann — der Eigentümer selbst oder ein Angestellter mit
-der Qualifikation. Damit bekommen Fertigkeiten wirtschaftliches Gewicht und die Lehre
-einen handfesten Wert: Wer keinen Nachfolger ausbildet, hinterlässt eine Werkstatt, die
-stillsteht.
-
-Zu entscheiden ist die **Schwelle und was bei ihrem Verlust geschieht**:
-
-- **Welche Stufe?** Zu hoch, und ein Neuling kann nie einen eigenen Betrieb aufmachen —
-  das trifft genau die Gruppe, die Punkt 14 ohnehin Sorgen macht. Zu niedrig, und die Regel
-  ändert nichts.
-- **Was passiert beim Tod des Meisters?** Der Betrieb steht still, bis der Erbe jemanden
-  findet — das ist die gewollte Dramatik. Aber steht er still oder verfällt er? Und
-  bekommt der Erbe eine Frist, oder trifft es ihn am Tag der Beerdigung?
-- **Der Weg daran vorbei muss zuerst stehen.** Die Regel ohne die **Lehre im eigenen
-  Betrieb** (`KONZEPT.md`, Abschnitt 10) wäre eine Falle: Ein Erbe könnte die Werkstatt
-  seines Vaters nie übernehmen, wenn niemand ihn ausgebildet hat, und die Härte träfe
-  genau die Häuser, die etwas aufgebaut haben. Beides gehört deshalb in denselben Schritt
-  — die Voraussetzung und der Weg, sie zu erfüllen.
-- **Gilt das auch für NPCs?** Sie bauen seit 4.13 selbst Werkstätten. Die Regel muss auf
-  ihrer Seite dieselbe sein, sonst entsteht eine Schattenwirtschaft aus NPC-Betrieben ohne
-  Meister.
-- **Wie sieht man es?** Ein Betrieb, der nichts produziert, weil eine Bedingung fehlt,
-  muss das sagen — sonst sucht ein Spieler den Fehler bei sich.
-
-**Entschieden am 11.10.2026:**
-
-- **Die Schwelle ist Stufe 5.** Ein Meister soll einer sein (75 Übungen von null). Das ist
-  bewusst streng; ob ein Erbe sie mit der Lehre ab zwölf und halbem Lerntempo bis zur
-  Volljährigkeit erreicht, zeigt der Messlauf zum Bau — reicht es nicht, steht der Betrieb
-  eben still, bis er so weit ist oder einen Meister einstellt.
-- **Beim Tod des Meisters steht der Betrieb still**, ohne Frist: keine Herstellung, bis der
-  Erbe die Stufe hat oder einen Meister anstellt. Das Gebäude verfällt nur im üblichen Tempo.
-- **NPCs nach derselben Regel**, und **die Betriebsseite sagt, woran es hängt.**
-- **Gebaut zusammen mit der Lehre** (Punkt 45).
-
-_Fertig, wenn:_ Eine Schmiede ohne Schmied steht still, und man sieht, warum. (aus dem alten Phasenplan)
-
-### 35. Der Bauherr als Beruf
-
-**Die Richtung steht** (`KONZEPT.md`, Abschnitt 4): Wer nicht selbst Holz und Stein
-einkaufen will, beauftragt jemanden, der es tut — Preis in Münzen, Material und Arbeit
-kommen vom Bauherrn. Die Baukette bleibt intakt, weil das Material trotzdem gekauft wird;
-der Unternehmer verdient an der Spanne.
-
-Zu entwerfen ist der **Auftrag als Sache im Spiel**: Wer bietet an, wer nimmt an, was
-passiert, wenn der Beauftragte stirbt, bevor er baut? Ein Auftrag über mehrere Ticks ist
-im Tick-Modell leicht abzubilden (wie `shipment`), aber er ist ein Vertrag zwischen zwei
-Charakteren — und davon gibt es bisher nur einen, die Anstellung.
-
-Offen ist auch, ob NPCs den Beruf ergreifen. Ohne das ist er nur für Spieler da, und ein
-Spieler, der drei Tage nicht hereinschaut, ist ein Bauherr, auf den niemand warten will.
-
-_Fertig, wenn:_ Man kann ein Haus bestellen, statt es zu bauen. (aus dem alten Phasenplan)
-
-### 38. Adoption
-
-**Die Richtung steht** (`KONZEPT.md`, Abschnitt 1): Ein Haus kann ein Kind aufnehmen, das
-nicht von ihm abstammt. Es erbt wie ein leibliches und kann zum Erben benannt werden; die
-Abstammung bleibt unverändert, es wechselt die Zugehörigkeit zum Haus. Damit hat ein Haus
-ohne leibliche Kinder einen Weg weiter — und die Ehe für alle ist keine Falle.
-
-Zu entscheiden ist, **wer abgegeben werden darf und was es kostet**:
-
-- **Waisen ja — aber Kinder aus lebenden Häusern?** Ein Kind von seinen Eltern
-  wegzuverhandeln ist der interessantere Fall (zwei Spieler, eine Verhandlung) und der
-  heiklere. Wenn, dann sicher nur mit Zustimmung beider Elternteile.
-- **Was hindert den Missbrauch?** Ohne Kosten adoptiert ein Haus so viele Kinder, wie es
-  bekommen kann, und hat nie wieder ein Erbenproblem. Denkbar sind Aktionspunkte, eine
-  Gebühr an die Stadt, eine Zahl je Haus, oder die Zuneigung als Bedingung: Man nimmt kein
-  Kind an, das einen nicht mag.
-- **Was sagt das Kind?** Ein Mündel mit eigener Persönlichkeit, das nach Zuneigung
-  entscheidet, wäre folgerichtig — dann ist Adoption Werbung um ein Kind statt einer
-  Verfügung über es.
-- **Wie hält es die Chronik?** Die Annahme gehört festgehalten, und der Stammbaum (heute
-  eine Liste aus `motherId`/`fatherId`) muss sie zeigen können, ohne die Abstammung zu
-  verfälschen.
-
-Fällig ist der Punkt mit der Ehe für alle: Ohne Adoption wäre sie eine Erlaubnis, die das
-Haus kostet.
-
-_Fertig, wenn:_ Ein Haus ohne leibliche Kinder hat einen Weg weiter. (aus dem alten Phasenplan)
-
-### 39. Religion, Kirche und Feste
-
-**Die Richtung steht** (`KONZEPT.md`, Abschnitte 13 und 14): Es gibt mehrere Religionen,
-zum Start Katholiken und Protestanten, mechanisch gleichwertig. Zugehörigkeit entsteht
-durch Taufe — als Erwachsener oder als Kind bei der Geburt. Die Wirkung liegt bei der
-Zuneigung: gleiche Konfession, höherer Grundwert. Feste ergeben sich aus dem Tick, nicht
-aus einer Tabelle.
-
-Zu entscheiden bleibt:
-
-- **Wie groß ist der Zuschlag?** Er steht neben Verwandtschaft und Hausbeziehung und muss
-  sich zu ihnen verhalten. Zu groß, und die Stadt zerfällt in zwei Lager, die einander nie
-  wählen; zu klein, und die Konfession ist ein Abzeichen ohne Folgen. Das ist eine
-  Balancing-Frage (Punkt 16), aber eine mit politischer Sprengkraft.
-- **Wie kommt die erste Verteilung zustande?** Wenn alle Start-NPCs dieselbe Konfession
-  haben, gibt es nichts zu verteilen. Wenn sie gleich verteilt sind, hat die Stadt von
-  Anfang an einen Riss. Beides ist eine Setzung, und sie prägt die Startstadt stärker als
-  jede Gebäudeliste.
-- **Kann man wechseln?** Naheliegend ja — sonst ist die Taufe der Eltern ein
-  Lebensurteil. Aber ein Wechsel, der nichts kostet, macht die Konfession zur Tagesform:
-  Man tauft sich um, bevor man kandidiert. Denkbar sind Aktionspunkte, eine Frist, ein
-  Eintrag in der Chronik (den alle sehen), oder ein Verlust an Zuneigung bei denen, die
-  man verlässt. Das Letzte ist das eleganteste, weil es aus dem System selbst folgt.
-- **Was kostet welche Amtshandlung?** Die Kirche ist ein privater Betrieb
-  (`KONZEPT.md`, Abschnitt 13) und lebt von Taufe, Hochzeit, Begräbnis und Gottesdienst.
-  Damit ist der Preis eine Balancing-Frage mit einer Härte darin: Ein Begräbnis, das sich
-  ein Armer nicht leisten kann, ist eine Geschichte — oder eine Grausamkeit, je nachdem,
-  ob es einen Ausweg gibt. Naheliegend ist, dass das Nötige umsonst zu haben ist und nur
-  das Ansehnliche kostet.
-- **Setzt der Wirt den Preis selbst?** Bei Waren gilt das Festpreisprinzip, jeder Betrieb
-  legt seinen Preis fest. Für Leistungen sollte dasselbe gelten — dann unterbietet die
-  Kirche der Minderheit die der Mehrheit, und der Wettbewerb ist echt.
-- **Wer darf eine Kirche führen?** Dieselbe Frage wie bei jedem Handwerk (Punkt 34): Es
-  braucht wohl einen Geistlichen — den Eigentümer selbst oder einen Angestellten. Und
-  seine Konfession bestimmt die der Kirche, sonst wechselte ein Haus die Konfession seines
-  Baus wie einen Ladenanstrich.
-- **Braucht die Taufe eine Kirche?** Wenn ja, hat eine Stadt ohne Kirche eine ungetaufte
-  Bevölkerung — was gut ist (die erste Kirche lohnt sich) und schlecht (die Startstadt
-  hätte gar keine Konfession, bis jemand baut). Vermutlich braucht es zum Start eine
-  vorhandene Kirche, wie es die städtische Schmiede gibt.
-- **Wie hoch darf die Abgabe für Andersgläubige sein?** Die **Stadtreligion** ist als
-  Gesetzesart entschieden (`KONZEPT.md`, Abschnitt 5), samt der Grenze, dass sie nur Geld
-  kostet und nie Rechte. Offen ist die Obergrenze — und sie ist heikler als die des
-  Zehnten, weil eine Mehrheit sie gegen eine Minderheit setzt, die sich nicht wehren kann.
-  Zu hoch, und Auswanderung ist die einzige Antwort; das entvölkert Städte schneller, als
-  sie wachsen.
-- **Wie schnell wandert man aus?** Die Auswanderung ist das Gegengewicht zur Stadtreligion
-  und trägt nur, wenn sie tatsächlich geschieht — also müssen NPCs sie vollziehen (Punkt
-  41). Ohne wandernde NPCs bleibt die Abgabe eine Einnahme ohne Folgen, und dann ist die
-  Regel kaputt.
-- **Was bewirkt ein Fest?** Naheliegend die Zuneigung: viele auf einmal treffen, statt
-  einen nach dem anderen zu besuchen. Zu klären ist, ob es Aktionspunkte kostet, ob die
-  Stadtkasse zahlt, und ob NPCs hingehen — ein Fest, auf dem niemand ist, ist keins.
-- **Welche Feste, und wann?** Erntedank nach der Ernte und ein Markttag sind gesetzt, weil
-  sie an vorhandene Mechaniken andocken. Die religiösen Feste brauchen einen Platz im
-  Jahr, der zu den Jahreszeiten passt, und je Konfession mindestens eines — sonst ist die
-  Gleichwertigkeit nur behauptet.
-
-Der Prüfstein bleibt derselbe wie bei Waren und Bauten: **Wo wirkt es?** Eine Kirche ohne
-Wirkung ist ein teures Haus mit einem Turm.
-
-_Fertig, wenn:_ Eine Stadt hat eine Mehrheit, eine Minderheit und einen Streit darüber. (aus dem alten Phasenplan)
-
-### 41. Reisen
-
-**Die Richtung steht** (`KONZEPT.md`, Abschnitt 2): Der Aufenthaltsort ist die Bedingung
-für Handlungen, die Stadt ist seine Einheit, gereist wird in Zeit — Ziel und Ankunfts-Tick
-am Charakter, unterwegs handelt er nicht. Die Grobeinteilung steht ebenfalls: Handgriffe
-brauchen Anwesenheit, Anweisungen nicht, gewählt wird am Wohnort.
-
-Zu entscheiden bleibt:
-
-- **Die Liste selbst.** Jede bestehende Handlung muss einmal danach durchgesehen werden,
-  ob sie Anwesenheit verlangt. Die Grenze „Handgriff oder Anweisung" trägt die meisten
-  Fälle, aber nicht alle: Ist eine Lehrstunde ein Handgriff (dann müssen beide am selben
-  Ort sein)? Ist ein Antrag einer? Und der Marktkauf — auf dem Marktplatz sicher, aber in
-  einem Laden am anderen Ende der Stadt?
-- **Was kostet eine Reise außer Zeit?** Zeit allein ist sauber, aber sie trifft den
-  Reichen wie den Armen gleich. Ein Fuhrwerk, das schneller ist und Geld kostet, machte
-  daraus eine Wahl — und wäre nebenbei eine Ware mit Wirkung (Punkt 15).
-- **Kann man umkehren?** Eine Reise, die man nicht abbrechen kann, ist hart, wenn sich die
-  Lage am Ziel ändert. Eine, die man jederzeit abbricht, nimmt der Entfernung ihr Gewicht.
-- **Wer reist außer Spielern?** Ohne wandernde NPCs bleibt jede Stadt eine geschlossene
-  Bevölkerung — Zuwanderung wäre der Weg, wie eine junge Stadt überhaupt wächst, und
-  Abwanderung die Strafe für eine schlecht regierte. Das ist ein eigenes Stück Simulation
-  und gehört zur Bedürfnishierarchie (Punkt 7).
-- **Wo wohnt man, wenn man unterwegs ist?** Der **Hauptwohnsitz** bleibt, wo er ist —
-  Aufenthalt und Zugehörigkeit sind zweierlei (`KONZEPT.md`, Abschnitt 16). Wie man ihn
-  verlegt und was das für Bürgerrecht und Besitz bedeutet, gehört zu Punkt 49 und wird
-  dort entschieden.
-- **Und die Ehe über Entfernung?** Zwei Verheiratete an verschiedenen Orten sind
-  spielerisch möglich und mechanisch heikel: Wohnen, Kinder und Zuneigung setzen bisher
-  voraus, dass beide am selben Fleck sind.
-
-Fällig wird das mit der **zweiten Stadt** — vorher gibt es nichts, wohin man reisen
-könnte. Der Punkt hängt damit an 31.
-
-_Fertig, wenn:_ Wer in einer anderen Stadt etwas will, ist erst einmal ein paar Ticks unterwegs. (aus dem alten Phasenplan)
+_Fertig, wenn:_ Ein Angebot, das jemand annehmen oder ablehnen kann, ist eine Sache und
+nicht drei.
 
 ### 43. Geldverleih und Schulden
 
@@ -670,123 +1052,22 @@ Fälle = Einwohner × Tick. Dahinter stehen je Zeile nur ein bis sieben Köpfe.
 
 _Fertig, wenn:_ Jemand hat sich verschuldet, gebaut, und es hat sich gelohnt — oder eben nicht. (aus dem alten Phasenplan)
 
-### 44. Der Schuldturm
+### 35. Der Bauherr als Beruf
 
-**Die Richtung steht** (`KONZEPT.md`, Abschnitte 3 und 4): Ein öffentliches Gebäude, in das
-kommt, wer überführt wurde — als Räuber oder als Schuldner, der nichts mehr zu pfänden hat.
-Wer sitzt, handelt nicht. Wer die Schuld begleicht, holt ihn heraus, und das darf jeder
-tun, nicht nur er selbst.
+**Die Richtung steht** (`KONZEPT.md`, Abschnitt 4): Wer nicht selbst Holz und Stein
+einkaufen will, beauftragt jemanden, der es tut — Preis in Münzen, Material und Arbeit
+kommen vom Bauherrn. Die Baukette bleibt intakt, weil das Material trotzdem gekauft wird;
+der Unternehmer verdient an der Spanne.
 
-Der Turm ist damit der erste Ort im Spiel, an dem einem Charakter **etwas gegen seinen
-Willen geschieht**, das ihn nicht umbringt. Das ist ein neuer Zustand und verlangt Sorgfalt:
+Zu entwerfen ist der **Auftrag als Sache im Spiel**: Wer bietet an, wer nimmt an, was
+passiert, wenn der Beauftragte stirbt, bevor er baut? Ein Auftrag über mehrere Ticks ist
+im Tick-Modell leicht abzubilden (wie `shipment`), aber er ist ein Vertrag zwischen zwei
+Charakteren — und davon gibt es bisher nur einen, die Anstellung.
 
-- **Wie lange?** Beim Räuber ist die Dauer ein Urteil, beim Schuldner müsste sie an der
-  Schuld hängen. Eine Haft, die endet, wenn abgesessen ist, macht aus dem Schuldturm eine
-  Wartezeit; eine, die nur durch Zahlung endet, kann ewig dauern. Beides ist unbrauchbar in
-  Reinform.
-- **Kann man dort arbeiten?** Naheliegend ja — wer im Turm schuftet, tilgt langsam. Das
-  gibt dem Zustand einen Ausweg aus eigener Kraft und nimmt ihm das Ausgeliefertsein. Und
-  es beantwortet nebenbei, wovon ein Häftling isst.
-- **Was geschieht draußen?** Der Besitz verfällt weiter, die Angestellten arbeiten oder
-  nicht, die Familie isst oder nicht. Ein halbes Jahr Haft könnte ein Haus vernichten, das
-  die Haft selbst nur bremsen sollte. Vermutlich braucht es eine Vertretung — wer im Turm
-  sitzt, kann Anweisungen geben (siehe die Trennung Handgriff/Anweisung in Punkt 41), nur
-  eben nichts selbst tun.
-- **Wer richtet?** Ein gewählter **Richter** (Punkt 32) — ausdrücklich nicht der
-  Bürgermeister und nicht der Wachmeister, der den Räuber fängt. Wer aufgreift, soll nicht
-  auch urteilen. Ein Amt, das über Freiheit entscheidet, braucht trotzdem ein Gegengewicht
-  im Code: eine Höchstdauer, so wie es Höchstsätze bei den Steuern gibt.
-- **Und was, wenn niemand einen Turm gebaut hat?** Dann kann eine Stadt nicht vollstrecken.
-  Das ist keine Lücke, sondern ein Zustand mit Folgen — dort verleiht niemand an
-  Besitzlose. Eine Stadt bekommt damit einen Charakter, den ihre Bürger gewählt haben.
-- **Trifft es auch Spieler?** Ja, sonst ist es keine Regel. Aber ein Spieler, der nach
-  einer Woche Abwesenheit im Turm sitzt, weil sein selbstverwalteter Charakter (Punkt 40)
-  sich verschuldet hat, ist ein Fall, der nicht eintreten darf — die Selbstverwaltung
-  nimmt keine Kredite auf.
+Offen ist auch, ob NPCs den Beruf ergreifen. Ohne das ist er nur für Spieler da, und ein
+Spieler, der drei Tage nicht hereinschaut, ist ein Bauherr, auf den niemand warten will.
 
-_Fertig, wenn:_ Jemand sitzt, jemand anderes holt ihn heraus, und beides steht in der Chronik. (aus dem alten Phasenplan)
-
-### 45. Die Lehre im eigenen Betrieb
-
-**Die Richtung steht** (`KONZEPT.md`, Abschnitt 10): Das Kind arbeitet in der Werkstatt der
-Eltern mit, bringt dabei weniger ein als ein Geselle und lernt im Gegenzug das Handwerk.
-Es ist der Weg, der die Meisterpflicht aus Punkt 34 erträglich macht, und gehört deshalb in
-denselben Schritt wie sie.
-
-Zu entscheiden ist das Verhältnis von Ertrag und Lernen:
-
-- **Wie viel bringt ein Lehrling ein?** Nichts wäre einfach und falsch — dann ist er reine
-  Kosten, und niemand nähme ihn. Voller Ertrag wäre auch falsch, denn dann kostete die
-  Ausbildung nichts und die Entscheidung wäre keine. Naheliegend: Der Ertrag hängt am
-  Können wie bei jedem anderen auch, nur ist das Können eben klein — dann braucht es gar
-  keine eigene Regel, sondern nur die Erlaubnis, dass Kinder mitarbeiten dürfen.
-- **Wie schnell lernt er dabei?** Langsamer als in einer Lehrstunde, für die beide ihre
-  Zeit hergeben, aber stetig. Sonst schlägt der bequeme Weg den guten, und die Lehrstunde
-  aus 4.5a wird sinnlos.
-- **Ab welchem Alter?** Zu früh, und Kinder sind Arbeitskräfte ab dem Laufenlernen; zu
-  spät, und bis zur Volljährigkeit bleibt keine Zeit. Es muss ein Alter geben, ab dem es
-  geht, und es sollte deutlich unter der Volljährigkeit liegen — sonst ist der Erbe am Tag
-  seiner Mündigkeit immer noch nicht Meister.
-- **Steht es gegen die Schule?** Ja, und das ist gewollt: Beide kosten dieselben
-  Aktionspunkte des Kindes. Die Schule ist breit und kostet Geld, die Werkstatt ist eng und
-  kostet Ertrag. Zu klären ist nur, ob ein Kind beides an verschiedenen Tagen tun darf
-  (vermutlich ja — die Aktionspunkte sind die Schranke, mehr braucht es nicht).
-- **Tun NPCs das auch?** Sie müssen, sonst stirbt das Handwerk in NPC-Häusern mit jeder
-  Generation aus und die Stadt verliert ihre Betriebe. Die Regel dafür ist dieselbe wie bei
-  der Schule (Punkt 24): Ein NPC-Elternteil entscheidet nach seinen Achsen — Fleiß und
-  Ehrgeiz dafür, Gier dagegen, weil der Lehrling im Betrieb weniger einbringt.
-- **Nur die eigenen Kinder?** Ein fremdes Kind als Lehrling wäre eine Anstellung mit
-  niedrigem Lohn und hohem Lerngewinn — und damit ein Geschäft zwischen zwei Häusern, das
-  dem Spiel guttäte. Es setzt allerdings voraus, dass die Eltern zustimmen, und berührt
-  damit dieselbe Frage wie die Adoption (Punkt 38).
-
-**Entschieden am 11.10.2026: der Vorschlag oben.**
-
-- **Ertrag nach Können** wie bei jedem anderen — keine eigene Regel, nur die Erlaubnis.
-- **Lernen halb so schnell** wie in einer Lehrstunde, dafür ohne Lehrgeld.
-- **Ab zwölf**, dieselbe Grenze wie für jede Arbeit (Punkt 84).
-- **Schule und Werkstatt teilen sich die Aktionspunkte**, auch an verschiedenen Tagen.
-- **NPC-Eltern** entscheiden nach ihren Achsen: Fleiß und Ehrgeiz dafür, Gier dagegen.
-- **Vorerst nur eigene Kinder.**
-
-Gebaut wird es zusammen mit Punkt 34 — die Pflicht nicht ohne den Weg dorthin.
-
-_Fertig, wenn:_ Ein Kind, das mit zwölf in die Werkstatt geht, kann sie als Erwachsener führen. (aus dem alten Phasenplan)
-
-### 46. Zünfte
-
-**Die Richtung steht** (`KONZEPT.md`, Abschnitt 17): Eine Körperschaft je Handwerk, mit
-Mitgliedern, Kasse und gewähltem Zunftmeister. Sie verleiht die Meisterwürde, ordnet die
-Lehre in Lehrling/Geselle/Meister, setzt Mindestpreise für ihr Gewerbe, begrenzt den
-Zutritt und versorgt Mitglieder in Not. Die Preisregeln wandern dafür vom Bürgermeister zu
-ihr.
-
-Das ist der größte der neuen Punkte und hängt an Punkt 34 — ohne Meisterpflicht hat eine
-Zunft nichts zu verleihen. Zu entscheiden:
-
-- **Wer gründet die erste?** Eine Zunft mit einem Mitglied ist keine. Entweder existieren
-  sie von Anfang an je Handwerk (dann sind sie Weltinventar wie die städtische Schmiede),
-  oder sie entstehen ab einer Mindestzahl von Meistern — was schöner ist und die junge
-  Stadt zunftfrei lässt.
-- **Wie kommt man hinein?** Prüfung durch die Zunft heißt: Ein Meister muss zustimmen. Bei
-  einem NPC-Zunftmeister braucht das eine Regel (Können plus Zuneigung plus Ruf), bei einem
-  Spieler die Möglichkeit, willkürlich abzulehnen — und genau die macht die Zunft
-  interessant und gefährlich.
-- **Was, wenn sie niemanden mehr aufnimmt?** Eine Zunft, die den Zutritt zumacht, ist
-  historisch der Normalfall und spielerisch eine Sperre für Neulinge (Punkt 14). Es braucht
-  ein Gegengewicht: ein Höchstmaß im Code, ein Recht des Rats einzugreifen, oder die
-  Möglichkeit, in einer anderen Stadt anzufangen.
-- **Wie verhält sich der Mindestpreis zum Festpreisprinzip?** Jeder Betrieb setzt seinen
-  Preis selbst; die Zunft zieht eine Untergrenze ein. Das ist verträglich, solange die
-  Grenze nur nach unten wirkt.
-- **Was kostet die Mitgliedschaft?** Ein Beitrag füllt die Zunftkasse, aus der die Fürsorge
-  bezahlt wird. Damit ist die Zunft ein kleines Gemeinwesen mit denselben Fragen wie die
-  Stadt — und vermutlich mit derselben Mechanik zu bauen.
-- **Sitzen Zünfte im Rat?** Historisch ja, und es wäre der stärkste Zug: Zunftmeister als
-  geborene Ratsherren. Das berührt Punkt 32 unmittelbar und sollte zusammen entschieden
-  werden.
-
-_Fertig, wenn:_ Zwei Häuser streiten sich um eine Zunftmeisterwahl, und der Rat kann nichts dagegen tun. (aus dem alten Phasenplan)
+_Fertig, wenn:_ Man kann ein Haus bestellen, statt es zu bauen. (aus dem alten Phasenplan)
 
 ### 47. Ansehen und Ruf
 
@@ -813,6 +1094,321 @@ Zu entscheiden:
   ihnen wieder herauskommt.
 
 _Fertig, wenn:_ Wer sich anständig verhält, merkt es an der Stadt — und wer nicht, auch. (aus dem alten Phasenplan)
+
+### 6. Kämpfe und Verletzungen
+
+Feindliche Interaktion soll körperliche Folgen haben, nicht nur Beziehungswerte
+verschieben. Zu entwerfen: Wer darf wen angreifen, was schützt (Wachen, Mauern, Stand?),
+was kostet es an Aktionspunkten und Ansehen, und wie verhindert man, dass Stärkere
+Schwächere beliebig zurichten — gerade Neulinge. Am Rand hängt daran auch, ob Mord ein
+Weg ist, an ein Erbe oder ein Amt zu kommen.
+
+**Die Auflösung steht inzwischen fest:** über die Fertigkeit **Kämpfen** (siehe
+`KONZEPT.md`, Abschnitt 7). Damit ist geklärt, _womit_ gekämpft wird — nicht aber, was
+dabei herauskommt. Offen bleiben die Anlässe (Überfall auf einen Transport, Raub, Streit
+mit der Konkurrenz, Dienst in der Stadtwache), der Ausgang bei ungleichen Stufen und
+die Frage, ob ein Kampf tödlich enden kann. Letzteres hängt unmittelbar an 4.2: Ein Tod
+durch Gewalt läuft durch dieselbe Erbfolge wie der Tod durch Alter, und damit wäre Mord
+tatsächlich ein Weg an ein Erbe.
+
+Wichtig für den Zuschnitt: Der Raub braucht Ware, die unterwegs ist — also `shipment`
+aus 4.9 oder wenigstens den Transport innerhalb einer Region. Ohne das gibt es nichts zu
+überfallen.
+
+_Fertig, wenn:_ Ein Überfall geht aus, ohne dass jemand die Regeln kennen muss, um ihn zu überleben. (aus dem alten Phasenplan)
+
+### 23. Räuber als Beruf
+
+**Ein Beruf, den man ergreift wie jeden anderen.** Wer ihn wählt, baut eine Bande auf —
+das sind Angestellte wie in jeder Werkstatt, nur ist der Ertrag nicht Ware, sondern
+Beute: Überfälle auf Händler, Einbrüche in Häuser und Betriebe.
+
+Das Schöne daran ist, dass es fast nichts Neues braucht. Bande = `employment`, Unterschlupf
+= ein Gebäude, Beute = Waren und Münzen, die den Besitzer wechseln. Was fehlt, ist der
+Ausgang: Ob ein Überfall gelingt, entscheidet der Kampf (Punkt 6), und wogegen er sich
+richtet, entscheiden die Ereignisse aus 4.8. Deshalb steht der Räuber hinter beiden.
+
+Zu entwerfen ist vor allem das **Gegengewicht**. Ein Beruf, der nimmt, statt herzustellen,
+braucht ein Risiko, sonst ist er die dominante Strategie:
+
+- Die **Stadtwache** (4.7c ✓) ist das offensichtliche — sie wartet seit ihrem Bau auf
+  genau diese Aufgabe.
+- **Zuneigung und Ruf**: Wer beim Rauben erkannt wird, verliert sie bei den Bestohlenen
+  und ihren Häusern. Das trifft einen Räuber dort, wo es weh tut: bei der nächsten Wahl
+  und bei der Partnersuche.
+- **Verfolgung**: Was passiert mit einem überführten Räuber? Kerker, Pranger, Verbannung
+  — und wer spricht das Urteil? Naheliegend der Bürgermeister, womit das Amt seine dritte
+  Aufgabe bekäme.
+
+Offen ist auch, ob NPCs den Beruf ergreifen. Die Persönlichkeitsachsen liegen bereit —
+Mut und Verträglichkeit warten seit 4.4a auf eine Handlung, und Rauben wäre für beide
+die natürlichste.
+
+**Entschieden (16.08.2026): Ein Überfall braucht einen Täter.** Die Zufalls-Raubzüge aus
+4.8 sind ein Platzhalter und sollen verschwinden. Ein Überfall geht künftig von einer
+Person aus — NPC oder Spieler —, und wo niemand raubt, wird auch niemand beraubt. Das ist
+mehr als eine Umbuchung derselben Zahl: Es macht den Verlust zurechenbar (jemand hat die
+Münzen jetzt), es gibt der Stadtwache einen Gegner statt einer Wahrscheinlichkeit, und es
+verhindert Sätze wie den im Rathaus — „Stadtwache: 0 Wächter — mit 2 Raubzügen im Jahr
+ist zu rechnen" —, die einer Stadt ein Verbrechen ankündigen, das niemand begeht.
+
+In Grünau war das am 16.08. konkret zu sehen: Alheid Schmied wurde zweimal überfallen
+(Winter 96, Sommer 97, 11 und 6 Münzen) in einer Stadt aus acht besitzlosen Einwohnern,
+von denen keiner ein Räuber ist. Die Münzen sind niemandem zugefallen, sie sind
+verschwunden — und das in einer Wirtschaft, der ohnehin jede Münze fehlt (Punkt 63).
+
+**Vollzogen mit 5.40: Die Zufalls-Raubzüge sind entfernt.** Den Ausschlag gab ein zweiter
+Blick auf dieselbe Stadt. Grünau stand nach 97 Spieljahren bei 109 Münzen in der Kasse und
+hatte nie ein Wachhaus — `RAID_SHARE` nimmt ein Viertel der Stadtkasse, zweimal im
+Spieljahr, und deckelte sie damit strukturell unter den 420 Münzen, die ein Wachhaus samt
+Rücklage kostet. Die Stadt konnte sich die Wache nicht leisten, weil ihr das Fehlen der
+Wache das Geld nahm. Eine Armutsfalle, aus der sie nicht selbst herausfand: Ohne Kasse
+kein Bau, ohne Bau keine Kasse.
+
+Was gegangen ist: `raidChance`, `GUARD_EFFECT`, `loot`, `RAID_SHARE`, `RAIDS_PER_YEAR`,
+der Raub-Zweig in `hazardService` samt Zielauswahl und die Sicherheitszeile im Rathaus.
+Was geblieben ist: die Ereignisart `RAID`, damit die Chronik alte Raubzüge weiter erzählen
+kann, und das Wachhaus als Vorlage — es sagt jetzt in seiner Beschreibung, dass es zurzeit
+nichts zu bewachen gibt, statt 300 Münzen für nichts zu nehmen. Der NPC-Bürgermeister
+spart nicht mehr darauf: In `fehlenderBau` stand es an erster Stelle, jetzt kommen Schule
+und Unterkunft.
+
+Damit ist dieser Punkt kein Aufräumen mehr, sondern eine Lücke: **In Grünau geschieht
+zurzeit nur noch Feuer.** Was hier entworfen wird — Räuber mit Gesicht, eine Wache mit
+Gegner —, füllt sie.
+
+_Fertig, wenn:_ Ein NPC ergreift den Beruf, und die Stadt reagiert darauf. (aus dem alten Phasenplan)
+
+### 7. Verhaltensregeln der NPCs
+
+**Zum großen Teil erledigt (Phase 4.6b).** NPCs essen, arbeiten, ziehen unter ein Dach
+und werben — entschieden aus den Persönlichkeitsachsen, nicht aus einer Regel je Lage.
+Die Kadenz ist entschieden: **so oft wie Spielercharaktere**, also über dasselbe
+Aktionsbudget gedrosselt. Ein eigener Test lässt die Welt fünf Spieljahre ohne Spieler
+laufen.
+
+Offen bleiben die Gewichte der übrigen drei Achsen — **Mut**, **Ehrgeiz** und
+**Verträglichkeit** tragen noch keine Handlung. Sie bekommen sie mit den Systemen, zu
+denen sie gehören: Kampf und Wachdienst (Punkt 6), Kandidatur und Ämter (4.7), Fehde und
+Nachgeben (4.7). ~~Dazu kommen die Handlungen, die es noch nicht gibt: einkaufen, was nicht
+Nahrung ist, renovieren, ausbauen, ein Grundstück kaufen, sich anstellen lassen.~~ Die gibt es
+inzwischen alle (Punkt 30); offen sind hier nur noch die drei Achsen und die Befehle.
+
+Und die indirekten Befehle an eigene Geschwister-NPCs (anstellen, verheiraten, ins Amt
+schicken) fehlen weiterhin — sie brauchen Anstellung (4.6c) und Ämter (4.7).
+
+## Besitz und Familie
+
+### 77. Was das Inventar noch nicht kann
+
+**Gebaut ist die Grenze** (5.33): Zwanzig Stück am Leib, dazu, was das Dach hergibt,
+geprüft an der einen Stelle, durch die jeder Zugang führt. Drei Fragen bleiben offen —
+alle drei erst fällig, wenn der Warenkatalog wächst.
+
+- **Gezählt wird in Stücken, nicht in Pfund.** Ein Gewicht je Ware hätte mehr Farbe: Ein
+  Bruchstein ist kein Kräuterbüschel. Verworfen wurde es, weil jede künftige Ware einen
+  Wert bräuchte und „17 von 60 Pfund" sich schlechter überschlagen lässt als „17 von 60
+  Stück". Die Entscheidung lässt sich nachholen, ohne dass mehr als die Innereien von
+  `inventory.logic.ts` sich ändern — fällig mit Punkt 15, sobald Werkzeug und Waffen
+  dazukommen, denn spätestens dann steht ein Amboss neben einer Nadel in derselben Zeile.
+- **Die Kammer trägt keine Einzelstücke.** Solange eine Ware nur eine Menge ist, geht das
+  auf; ein Schwert mit einem Namen, ein Gewand mit einem Zustand oder ein Erbstück
+  (`KONZEPT.md`, Abschnitt 6) verlangt eine Zeile je Gegenstand statt je Sorte. Das ist
+  derselbe Umbau, den Punkt 20 (Verschleiß) ohnehin verlangt.
+- **Beim Tod fällt sie einfach weg.** `Inventory` hängt per `onDelete: CASCADE` am
+  Charakter; was jemand bei sich hatte, ist mit ihm verschwunden. Für Brot ist das
+  gleichgültig, für ein Erbstück nicht. Gehört zu Punkt 51 (Mitgift, Testament, Stiftung)
+  und wird mit ihm entschieden.
+
+**Was heute schon zu beobachten wäre:** Der Messlauf über 400 Ticks kannte keinen einzigen
+Fall von `CHAMBER_FULL` — die vollste NPC-Kammer hielt vier Laibe Brot, weil Ware seit
+5.24 dort liegen bleibt, wo sie entsteht. Die Grenze trifft heute nur den Spieler, der
+hortet. Beißt sie später auch bei NPCs, ist das ein Befund und keine Panne: Dann hat einer
+mehr, als er tragen kann, und muss etwas damit anfangen.
+
+### 20. Verschleiß von Gegenständen
+
+**Für die Kleidung entschieden (4.11):** Ein Gewand hält drei Spieljahre, dann ist es hin
+— gespeichert wird nur der Zeitpunkt des Anziehens, alles andere ist eine Rechnung. Das
+ist die Bauart, die auch für den Rest taugt, und der Beleg, dass sie trägt.
+
+**Nicht nur Häuser verfallen, sondern auch alles, was man besitzt.** Ohne das kauft
+niemand ein zweites Mal: Ein Mantel, ein Hammer und ein Schwert werden einmal gekauft und
+halten ewig, und damit bricht die Nachfrage ein, sobald jeder einmal ausgestattet ist.
+Der Schneider hätte nach einer Generation nichts mehr zu tun. Der Verfall ist also keine
+Strafe, sondern die **Voraussetzung dafür, dass Handwerk ein Beruf bleibt** und nicht ein
+einmaliger Auftrag.
+
+Zu entscheiden ist, woran der Verschleiß hängt. Drei Möglichkeiten, mit unterschiedlichen
+Folgen:
+
+- **An der Zeit.** Ein Mantel hält so viele Spieljahre, dann ist er hin. Gleiche Bauart
+  wie beim Gebäude (4.5), lässt sich träge rechnen — aber er verschleißt auch in der
+  Truhe, was seltsam ist.
+- **Am Gebrauch.** Ein Werkzeug verliert bei jeder Schicht etwas, Kleidung bei jedem
+  Winter, eine Waffe bei jedem Kampf. Trifft die Sache genauer und braucht eine Zählung
+  je Stück statt je Stapel — der Vorrat ist heute eine Menge, kein Bestand einzelner
+  Dinge.
+- **Beides.** Realistisch und zwei Regeln, wo eine reichen könnte.
+
+Daran hängt die größere Frage: **Bleiben Gegenstände Stapel oder werden sie einzeln?** Ein
+Zustand je Stück heißt eine Zeile je Stück — bei Brot wäre das absurd, bei einem Schwert
+richtig. Vermutlich läuft es auf eine Trennung hinaus: Verbrauchsgüter bleiben eine Menge,
+Ausrüstung wird einzeln geführt. Diese Entscheidung fällt spätestens mit der ersten Ware,
+die länger hält als ein Bissen.
+
+**Entschieden am 11.10.2026: am Gebrauch.** Ein Werkzeug nutzt sich je Schicht ab, Kleidung je
+Winter, eine Waffe je Kampf. Dafür wird **Ausrüstung einzeln geführt**, Verbrauchsgüter
+bleiben eine Menge. Gebaut wird das mit der ersten Ware, die länger hält als ein Bissen.
+
+_Fertig, wenn:_ Ein Handwerk bleibt ein Beruf und wird nicht ein einmaliger Auftrag. (aus dem alten Phasenplan)
+
+### 38. Adoption
+
+**Die Richtung steht** (`KONZEPT.md`, Abschnitt 1): Ein Haus kann ein Kind aufnehmen, das
+nicht von ihm abstammt. Es erbt wie ein leibliches und kann zum Erben benannt werden; die
+Abstammung bleibt unverändert, es wechselt die Zugehörigkeit zum Haus. Damit hat ein Haus
+ohne leibliche Kinder einen Weg weiter — und die Ehe für alle ist keine Falle.
+
+Zu entscheiden ist, **wer abgegeben werden darf und was es kostet**:
+
+- **Waisen ja — aber Kinder aus lebenden Häusern?** Ein Kind von seinen Eltern
+  wegzuverhandeln ist der interessantere Fall (zwei Spieler, eine Verhandlung) und der
+  heiklere. Wenn, dann sicher nur mit Zustimmung beider Elternteile.
+- **Was hindert den Missbrauch?** Ohne Kosten adoptiert ein Haus so viele Kinder, wie es
+  bekommen kann, und hat nie wieder ein Erbenproblem. Denkbar sind Aktionspunkte, eine
+  Gebühr an die Stadt, eine Zahl je Haus, oder die Zuneigung als Bedingung: Man nimmt kein
+  Kind an, das einen nicht mag.
+- **Was sagt das Kind?** Ein Mündel mit eigener Persönlichkeit, das nach Zuneigung
+  entscheidet, wäre folgerichtig — dann ist Adoption Werbung um ein Kind statt einer
+  Verfügung über es.
+- **Wie hält es die Chronik?** Die Annahme gehört festgehalten, und der Stammbaum (heute
+  eine Liste aus `motherId`/`fatherId`) muss sie zeigen können, ohne die Abstammung zu
+  verfälschen.
+
+Fällig ist der Punkt mit der Ehe für alle: Ohne Adoption wäre sie eine Erlaubnis, die das
+Haus kostet.
+
+_Fertig, wenn:_ Ein Haus ohne leibliche Kinder hat einen Weg weiter. (aus dem alten Phasenplan)
+
+### 51. Mitgift, Testament und Stiftung
+
+Drei Wege, auf denen Vermögen den Besitzer wechselt, ohne dass jemand kauft oder stirbt.
+
+- **Die Mitgift** (`KONZEPT.md`, Abschnitt 1) macht die Heirat zwischen zwei Häusern zur
+  Verhandlung. Zu klären: wer sie zahlt (historisch die Familie der Braut — hier besser
+  beide oder frei verhandelt, weil das Konzept kein Geschlecht bevorzugt), ob sie beim Tod
+  zurückfällt, und was geschieht, wenn niemand zahlen kann. Bei NPC-Ehen braucht es eine
+  Regel, sonst heiratet niemand mehr.
+- **Das Testament** erlaubt einzelne Vermächtnisse neben der Erbregel. Zu klären: ob es
+  Pflichtteile gibt (das Konzept kennt bereits einen gesetzlichen Anteil der übrigen
+  Kinder — ein Testament, das ihn aushebelt, macht ihn wertlos), und ob es Schulden vor
+  Vermächtnissen bedient (ja, siehe Punkt 43).
+- **Die Stiftung** ist die Ausgabe für ein altes, reiches Haus: ein öffentliches Werk auf
+  eigene Kosten, das Ansehen über den Tod hinaus bringt (Punkt 47). Zu klären: ob der
+  Stifter mitbestimmt, was gebaut wird, oder ob er nur zahlt — und ob sein Name daran
+  hängen bleibt. Er sollte, sonst ist es eine Spende.
+
+_Fertig, wenn:_ Eine Heirat zwischen zwei Häusern kostet etwas, und ein Testament sagt, wer was bekommt. (aus dem alten Phasenplan)
+
+## Die größere Welt
+
+### 31. Die Karte als Sechseckraster
+
+**Entschieden (`KONZEPT.md`, Abschnitt 2):** Die Karte wird ein Raster aus Sechsecken.
+Jede Kachel hat eine Lage und eine Art — Gebirge, Wald, Grasland, Sumpf, Gewässer —, und
+die Art bestimmt, welche Rohstoffe dort zu gewinnen sind. Eine Kachel fasst eine begrenzte
+Zahl von Gebäuden; eine wachsende Stadt erstreckt sich über mehrere.
+
+**Das Gebaute weicht ab.** Heute steht `regionLink` mit einer Entfernung je Verbindung, aus
+der Zeit der Ortsliste. Der Umbau ist die eigentliche Arbeit an diesem Punkt und noch nicht
+zugeschnitten. Offen ist:
+
+- **Wie groß ist eine Kachel?** Daran hängt alles Weitere. Zu klein, und eine Stadt ist ein
+  Fleckenteppich aus zehn Kacheln; zu groß, und die Expansion findet nie statt. Der
+  Prüfstein: Grünau soll in absehbarer Spielzeit an seine erste Grenze stoßen.
+- **Wie entsteht die Landschaft?** Von Hand entworfen (schön, aber endlich) oder erzeugt
+  (unendlich, aber beliebig). Für eine Welt mit einer Startstadt reicht Handarbeit; für
+  die zweite und dritte Stadt vermutlich nicht.
+- **Was gibt der Sumpf her?** Und allgemein: die Zuordnung Kachelart → Rohstoff. Das
+  gehört zum Warenkatalog (Punkt 15). Nicht jede Kachel muss etwas abwerfen — eine
+  Landschaft, in der alles nutzbar ist, ist ein Vorratsschrank.
+- **Was wird aus der Entfernung?** Sie soll sich aus den Lagen rechnen statt gespeichert zu
+  werden. Das berührt Reisezeit, Transportkosten und `shipment` — alles, was heute an
+  `regionLink` hängt.
+- **Wie stark mindert Bebauung den Ertrag?** Das ist die Stellschraube, an der die ganze
+  Mechanik hängt. Zu schwach, und niemand verdichtet; zu stark, und die erste Hütte
+  ruiniert eine Kachel. Gesucht ist eine Kurve, bei der die ersten Bauten wenig kosten und
+  die letzten viel — dann entsteht der dichte Kern von selbst.
+- **Was ist eine Stadt, wenn sie eine Fläche ist?** Heute ist `region` ein Ort und ein
+  Charakter hält sich in einem auf. Erstreckt sich eine Stadt über Kacheln, muss die
+  Zugehörigkeit zur Stadt von der Lage getrennt werden — und der Transport innerhalb der
+  Stadt braucht dieselbe Rechnung wie der zwischen Städten, nur kürzer.
+- **Wann verschmelzen zwei Städte?** Berühren sich ihre Gebiete, ist die Verschmelzung
+  naheliegend — und niemand will sie, dessen Amt dabei verschwindet. Denkbar sind eine
+  Abstimmung beider Bürgerschaften, ein Übergewicht nach Einwohnern, oder gar keine
+  Verschmelzung: zwei Städte, die aneinandergrenzen, bleiben zwei Städte. Die letzte
+  Variante ist die billigste und vermutlich die klügste, solange nicht klar ist, was der
+  Konflikt spielerisch hergibt.
+
+Fällig ist das nicht sofort: Solange es eine Stadt gibt, tut die Ortsliste ihren Dienst.
+Fällig wird es mit der **zweiten Stadt** oder mit der **Erschließung**, denn beides fragt
+nach einer Richtung, und eine Richtung hat eine Liste nicht.
+
+_Fertig, wenn:_ Eine Stadt verdichtet sich von selbst, ohne dass es eine Vorschrift gibt. (aus dem alten Phasenplan)
+
+### 119. Die zweite Stadt
+
+Gründung auf einer Kachel ohne Nachbarstadt (Punkt 31); alles, was heute regionsblind ist,
+wird regionsfähig. Der eigentliche Umbau — jede Abfrage, die stillschweigend „die
+Startstadt" annimmt, muss danach zwei Orte vertragen. **Vorher zählen**, wie viele Stellen
+das wirklich sind, statt es zu schätzen.
+
+_Fertig, wenn:_ Zwei Städte laufen nebeneinander, jede mit eigener Kasse, Wahl und Chronik.
+
+### 41. Reisen
+
+**Die Richtung steht** (`KONZEPT.md`, Abschnitt 2): Der Aufenthaltsort ist die Bedingung
+für Handlungen, die Stadt ist seine Einheit, gereist wird in Zeit — Ziel und Ankunfts-Tick
+am Charakter, unterwegs handelt er nicht. Die Grobeinteilung steht ebenfalls: Handgriffe
+brauchen Anwesenheit, Anweisungen nicht, gewählt wird am Wohnort.
+
+Zu entscheiden bleibt:
+
+- **Die Liste selbst.** Jede bestehende Handlung muss einmal danach durchgesehen werden,
+  ob sie Anwesenheit verlangt. Die Grenze „Handgriff oder Anweisung" trägt die meisten
+  Fälle, aber nicht alle: Ist eine Lehrstunde ein Handgriff (dann müssen beide am selben
+  Ort sein)? Ist ein Antrag einer? Und der Marktkauf — auf dem Marktplatz sicher, aber in
+  einem Laden am anderen Ende der Stadt?
+- **Was kostet eine Reise außer Zeit?** Zeit allein ist sauber, aber sie trifft den
+  Reichen wie den Armen gleich. Ein Fuhrwerk, das schneller ist und Geld kostet, machte
+  daraus eine Wahl — und wäre nebenbei eine Ware mit Wirkung (Punkt 15).
+- **Kann man umkehren?** Eine Reise, die man nicht abbrechen kann, ist hart, wenn sich die
+  Lage am Ziel ändert. Eine, die man jederzeit abbricht, nimmt der Entfernung ihr Gewicht.
+- **Wer reist außer Spielern?** Ohne wandernde NPCs bleibt jede Stadt eine geschlossene
+  Bevölkerung — Zuwanderung wäre der Weg, wie eine junge Stadt überhaupt wächst, und
+  Abwanderung die Strafe für eine schlecht regierte. Das ist ein eigenes Stück Simulation
+  und gehört zur Bedürfnishierarchie (Punkt 7).
+- **Wo wohnt man, wenn man unterwegs ist?** Der **Hauptwohnsitz** bleibt, wo er ist —
+  Aufenthalt und Zugehörigkeit sind zweierlei (`KONZEPT.md`, Abschnitt 16). Wie man ihn
+  verlegt und was das für Bürgerrecht und Besitz bedeutet, gehört zu Punkt 49 und wird
+  dort entschieden.
+- **Und die Ehe über Entfernung?** Zwei Verheiratete an verschiedenen Orten sind
+  spielerisch möglich und mechanisch heikel: Wohnen, Kinder und Zuneigung setzen bisher
+  voraus, dass beide am selben Fleck sind.
+
+Fällig wird das mit der **zweiten Stadt** — vorher gibt es nichts, wohin man reisen
+könnte. Der Punkt hängt damit an 31.
+
+_Fertig, wenn:_ Wer in einer anderen Stadt etwas will, ist erst einmal ein paar Ticks unterwegs. (aus dem alten Phasenplan)
+
+### 120. Fernhandel
+
+Eine Lieferung (`shipment`) mit Ankunfts-Tick, und Preisunterschiede zwischen Städten, die
+sie lohnend machen. Erst damit gibt es etwas zu überfallen, das nicht in derselben Stadt
+steht (Punkt 23), und etwas, worauf ein Zoll (Punkt 50) greifen kann.
+
+_Fertig, wenn:_ Eine Karawane bindet Kapital und kommt an — oder nicht.
 
 ### 49. Bürgerrecht und Stand
 
@@ -893,116 +1489,222 @@ zeigt.
 
 _Fertig, wenn:_ Zwei Städte führen unterschiedliche Politik, und man merkt es am Preis. (aus dem alten Phasenplan)
 
-### 51. Mitgift, Testament und Stiftung
+## Groß und für sich
 
-Drei Wege, auf denen Vermögen den Besitzer wechselt, ohne dass jemand kauft oder stirbt.
+### 5. Krankheiten
 
-- **Die Mitgift** (`KONZEPT.md`, Abschnitt 1) macht die Heirat zwischen zwei Häusern zur
-  Verhandlung. Zu klären: wer sie zahlt (historisch die Familie der Braut — hier besser
-  beide oder frei verhandelt, weil das Konzept kein Geschlecht bevorzugt), ob sie beim Tod
-  zurückfällt, und was geschieht, wenn niemand zahlen kann. Bei NPC-Ehen braucht es eine
-  Regel, sonst heiratet niemand mehr.
-- **Das Testament** erlaubt einzelne Vermächtnisse neben der Erbregel. Zu klären: ob es
-  Pflichtteile gibt (das Konzept kennt bereits einen gesetzlichen Anteil der übrigen
-  Kinder — ein Testament, das ihn aushebelt, macht ihn wertlos), und ob es Schulden vor
-  Vermächtnissen bedient (ja, siehe Punkt 43).
-- **Die Stiftung** ist die Ausgabe für ein altes, reiches Haus: ein öffentliches Werk auf
-  eigene Kosten, das Ansehen über den Tod hinaus bringt (Punkt 47). Zu klären: ob der
-  Stifter mitbestimmt, was gebaut wird, oder ob er nur zahlt — und ob sein Name daran
-  hängen bleibt. Er sollte, sonst ist es eine Spende.
+Beides soll es geben — Krankheit als Folge von Not, Seuche oder Alter. Zu entwerfen:
+Ansteckung, Verlauf, Heilung (Kräuter als Ware? Ein Bader als Beruf?), Auswirkung auf
+Aktionspunkte und Sterberisiko. Berührt die Ereignisse aus 4.8 (Seuchenzug) und den
+Brunnen als öffentliches Gebäude.
 
-_Fertig, wenn:_ Eine Heirat zwischen zwei Häusern kostet etwas, und ein Testament sagt, wer was bekommt. (aus dem alten Phasenplan)
+### 39. Religion, Kirche und Feste
 
-### 61. Wer ledig ist, baut nie etwas
+**Die Richtung steht** (`KONZEPT.md`, Abschnitte 13 und 14): Es gibt mehrere Religionen,
+zum Start Katholiken und Protestanten, mechanisch gleichwertig. Zugehörigkeit entsteht
+durch Taufe — als Erwachsener oder als Kind bei der Geburt. Die Wirkung liegt bei der
+Zuneigung: gleiche Konfession, höherer Grundwert. Feste ergeben sich aus dem Tick, nicht
+aus einer Tabelle.
 
-Bei der Arbeit an 55 aufgefallen und bewusst stehen gelassen: In der Bedürfnishierarchie
-steht **Zugehörigkeit vor Entfaltung**. Ein Lediger, für den es jemanden zu umwerben gibt,
-wirbt deshalb in jeder Runde, in der er Aktionspunkte hat — und kommt nie zu der Stufe, auf
-der Grundstücke gekauft und Werkstätten gebaut werden.
+Zu entscheiden bleibt:
 
-Solange jeder irgendwann heiratet, ist das folgenlos. Sobald Partner knapp sind — mehr
-Männer als Frauen, eine Stadt mit wenigen Erwachsenen —, wirbt ein Teil der Bevölkerung
-lebenslang und tut sonst nichts.
+- **Wie groß ist der Zuschlag?** Er steht neben Verwandtschaft und Hausbeziehung und muss
+  sich zu ihnen verhalten. Zu groß, und die Stadt zerfällt in zwei Lager, die einander nie
+  wählen; zu klein, und die Konfession ist ein Abzeichen ohne Folgen. Das ist eine
+  Balancing-Frage (Punkt 16), aber eine mit politischer Sprengkraft.
+- **Wie kommt die erste Verteilung zustande?** Wenn alle Start-NPCs dieselbe Konfession
+  haben, gibt es nichts zu verteilen. Wenn sie gleich verteilt sind, hat die Stadt von
+  Anfang an einen Riss. Beides ist eine Setzung, und sie prägt die Startstadt stärker als
+  jede Gebäudeliste.
+- **Kann man wechseln?** Naheliegend ja — sonst ist die Taufe der Eltern ein
+  Lebensurteil. Aber ein Wechsel, der nichts kostet, macht die Konfession zur Tagesform:
+  Man tauft sich um, bevor man kandidiert. Denkbar sind Aktionspunkte, eine Frist, ein
+  Eintrag in der Chronik (den alle sehen), oder ein Verlust an Zuneigung bei denen, die
+  man verlässt. Das Letzte ist das eleganteste, weil es aus dem System selbst folgt.
+- **Was kostet welche Amtshandlung?** Die Kirche ist ein privater Betrieb
+  (`KONZEPT.md`, Abschnitt 13) und lebt von Taufe, Hochzeit, Begräbnis und Gottesdienst.
+  Damit ist der Preis eine Balancing-Frage mit einer Härte darin: Ein Begräbnis, das sich
+  ein Armer nicht leisten kann, ist eine Geschichte — oder eine Grausamkeit, je nachdem,
+  ob es einen Ausweg gibt. Naheliegend ist, dass das Nötige umsonst zu haben ist und nur
+  das Ansehnliche kostet.
+- **Setzt der Wirt den Preis selbst?** Bei Waren gilt das Festpreisprinzip, jeder Betrieb
+  legt seinen Preis fest. Für Leistungen sollte dasselbe gelten — dann unterbietet die
+  Kirche der Minderheit die der Mehrheit, und der Wettbewerb ist echt.
+- **Wer darf eine Kirche führen?** Dieselbe Frage wie bei jedem Handwerk (Punkt 34): Es
+  braucht wohl einen Geistlichen — den Eigentümer selbst oder einen Angestellten. Und
+  seine Konfession bestimmt die der Kirche, sonst wechselte ein Haus die Konfession seines
+  Baus wie einen Ladenanstrich.
+- **Braucht die Taufe eine Kirche?** Wenn ja, hat eine Stadt ohne Kirche eine ungetaufte
+  Bevölkerung — was gut ist (die erste Kirche lohnt sich) und schlecht (die Startstadt
+  hätte gar keine Konfession, bis jemand baut). Vermutlich braucht es zum Start eine
+  vorhandene Kirche, wie es die städtische Schmiede gibt.
+- **Wie hoch darf die Abgabe für Andersgläubige sein?** Die **Stadtreligion** ist als
+  Gesetzesart entschieden (`KONZEPT.md`, Abschnitt 5), samt der Grenze, dass sie nur Geld
+  kostet und nie Rechte. Offen ist die Obergrenze — und sie ist heikler als die des
+  Zehnten, weil eine Mehrheit sie gegen eine Minderheit setzt, die sich nicht wehren kann.
+  Zu hoch, und Auswanderung ist die einzige Antwort; das entvölkert Städte schneller, als
+  sie wachsen.
+- **Wie schnell wandert man aus?** Die Auswanderung ist das Gegengewicht zur Stadtreligion
+  und trägt nur, wenn sie tatsächlich geschieht — also müssen NPCs sie vollziehen (Punkt
+  41). Ohne wandernde NPCs bleibt die Abgabe eine Einnahme ohne Folgen, und dann ist die
+  Regel kaputt.
+- **Was bewirkt ein Fest?** Naheliegend die Zuneigung: viele auf einmal treffen, statt
+  einen nach dem anderen zu besuchen. Zu klären ist, ob es Aktionspunkte kostet, ob die
+  Stadtkasse zahlt, und ob NPCs hingehen — ein Fest, auf dem niemand ist, ist keins.
+- **Welche Feste, und wann?** Erntedank nach der Ernte und ein Markttag sind gesetzt, weil
+  sie an vorhandene Mechaniken andocken. Die religiösen Feste brauchen einen Platz im
+  Jahr, der zu den Jahreszeiten passt, und je Konfession mindestens eines — sonst ist die
+  Gleichwertigkeit nur behauptet.
 
-Die Rangfolge selbst ist richtig und soll bleiben. Was fehlt, ist eine Grenze: **Werben,
-solange es Aussicht hat.** Denkbar ist, nach einigen erfolglosen Versuchen bei derselben
-Person weiterzuziehen oder das Werben zu beenden, wenn die Zuneigung schon hoch genug wäre
-und es nur an der Gegenseite hängt. Zu klären, wenn die Zuneigung mehr Zustände kennt als
-heute.
+Der Prüfstein bleibt derselbe wie bei Waren und Bauten: **Wo wirkt es?** Eine Kirche ohne
+Wirkung ist ein teures Haus mit einem Turm.
 
-### 73. NPCs kaufen nur nach dem Preis, nicht nach dem Menschen
+_Fertig, wenn:_ Eine Stadt hat eine Mehrheit, eine Minderheit und einen Streit darüber. (aus dem alten Phasenplan)
 
-**Wo einer kauft, ist im Spiel eine Beziehung und keine Rechenaufgabe.** Heute nimmt jeder
-NPC das billigste Angebot (`cheapestOffer`) — bei gleichem Preis entscheidet die
-Reihenfolge der Datenbank, und wer jahrelang beim selben Bäcker gekauft hat, wechselt für
-eine Münze.
+## Laufend und nie fertig
 
-Das lässt eine Mechanik ungenutzt, die es längst gibt: **Zuneigung** (`relationshipService`)
-steht zwischen je zwei Personen und wird bereits bei Wahlen ausgewertet. Beim Einkauf wäre
-sie an der richtigen Stelle — und sie gäbe dem Zeitverbringen einen wirtschaftlichen Wert,
-der bisher fehlt.
+### 15. Weltinhalte: Berufe, Waren und Rezepte
 
-Zu entwerfen ist, **wie stark sie wiegt**: Bei ungefähr gleichem Preis soll die sympathische
-Alternative gewinnen, nicht bei jedem. Naheliegend ist ein Aufschlag, den ein Käufer
-gedanklich hinzurechnet — wer mir zuwider ist, verlangt für mich gefühlt mehr. Dann bleibt
-der Preis das Hauptargument, und die Zuneigung entscheidet das Kopf-an-Kopf-Rennen.
+> **Hierher gehört auch Punkt 76** (niemand kann sich einen Ausbau leisten): Baumaterial
+> hat heute genau einen Abnehmer — den Bauwilligen —, und der baut höchstens einmal im
+> Leben. Eine Zimmerei stellt im Jahr das Zehnfache dessen her, was eine Stadt braucht.
+> Wer hier über Waren und Rezepte entscheidet, entscheidet mit, ob Zwischenprodukte
+> Endverbraucher bekommen.
 
-Zwei Dinge hängen daran: Ein Betrieb, der Kundschaft an sich bindet, hat einen Grund, sie
-gut zu behandeln — und ein Neuankömmling (Punkt 71) muss sich seine erst erarbeiten.
+Ortsnamen und Karte der Startregion, Warenkatalog mit Produktionsketten,
+Gebäudekatalog mit Ausbaustufen. Überwiegend Fleißaufwand — wächst mit den Phasen 4.5
+und 4.6.
 
-### 70. Niemand lernt ein Handwerk, das es nicht gibt
+**Die Richtung steht** (siehe `KONZEPT.md`, Abschnitt 8): Aus Fertigkeiten werden
+Berufe, jeder Beruf hat sein Gebäude und seine Rezepte. Skizziert sind der **Schmied**
+(Waffen, Rüstungen, Alltagsgerät aus Metall), der **Alchemist** (Heiltrank, Duftwasser,
+Gift) und der **Schneider** (Kleidung gegen Kälte, Kleidung für den Umgang mit anderen).
+Weitere kommen dazu.
 
-**Der Befund aus dem Messlauf nach 5.19** (2000 Ticks, frische Seed-Welt). Nach vierzig
-Spieljahren können alle acht Einwohner dasselbe:
+**Mit Phase 4.10 gebaut:** die **Baukette** — Holzfäller und Steinmetz gewinnen Holz,
+Stein und Erz, Zimmerei, Steinmetzhütte und Schmiede machen daraus Bretter, Quader und
+Eisen, und verbaut wird es in jedem Haus. Zwei neue Fertigkeiten (Holzarbeit, Bergbau)
+und der Nachweis, dass die Regel trägt: Die Ware wirkt, weil Bauen sie verbraucht.
 
-```
-Alheid   kann=[CONSTRUCTION:6 FORESTRY:8 SMITHING:6]
-Bertram  kann=[SMITHING:5]
-Cunne    kann=[CONSTRUCTION:5 SMITHING:7]
-...      kann=[SMITHING:5]
-```
+**Mit Phase 4.11 gebaut:** **Schneider** und **Alchemist** — Gewand, Duftwasser und
+Stärkungstrank. Beide wirken auf Größen, die stehen: Zuneigung (4.3) und Aktionspunkte.
 
-**`SMITHING` bei jedem, `BAKING` bei niemandem.** Der Grund ist einfach: Fertigkeiten
-wachsen durch Tun (`addPractice`), und getan wird, wo ein Gebäude steht. Die städtische
-Schmiede ist der einzige Arbeitsplatz für Tagelöhner, also schmieden alle. `CONSTRUCTION`
-haben die, die gebaut oder in der Zimmerei gearbeitet haben; `FORESTRY` hat, wer erntet.
+**Als Nächstes vorgesehen** (`KONZEPT.md`, Abschnitt 8): **Brauer und Taverne**. Bier
+schließt an eine Kette an, die schon steht — Getreide vom Acker, gemälzt und gebraut —, und
+gibt dem Acker seinen zweiten Abnehmer neben der Mühle. Die Taverne ist dann kein Laden,
+sondern ein Dienstleistungsbetrieb: Man geht hin, um Leute zu treffen, und das wirkt auf
+die Zuneigung. Zu klären ist, was ein Abend dort genau bewirkt und ob er billiger ist als
+derselbe Besuch unter vier Augen — sonst geht niemand hin.
 
-Damit läuft die Werkstattwahl aus 5.19 in eine Falle, die sie nicht selbst öffnen kann:
-Sie bevorzugt das eigene Handwerk — aber **wer nie gebacken hat, wird nie ein Backhaus
-bauen**, und backen kann nur, wo ein Backhaus steht. Ein Henne-Ei-Problem auf der Ebene
-der Fertigkeiten, und diesmal ein echtes: Anders als beim Baumaterial (Punkt 63) gibt es
-keine Ausnahme, die es von selbst auflöst.
+**Was beim Abgleich mit der mittelalterlichen Stadt noch fehlte** und hierher gehört, weil
+es Waren und Berufe sind:
 
-Drei Wege, und keiner ist offensichtlich richtig:
+- **Pferd und Fuhrwerk.** Reisen und Warentransport gibt es, aber kein Mittel dazu. Ein
+  Zugtier wäre die erste Ware, die nicht ein Bedürfnis deckt, sondern **Zeit spart** — und
+  damit für jeden verschieden viel wert. Es setzt Reisen voraus (Punkt 41).
+- **Bader und Badstube.** Der Ort, an dem die Heilkunst wirkt, und der zweite Anlass, Geld
+  für Wohlbefinden auszugeben. Hängt an Krankheit (Punkt 5) — vorher gibt es nichts zu
+  heilen.
+- **Maß, Gewicht und Münze.** Wer betrügt, verkauft zu wenig für zu viel. Das wäre eine
+  Handlung mit Risiko, die den Ruf kostet (Punkt 47), und eine Amtsaufgabe für den
+  Kämmerer: eichen und prüfen. Reizvoll, aber erst sinnvoll, wenn Ruf und Ämter stehen.
 
-- **Die Schule** (Punkt 24 und 4.7e). Sie bildet aus, und zwar unabhängig davon, was in
-  der Stadt schon steht — genau das wäre der Sinn: Wissen kommt von außen, nicht aus der
-  Nachahmung. Dann müssten NPCs ihre Kinder allerdings hinschicken **und** ein Fach
-  wählen, und beides ist offen.
-- **Ein Grundstock bei der Geburt.** Jeder bringt ein zufälliges Handwerk mit, in dem er
-  ein wenig kann. Billig zu bauen, aber es erklärt nicht, woher es kommt.
-- **Wer keinen Betrieb seines Fachs findet, baut den, den die Stadt braucht.** Also die
-  Regel aus 5.19 umkehren, sobald das eigene Können nirgends greift. Das löst die
-  Brotkette, macht die Wahl aber wieder zur Sache einer Preisliste.
+Offen bleiben die Erzeugnisse, deren Wirkung an fehlenden Systemen hängt: Heiltrank und
+Winterkleidung warten auf Krankheit (Punkt 5), Waffen, Rüstung und Gift auf den Kampf
+(Punkt 6).
 
-Der erste Weg ist der stimmigste und der teuerste. Solange keiner davon gebaut ist, bleibt
-Grünau eine Stadt aus Schmieden, die kein Brot backen kann.
+Der Prüfstein bleibt derselbe wie bei Fertigkeiten und Persönlichkeitsachsen: **Wo wirkt
+die Ware?** Deshalb ist dieser Punkt nicht so unabhängig, wie er aussieht — er hängt an
+Systemen, die es noch nicht gibt:
 
-**Nachtrag: Es gibt einen vierten, und er ist vermutlich der beste** — der **Zuzug**
-(Punkt 71). Ein Bäcker, der von außerhalb ankommt, bringt sein Handwerk mit; damit kommt
-Wissen in die Stadt, ohne dass jemand es dort erst erlernen müsste. Das ist zugleich die
-historisch richtige Antwort: Handwerk wanderte mit den Handwerkern.
+| Ware                    | wirkt auf             | wartet auf              |
+| ----------------------- | --------------------- | ----------------------- |
+| Heiltrank               | Krankheit             | Punkt 5                 |
+| Gift, Rüstung           | Kampf                 | Punkt 6                 |
+| Duftwasser              | Zuneigung beim Werben | nichts — 4.3 steht      |
+| Winterkleidung          | Krankheit, Kälte      | Punkt 5, Jahreszeiten ✓ |
+| Kleidung fürs Auftreten | Zuneigung             | nichts — 4.3 steht      |
+| Werkzeug                | Produktion            | 4.6                     |
 
-**Mit 5.96 hat das Mahlen eine eigene Fertigkeit** (`MILLING`). Mühle und Backhaus trugen
-bis dahin beide `BAKING`, und das hatte zwei Folgen, die der Messlauf vom 02.10.2026 zeigt:
-Die Bäckerin baute eine **Mühle**, weil unter gleich gut Beherrschtem das billigere Haus
-gewann — und solange die Mühle stand, galt Backen beim Zuzug als versorgt, obwohl in der
-Stadt niemand einen Laib backte. Migration 0027 gibt jedem, der eine Mühle besitzt oder in
-einer arbeitet, sein Können als `MILLING` mit.
+Was auf nichts wartet, lässt sich mit 4.6 sofort bauen; der Rest kommt, wenn sein System
+kommt. Eine Ware ohne Wirkung wird nicht gebaut.
 
-**Was der Zuzug trotzdem nicht leistet, steht in Punkt 114:** In 2000 Ticks kamen zwei
-Bäcker, auch in den tausend Ticks, in denen keine Mühle und kein Backhaus in Bürgerhand
-war.
+### 16. Balancing
+
+Wie stark wirkt was, wie schnell verfällt Zuneigung, was kostet welche Handlung, wie viel
+wirft ein Betrieb ab. Bewusst am laufenden Spiel justiert, nicht vorab am Reißbrett.
+Voraussetzung dafür ist, dass die Werte an einer Stelle stehen (Templates und Konstanten
+im Code) und nicht über die Logik verstreut sind.
+
+### 30. Was NPCs noch nicht tun
+
+**Erledigt (4.13):** Sie kaufen Grundstücke, bauen Werkstätten, pachten Flächen, ernten,
+stellen her und verkaufen — gesteuert über die Bedürfnishierarchie, mit der Entfaltung als
+oberster Stufe.
+
+**Erledigt (4.14):** Wohnhäuser bauen (samt Grundstück und Material), renovieren, Lohn
+aushängen.
+
+**Erledigt (5.66):** Eine Stelle _annehmen_. Aushängen konnten sie es seit 4.14, aber
+`isWorthTaking` verlangte mit `>` einen Lohn über der Tagelöhnerei — und `TAGELOHN` ist der
+einzige Lohn, den je ein Aushang dieser Welt nennt. `TAKE_JOB` war damit toter Code, und
+kein NPC hatte je eine Anstellung.
+
+Offen bleibt:
+
+- ~~**Ausbauen.**~~ **Erledigt (5.29), nachgemessen am 27.08.2026:** Die Handlungen gibt
+  es, und der Betriebsausbau wird auch genommen — im Lauf über 1500 Ticks (Saat 86) hebt
+  Konrad seine Zimmerei zwischen Tick 900 und 1200 auf Stufe 2. Dass er in 600 Ticks nicht
+  vorkam, war eine Frage der Dauer und des Geldes, nicht der Erreichbarkeit: Der Ausbau
+  kostet 340 plus Rücklage, und so viel hat in dieser Stadt lange niemand. Das ist Punkt
+  76 und nicht dieser hier.
+
+  ~~**Der Wohnhausausbau ist weiterhin nie vorgekommen.**~~ Anderer Grund als vermutet: Er
+  verlangt `!homeHasRoom`, und eine Kate für vier füllt sich langsam. **Kommt inzwischen
+  vor:** In den Messläufen aus der Grünau-Sicherung vom Dezember 2026 drei bis fünf
+  `UPGRADE_HOME` in 150 Ticks, und seit 0.11.8 (Punkt 128) auch der Werkstattausbau.
+
+- **Kinder zur Schule schicken** (das ist Punkt 24 und gehört hierher). **Das ist der letzte
+  offene Posten dieses Punkts** (Stand 10.12.2026).
+- ~~Sich um Ämter kümmern~~ **(4.15 erledigt):** Ein NPC-Bürgermeister bezahlt seine
+  Wache, erhält die Bauten, errichtet was fehlt, weist Land aus und setzt den Zehnt.
+- ~~**Verkaufen, was sie nicht brauchen.**~~ **Erledigt (5.18):** Sie hängten nur
+  Erzeugnisse des eigenen Betriebs aus — ein Bauer mit dreißig Getreide in der Kammer bot
+  nichts an, und wer gar keinen Betrieb hatte, verkaufte nie etwas. Jetzt geht der
+  Überschuss an den **Marktplatz**, gegen Standgeld. Behalten wird, was man braucht: Essen
+  bis zum Wochenvorrat, Zutaten des eigenen Betriebs, Baumaterial für den anstehenden Bau.
+
+### 12. Weitere öffentliche Gebäude, ihr Ausbau und ihre Wirkung
+
+**Entschieden (Phase 4.7c):** Öffentliche Gebäude verfallen wie private — der Zustand
+senkt den Ertrag, die Unterkunft nimmt weniger Leute auf. Einstürzen können sie nicht:
+Ein Rathaus, das zusammenfällt, nähme der Stadt die Wahl, und neu bauen kann es niemand.
+Der Bürgermeister richtet sie aus der Stadtkasse her; ein NPC im Amt tut das von selbst,
+sobald ein Bau unter die halbe Güte fällt.
+
+**Entschieden (4.7e, noch nicht gebaut):** Von jeder Art darf es **mehrere** geben. Die
+Begrenzung auf eins war eine Startannahme: Ein Rathaus je Stadt ist richtig, eine einzige
+Unterkunft nicht. Wächst die Bevölkerung, braucht sie mehr Dach. Einmalig bleiben nur die
+Bauten, die die Stadt als Ganzes betreffen — Rathaus, Marktplatz, Mauer. Die Grenze ist
+damit nicht mehr das Limit, sondern die Knappheit: Bauland, Kasse und der Unterhalt, denn
+drei Unterkünfte sind drei Bauten, die verfallen.
+
+Offen bleibt der **Katalog**: Welche Bauten gibt es noch, was kosten sie, was bewirken
+sie? Brunnen und Schule konkurrieren mit Wohnhäusern um knappes Bauland (eine echte
+politische Abwägung), eine Stadtmauer umschließt dagegen die ganze Region und braucht
+deshalb eine eigene Regel. Und ihr **Ausbau**: Bisher hat das Wachhaus eine Stufe und
+damit eine Stelle — wer eine größere Wache will, müsste ausbauen können, und das kann
+heute nur ein privater Eigentümer. Ausbauen oder ein zweites danebenstellen sind zwei
+Wege zum selben Ziel; vermutlich braucht es nur einen.
+
+**Die Kirche gehört ausdrücklich nicht dazu** (Punkt 39): Sie ist ein privater Betrieb, der
+von Gottesdiensten, Hochzeiten und Begräbnissen lebt, kein Bau aus der Stadtkasse. Der
+**Friedhof** dagegen schon — der Ort gehört der Stadt, die Feier der Kirche.
+
+Der Prüfstein ist derselbe wie bei Waren und Fertigkeiten: **Wo wirkt der Bau?** Ein
+Brunnen gegen Seuchen setzt Punkt 5 voraus; eine Mauer gegen Räuber und ein Löschteich
+gegen Brände hätten seit 4.8 dagegen sofort eine Wirkung — die Unglücke sind da, nur
+fehlt bisher jeder Bau, der gegen sie hilft. Die Wache ist der einzige.
 
 ### 67. Die NPC-Schleife ist zu teuer geworden
 
@@ -1148,255 +1850,6 @@ ist der naheliegendste Kandidat für die „Stadtlage je Tick" von oben: einmal 
 Stadt ermittelt, allen NPCs gereicht. Gemessen ist ihr Anteil nicht; vor dem Umbau gehört
 ein Abfragezähler daneben, wie bei 5.49.
 
-### 64. Jedes Gebäude und jede Pachtfläche braucht eine eigene Seite
-
-Zurzeit ist ein Gebäude eine Zeile in einer Liste, und eine gepachtete Fläche steht als
-„deine Pacht" im Umland. Was daran hängt — Zustand, Angestellte, Lohn, Bestand, Erträge,
-wer es errichtet hat und wann — ist entweder gar nicht zu sehen oder über mehrere Seiten
-verteilt.
-
-**Ein Gebäude ist ein Ding mit Geschichte, keine Zeile.** Es soll eine eigene Übersicht
-bekommen, erreichbar aus jeder Liste, in der es vorkommt — private Bauten, öffentliche
-Bauten und die genutzten Abbauflächen gleichermaßen. Für öffentliche Bauten schließt das
-an Punkt 12 an, für die Flächen an den Pachtvertrag.
-
-Offen ist der Zuschnitt: Was steht auf so einer Seite, was davon sieht nur der Besitzer,
-und was ist für jeden Einwohner sichtbar. Die Chronik ist der Maßstab — sie zeigt, dass
-öffentlich Sichtbares dem Spiel guttut.
-
-### 15. Weltinhalte: Berufe, Waren und Rezepte
-
-> **Hierher gehört auch Punkt 76** (niemand kann sich einen Ausbau leisten): Baumaterial
-> hat heute genau einen Abnehmer — den Bauwilligen —, und der baut höchstens einmal im
-> Leben. Eine Zimmerei stellt im Jahr das Zehnfache dessen her, was eine Stadt braucht.
-> Wer hier über Waren und Rezepte entscheidet, entscheidet mit, ob Zwischenprodukte
-> Endverbraucher bekommen.
-
-Ortsnamen und Karte der Startregion, Warenkatalog mit Produktionsketten,
-Gebäudekatalog mit Ausbaustufen. Überwiegend Fleißaufwand — wächst mit den Phasen 4.5
-und 4.6.
-
-**Die Richtung steht** (siehe `KONZEPT.md`, Abschnitt 8): Aus Fertigkeiten werden
-Berufe, jeder Beruf hat sein Gebäude und seine Rezepte. Skizziert sind der **Schmied**
-(Waffen, Rüstungen, Alltagsgerät aus Metall), der **Alchemist** (Heiltrank, Duftwasser,
-Gift) und der **Schneider** (Kleidung gegen Kälte, Kleidung für den Umgang mit anderen).
-Weitere kommen dazu.
-
-**Mit Phase 4.10 gebaut:** die **Baukette** — Holzfäller und Steinmetz gewinnen Holz,
-Stein und Erz, Zimmerei, Steinmetzhütte und Schmiede machen daraus Bretter, Quader und
-Eisen, und verbaut wird es in jedem Haus. Zwei neue Fertigkeiten (Holzarbeit, Bergbau)
-und der Nachweis, dass die Regel trägt: Die Ware wirkt, weil Bauen sie verbraucht.
-
-**Mit Phase 4.11 gebaut:** **Schneider** und **Alchemist** — Gewand, Duftwasser und
-Stärkungstrank. Beide wirken auf Größen, die stehen: Zuneigung (4.3) und Aktionspunkte.
-
-**Als Nächstes vorgesehen** (`KONZEPT.md`, Abschnitt 8): **Brauer und Taverne**. Bier
-schließt an eine Kette an, die schon steht — Getreide vom Acker, gemälzt und gebraut —, und
-gibt dem Acker seinen zweiten Abnehmer neben der Mühle. Die Taverne ist dann kein Laden,
-sondern ein Dienstleistungsbetrieb: Man geht hin, um Leute zu treffen, und das wirkt auf
-die Zuneigung. Zu klären ist, was ein Abend dort genau bewirkt und ob er billiger ist als
-derselbe Besuch unter vier Augen — sonst geht niemand hin.
-
-**Was beim Abgleich mit der mittelalterlichen Stadt noch fehlte** und hierher gehört, weil
-es Waren und Berufe sind:
-
-- **Pferd und Fuhrwerk.** Reisen und Warentransport gibt es, aber kein Mittel dazu. Ein
-  Zugtier wäre die erste Ware, die nicht ein Bedürfnis deckt, sondern **Zeit spart** — und
-  damit für jeden verschieden viel wert. Es setzt Reisen voraus (Punkt 41).
-- **Bader und Badstube.** Der Ort, an dem die Heilkunst wirkt, und der zweite Anlass, Geld
-  für Wohlbefinden auszugeben. Hängt an Krankheit (Punkt 5) — vorher gibt es nichts zu
-  heilen.
-- **Maß, Gewicht und Münze.** Wer betrügt, verkauft zu wenig für zu viel. Das wäre eine
-  Handlung mit Risiko, die den Ruf kostet (Punkt 47), und eine Amtsaufgabe für den
-  Kämmerer: eichen und prüfen. Reizvoll, aber erst sinnvoll, wenn Ruf und Ämter stehen.
-
-Offen bleiben die Erzeugnisse, deren Wirkung an fehlenden Systemen hängt: Heiltrank und
-Winterkleidung warten auf Krankheit (Punkt 5), Waffen, Rüstung und Gift auf den Kampf
-(Punkt 6).
-
-Der Prüfstein bleibt derselbe wie bei Fertigkeiten und Persönlichkeitsachsen: **Wo wirkt
-die Ware?** Deshalb ist dieser Punkt nicht so unabhängig, wie er aussieht — er hängt an
-Systemen, die es noch nicht gibt:
-
-| Ware                    | wirkt auf             | wartet auf              |
-| ----------------------- | --------------------- | ----------------------- |
-| Heiltrank               | Krankheit             | Punkt 5                 |
-| Gift, Rüstung           | Kampf                 | Punkt 6                 |
-| Duftwasser              | Zuneigung beim Werben | nichts — 4.3 steht      |
-| Winterkleidung          | Krankheit, Kälte      | Punkt 5, Jahreszeiten ✓ |
-| Kleidung fürs Auftreten | Zuneigung             | nichts — 4.3 steht      |
-| Werkzeug                | Produktion            | 4.6                     |
-
-Was auf nichts wartet, lässt sich mit 4.6 sofort bauen; der Rest kommt, wenn sein System
-kommt. Eine Ware ohne Wirkung wird nicht gebaut.
-
-### 24. NPC-Eltern und die Schule
-
-Der Schulbesuch ist bisher eine **Spielerhandlung**: Ein Spieler schickt seine Kinder
-hin, NPC-Eltern schicken niemanden. Damit bleibt die Bildung ein Vorrecht der Häuser, die
-jemand spielt — und eine Schule, die der Bürgermeister für die Stadt gebaut hat, steht die
-meiste Zeit leer.
-
-Nachzutragen ist die Regel, nach der ein NPC entscheidet. Die Persönlichkeitsachsen aus
-4.4a liegen bereit und sagen unterschiedliche Dinge: **Ehrgeiz** spricht dafür (wer nach
-oben will, will es auch für seine Kinder), **Geiz** dagegen (Schulgeld ist Geld, das jetzt
-weg ist und erst in Jahren wiederkommt), **Fleiß** ist zweischneidig — ein fleißiger Vater
-könnte sein Kind ebenso gut arbeiten lassen, denn der Schultag kostet dieselben
-Aktionspunkte.
-
-Zu klären ist außerdem, **wovon es sonst abhängt**: vom Vermögen (wer nichts hat, kann
-nicht), vom Schulgeld (ein Bürgermeister, der es auf null setzt, sollte einen sichtbaren
-Zulauf sehen — das ist der Reiz an der Stellschraube) und davon, ob überhaupt ein Lehrer
-da ist, der etwas beibringen kann.
-
-### 20. Verschleiß von Gegenständen
-
-**Für die Kleidung entschieden (4.11):** Ein Gewand hält drei Spieljahre, dann ist es hin
-— gespeichert wird nur der Zeitpunkt des Anziehens, alles andere ist eine Rechnung. Das
-ist die Bauart, die auch für den Rest taugt, und der Beleg, dass sie trägt.
-
-**Nicht nur Häuser verfallen, sondern auch alles, was man besitzt.** Ohne das kauft
-niemand ein zweites Mal: Ein Mantel, ein Hammer und ein Schwert werden einmal gekauft und
-halten ewig, und damit bricht die Nachfrage ein, sobald jeder einmal ausgestattet ist.
-Der Schneider hätte nach einer Generation nichts mehr zu tun. Der Verfall ist also keine
-Strafe, sondern die **Voraussetzung dafür, dass Handwerk ein Beruf bleibt** und nicht ein
-einmaliger Auftrag.
-
-Zu entscheiden ist, woran der Verschleiß hängt. Drei Möglichkeiten, mit unterschiedlichen
-Folgen:
-
-- **An der Zeit.** Ein Mantel hält so viele Spieljahre, dann ist er hin. Gleiche Bauart
-  wie beim Gebäude (4.5), lässt sich träge rechnen — aber er verschleißt auch in der
-  Truhe, was seltsam ist.
-- **Am Gebrauch.** Ein Werkzeug verliert bei jeder Schicht etwas, Kleidung bei jedem
-  Winter, eine Waffe bei jedem Kampf. Trifft die Sache genauer und braucht eine Zählung
-  je Stück statt je Stapel — der Vorrat ist heute eine Menge, kein Bestand einzelner
-  Dinge.
-- **Beides.** Realistisch und zwei Regeln, wo eine reichen könnte.
-
-Daran hängt die größere Frage: **Bleiben Gegenstände Stapel oder werden sie einzeln?** Ein
-Zustand je Stück heißt eine Zeile je Stück — bei Brot wäre das absurd, bei einem Schwert
-richtig. Vermutlich läuft es auf eine Trennung hinaus: Verbrauchsgüter bleiben eine Menge,
-Ausrüstung wird einzeln geführt. Diese Entscheidung fällt spätestens mit der ersten Ware,
-die länger hält als ein Bissen.
-
-**Entschieden am 11.10.2026: am Gebrauch.** Ein Werkzeug nutzt sich je Schicht ab, Kleidung je
-Winter, eine Waffe je Kampf. Dafür wird **Ausrüstung einzeln geführt**, Verbrauchsgüter
-bleiben eine Menge. Gebaut wird das mit der ersten Ware, die länger hält als ein Bissen.
-
-_Fertig, wenn:_ Ein Handwerk bleibt ein Beruf und wird nicht ein einmaliger Auftrag. (aus dem alten Phasenplan)
-
-### 23. Räuber als Beruf
-
-**Ein Beruf, den man ergreift wie jeden anderen.** Wer ihn wählt, baut eine Bande auf —
-das sind Angestellte wie in jeder Werkstatt, nur ist der Ertrag nicht Ware, sondern
-Beute: Überfälle auf Händler, Einbrüche in Häuser und Betriebe.
-
-Das Schöne daran ist, dass es fast nichts Neues braucht. Bande = `employment`, Unterschlupf
-= ein Gebäude, Beute = Waren und Münzen, die den Besitzer wechseln. Was fehlt, ist der
-Ausgang: Ob ein Überfall gelingt, entscheidet der Kampf (Punkt 6), und wogegen er sich
-richtet, entscheiden die Ereignisse aus 4.8. Deshalb steht der Räuber hinter beiden.
-
-Zu entwerfen ist vor allem das **Gegengewicht**. Ein Beruf, der nimmt, statt herzustellen,
-braucht ein Risiko, sonst ist er die dominante Strategie:
-
-- Die **Stadtwache** (4.7c ✓) ist das offensichtliche — sie wartet seit ihrem Bau auf
-  genau diese Aufgabe.
-- **Zuneigung und Ruf**: Wer beim Rauben erkannt wird, verliert sie bei den Bestohlenen
-  und ihren Häusern. Das trifft einen Räuber dort, wo es weh tut: bei der nächsten Wahl
-  und bei der Partnersuche.
-- **Verfolgung**: Was passiert mit einem überführten Räuber? Kerker, Pranger, Verbannung
-  — und wer spricht das Urteil? Naheliegend der Bürgermeister, womit das Amt seine dritte
-  Aufgabe bekäme.
-
-Offen ist auch, ob NPCs den Beruf ergreifen. Die Persönlichkeitsachsen liegen bereit —
-Mut und Verträglichkeit warten seit 4.4a auf eine Handlung, und Rauben wäre für beide
-die natürlichste.
-
-**Entschieden (16.08.2026): Ein Überfall braucht einen Täter.** Die Zufalls-Raubzüge aus
-4.8 sind ein Platzhalter und sollen verschwinden. Ein Überfall geht künftig von einer
-Person aus — NPC oder Spieler —, und wo niemand raubt, wird auch niemand beraubt. Das ist
-mehr als eine Umbuchung derselben Zahl: Es macht den Verlust zurechenbar (jemand hat die
-Münzen jetzt), es gibt der Stadtwache einen Gegner statt einer Wahrscheinlichkeit, und es
-verhindert Sätze wie den im Rathaus — „Stadtwache: 0 Wächter — mit 2 Raubzügen im Jahr
-ist zu rechnen" —, die einer Stadt ein Verbrechen ankündigen, das niemand begeht.
-
-In Grünau war das am 16.08. konkret zu sehen: Alheid Schmied wurde zweimal überfallen
-(Winter 96, Sommer 97, 11 und 6 Münzen) in einer Stadt aus acht besitzlosen Einwohnern,
-von denen keiner ein Räuber ist. Die Münzen sind niemandem zugefallen, sie sind
-verschwunden — und das in einer Wirtschaft, der ohnehin jede Münze fehlt (Punkt 63).
-
-**Vollzogen mit 5.40: Die Zufalls-Raubzüge sind entfernt.** Den Ausschlag gab ein zweiter
-Blick auf dieselbe Stadt. Grünau stand nach 97 Spieljahren bei 109 Münzen in der Kasse und
-hatte nie ein Wachhaus — `RAID_SHARE` nimmt ein Viertel der Stadtkasse, zweimal im
-Spieljahr, und deckelte sie damit strukturell unter den 420 Münzen, die ein Wachhaus samt
-Rücklage kostet. Die Stadt konnte sich die Wache nicht leisten, weil ihr das Fehlen der
-Wache das Geld nahm. Eine Armutsfalle, aus der sie nicht selbst herausfand: Ohne Kasse
-kein Bau, ohne Bau keine Kasse.
-
-Was gegangen ist: `raidChance`, `GUARD_EFFECT`, `loot`, `RAID_SHARE`, `RAIDS_PER_YEAR`,
-der Raub-Zweig in `hazardService` samt Zielauswahl und die Sicherheitszeile im Rathaus.
-Was geblieben ist: die Ereignisart `RAID`, damit die Chronik alte Raubzüge weiter erzählen
-kann, und das Wachhaus als Vorlage — es sagt jetzt in seiner Beschreibung, dass es zurzeit
-nichts zu bewachen gibt, statt 300 Münzen für nichts zu nehmen. Der NPC-Bürgermeister
-spart nicht mehr darauf: In `fehlenderBau` stand es an erster Stelle, jetzt kommen Schule
-und Unterkunft.
-
-Damit ist dieser Punkt kein Aufräumen mehr, sondern eine Lücke: **In Grünau geschieht
-zurzeit nur noch Feuer.** Was hier entworfen wird — Räuber mit Gesicht, eine Wache mit
-Gegner —, füllt sie.
-
-_Fertig, wenn:_ Ein NPC ergreift den Beruf, und die Stadt reagiert darauf. (aus dem alten Phasenplan)
-
-### 30. Was NPCs noch nicht tun
-
-**Erledigt (4.13):** Sie kaufen Grundstücke, bauen Werkstätten, pachten Flächen, ernten,
-stellen her und verkaufen — gesteuert über die Bedürfnishierarchie, mit der Entfaltung als
-oberster Stufe.
-
-**Erledigt (4.14):** Wohnhäuser bauen (samt Grundstück und Material), renovieren, Lohn
-aushängen.
-
-**Erledigt (5.66):** Eine Stelle _annehmen_. Aushängen konnten sie es seit 4.14, aber
-`isWorthTaking` verlangte mit `>` einen Lohn über der Tagelöhnerei — und `TAGELOHN` ist der
-einzige Lohn, den je ein Aushang dieser Welt nennt. `TAKE_JOB` war damit toter Code, und
-kein NPC hatte je eine Anstellung.
-
-Offen bleibt:
-
-- ~~**Ausbauen.**~~ **Erledigt (5.29), nachgemessen am 27.08.2026:** Die Handlungen gibt
-  es, und der Betriebsausbau wird auch genommen — im Lauf über 1500 Ticks (Saat 86) hebt
-  Konrad seine Zimmerei zwischen Tick 900 und 1200 auf Stufe 2. Dass er in 600 Ticks nicht
-  vorkam, war eine Frage der Dauer und des Geldes, nicht der Erreichbarkeit: Der Ausbau
-  kostet 340 plus Rücklage, und so viel hat in dieser Stadt lange niemand. Das ist Punkt
-  76 und nicht dieser hier.
-
-  **Der Wohnhausausbau ist weiterhin nie vorgekommen.** Anderer Grund als vermutet: Er
-  verlangt `!homeHasRoom`, und eine Kate für vier füllt sich langsam. Ein Sackgassenverdacht
-  besteht nicht, geprüft ist es aber auch nicht.
-
-- **Kinder zur Schule schicken** (das ist Punkt 24 und gehört hierher).
-- ~~Sich um Ämter kümmern~~ **(4.15 erledigt):** Ein NPC-Bürgermeister bezahlt seine
-  Wache, erhält die Bauten, errichtet was fehlt, weist Land aus und setzt den Zehnt.
-- ~~**Verkaufen, was sie nicht brauchen.**~~ **Erledigt (5.18):** Sie hängten nur
-  Erzeugnisse des eigenen Betriebs aus — ein Bauer mit dreißig Getreide in der Kammer bot
-  nichts an, und wer gar keinen Betrieb hatte, verkaufte nie etwas. Jetzt geht der
-  Überschuss an den **Marktplatz**, gegen Standgeld. Behalten wird, was man braucht: Essen
-  bis zum Wochenvorrat, Zutaten des eigenen Betriebs, Baumaterial für den anstehenden Bau.
-
-### 16. Balancing
-
-Wie stark wirkt was, wie schnell verfällt Zuneigung, was kostet welche Handlung, wie viel
-wirft ein Betrieb ab. Bewusst am laufenden Spiel justiert, nicht vorab am Reißbrett.
-Voraussetzung dafür ist, dass die Werte an einer Stelle stehen (Templates und Konstanten
-im Code) und nicht über die Logik verstreut sind.
-
-## Befunde aus der laufenden Welt
-
-Der Umbau selbst ist abgeschlossen (siehe `ENTWICKLUNG.md`). Was von seiner letzten Phase
-übrig blieb, ist keine Architektur mehr, sondern das, was ein Spiel braucht, bevor Fremde
-es benutzen dürfen.
-
 ### 75. Die Testläufe dauern zu lange
 
 **Gemessen am 20.08.2026, auf vier Kernen:** Die volle Suite braucht rund **sieben
@@ -1465,33 +1918,6 @@ der langsamsten Simulation.
 
 Die volle Suite braucht damit **gut zwei Minuten** (133–141 s). Was bleibt, ist dasselbe wie
 in Punkt 67: Die Simulationen und Messläufe hängen an der Tickzeit.
-
-### 77. Was das Inventar noch nicht kann
-
-**Gebaut ist die Grenze** (5.33): Zwanzig Stück am Leib, dazu, was das Dach hergibt,
-geprüft an der einen Stelle, durch die jeder Zugang führt. Drei Fragen bleiben offen —
-alle drei erst fällig, wenn der Warenkatalog wächst.
-
-- **Gezählt wird in Stücken, nicht in Pfund.** Ein Gewicht je Ware hätte mehr Farbe: Ein
-  Bruchstein ist kein Kräuterbüschel. Verworfen wurde es, weil jede künftige Ware einen
-  Wert bräuchte und „17 von 60 Pfund" sich schlechter überschlagen lässt als „17 von 60
-  Stück". Die Entscheidung lässt sich nachholen, ohne dass mehr als die Innereien von
-  `inventory.logic.ts` sich ändern — fällig mit Punkt 15, sobald Werkzeug und Waffen
-  dazukommen, denn spätestens dann steht ein Amboss neben einer Nadel in derselben Zeile.
-- **Die Kammer trägt keine Einzelstücke.** Solange eine Ware nur eine Menge ist, geht das
-  auf; ein Schwert mit einem Namen, ein Gewand mit einem Zustand oder ein Erbstück
-  (`KONZEPT.md`, Abschnitt 6) verlangt eine Zeile je Gegenstand statt je Sorte. Das ist
-  derselbe Umbau, den Punkt 20 (Verschleiß) ohnehin verlangt.
-- **Beim Tod fällt sie einfach weg.** `Inventory` hängt per `onDelete: CASCADE` am
-  Charakter; was jemand bei sich hatte, ist mit ihm verschwunden. Für Brot ist das
-  gleichgültig, für ein Erbstück nicht. Gehört zu Punkt 51 (Mitgift, Testament, Stiftung)
-  und wird mit ihm entschieden.
-
-**Was heute schon zu beobachten wäre:** Der Messlauf über 400 Ticks kannte keinen einzigen
-Fall von `CHAMBER_FULL` — die vollste NPC-Kammer hielt vier Laibe Brot, weil Ware seit
-5.24 dort liegen bleibt, wo sie entsteht. Die Grenze trifft heute nur den Spieler, der
-hortet. Beißt sie später auch bei NPCs, ist das ein Befund und keine Panne: Dann hat einer
-mehr, als er tragen kann, und muss etwas damit anfangen.
 
 ### 85. Der Kornspeicher backt aus dem Nichts — verteuert mit 5.86
 
@@ -1761,170 +2187,22 @@ auf dem Uberspace. Nach dem Deploy: 30 Lebende wie zuvor, Tick 6173.
 `scripts/gruenau-sql.sh`: eine Mühle und eine Bäckerei in Bürgerhand und Brot am Markt.
 Dann wird die Rücknahme (`abae0f8`) zurückgenommen, als eigene Version.
 
-### 89. Ein Betrieb je Handwerk, für immer
+## Befunde aus der laufenden Welt
 
-**Befund vom 23.08.2026.** `fehlendeWerkstatt` baut, was noch nicht steht — und nur das.
-Die Begründung im Kommentar ist richtig (wer die vierte Bäckerei danebenstellt, ruiniert
-sich und den Markt), aber die Regel kennt kein Maß:
+Was die laufende Welt oder ein Messlauf gezeigt hat und noch nicht ganz erledigt ist.
 
-- **Keine zweite, wenn die Stadt wächst.** Eine Bäckerei für zweihundert Einwohner kann nur
-  über `UPGRADE_WORKSHOP` wachsen — und das kann sich niemand leisten (Punkt 76).
-- **Kein Nachrücken, wenn einer wegfällt.** Stirbt die einzige Zimmerin ohne Erben, fällt
-  der Bau an die Stadt und kommt unter den Hammer (Punkt 79). Findet sich kein Bieter,
-  steht er weiter da, in städtischer Hand, ohne dass jemand darin arbeitet — und **belegt
-  die Lücke dauerhaft**. Der Beruf ist tot, die Stelle gilt als besetzt. (Dasselbe Muster
-  wie Punkt 86, nur nicht vom Weltaufbau, sondern von einem Erbfall ausgelöst.)
-- **Kein Ausstieg.** Ein Betrieb, der nichts absetzt, wird nicht aufgegeben, nicht verkauft
-  und geht nicht ein. Er bleibt stehen und hält den Platz.
+**Stand der Wirtschaft am 04.10.2026** (bis zum 10.12.2026 ein eigener Abschnitt):
 
-**Damit ist die Zahl der Betriebe keine Größe der Wirtschaft, sondern eine Konstante der
-Vorlagenliste** — heute sieben CRAFT-Vorlagen, davon eine durch die Stadt gesperrt. Das ist
-die Obergrenze, unabhängig davon, wie groß Grünau wird.
+**Die Brotkette trägt.** Im Lauf auf 5.101 (Saat 86, 2000 Ticks) kaufen Bäckereien Mehl
+(`BUY_INPUT` 892), die Stadt wächst auf 68 Häuser, und der Kornspeicher bringt nur noch 660
+Münzen — er überbrückt kaum noch etwas. Die größte Einnahme der Stadt ist die Grundsteuer.
+Was jetzt ansteht, steht in den Punkten darunter und bei 85: der Lauf ohne Kornspeicher,
+die überschießende Zahl der Mühlen (116) und der vierte Weg des Umsattelns (115).
 
-**Zu entwerfen ist, woran sich „die Stadt braucht noch eine" bemisst.** Einwohnerzahl je
-Betrieb wäre die einfachste Zahl, unbediente Nachfrage die ehrlichere (wer wollte kaufen
-und fand nichts?) — letztere setzt aber voraus, dass irgendwo mitgeschrieben wird, was
-nicht zustande kam, und das ist Punkt 90. Gehört zusammen mit Punkt 34 (wer einen Betrieb
-führen darf) und Punkt 15 entschieden.
+**Und ohne Kornspeicher** (5.103, gemessen am 09.10.): 77 Häuser, 63 Lebende, ein Hungertoter. Gründer und Zugezogene bringen Proviant mit; seit 0.5.105 läuft das alles live, nur der Kornspeicher bleibt dort, bis die Live-Welt eine eigene Kette hat (Punkt 85).
 
-**Gebaut mit 5.95 — für Nahrung.** `fehlendeWerkstatt` gibt ein Handwerk wieder frei, wenn
-seine Ware knapp ist: Liegt am Markt und in den Betriebslagern weniger, als die Stadt in
-einem Spieljahr isst (`supplyNeeded` in `need.logic.ts`, ein Laib alle vierzig Ticks und
-Kopf), steht der Betrieb wieder zur Wahl. Ein Rohbau desselben Handwerks zählt als
-Antwort, damit nicht alle zugleich dieselbe Bäckerei beginnen (Punkt 88). Der Kornspeicher
-zählt bewusst **nicht** als Versorgung — sonst wäre Brot nie knapp.
-
-**Gemessen hat es nichts bewegt**, und der Grund ist lehrreich: Gefragt wird nur, wer noch
-keine Werkstatt hat, und der einzige Bäcker der Stadt hatte 180 Münzen gegen ein Backhaus
-für 220. Die Knappheit wurde erkannt; bezahlen konnte sie niemand. Für Bretter und Quader
-bleibt es bei einem Betrieb je Handwerk — für sie gibt es keine Verzehrzahl.
-
-**Ein Fehler im ersten Anlauf, festgehalten:** Die Knappheit wurde nur geprüft, wenn
-**jedes** Handwerk schon vergeben war. Fehlte irgendeines, kam die zweite Bäckerei nie zur
-Wahl. Der Test dazu war rot, die beiden Gegenproben grün — und keiner prüfte die Knappheit,
-weil die Bäckerin kein Baumaterial hatte und die Wahl auf die Zimmerei auswich (5.87).
-
-### 90. Die NPC-Entscheidung hat kein Gedächtnis
-
-**Befund vom 23.08.2026** — eine Einordnung, kein neuer Einzelfehler: Er benennt, was die
-Punkte 73, 76 und 89 gemeinsam voraussetzen.
-
-`decideNpcAction` ist eine reine Funktion über einen Zustand, der **ausschließlich aus dem
-Jetzt** besteht. Kein NPC weiß, was er letzte Woche versucht hat, was sich verkauft hat,
-wem er etwas schuldet oder was er vorhat. Vier Folgen:
-
-- **Keine Rückkopplung von Absatz auf Produktion.** `if (state.canCraft) return 'CRAFT'`
-  fragt, ob Zutaten da sind — nie, ob das Erzeugnis je einen Käufer fand. Das ist Punkt 76,
-  und dort steht der Weg schon: „Wer viel unverkauft aushängen hat, stellt nichts mehr
-  her." Hier ist nachzutragen, **warum das keine Bedingung ist, die man ergänzt**:
-  `NpcState` hat kein Feld dafür. Verkäufe je Zeitraum sind eine neue Art von Wissen und
-  müssen irgendwo stehen — am ehesten am Betrieb.
-- **Keine Preisbildung.** `SELL` hängt immer `basePrice` aus, jeder Kauf nimmt
-  `cheapestOffer`. Damit gibt es in dieser Welt keinen Preis, sondern eine Konstante:
-  Knappheit erzeugt kein Signal, Überfluss auch nicht. Ein Lager mit 725 Brettern und ein
-  leeres kosten dasselbe. Niemand zieht je ein Angebot zurück — `withdrawOffer` hat genau
-  einen Aufrufer, die Marktseite eines Spielers. Solange das so ist, dreht jedes Balancing
-  an Zahlen, auf die niemand reagiert.
-- **Zwei der sechs Achsen sind tot.** `courage` und `agreeableness` werden gewürfelt,
-  vererbt und weitergereicht, aber in keiner Entscheidung ausgewertet (Punkt 7 nennt das
-  bereits). Der Unterschied zwischen zwei NPCs ist heute: wann sie essen, wie viel sie
-  horten, ob sie werben und Kleidung kaufen, ob sie unternehmen — vier Schwellen.
-- **Determinismus ohne Streuung.** Gleicher Zustand ergibt gleiche Handlung. In einer Stadt
-  mit acht ähnlichen Lagen ist das Herdenverhalten, und es verstärkt Punkt 88.
-
-**Zu entscheiden ist die Reihenfolge.** Das Gedächtnis für Verkäufe trägt zugleich Punkt 76
-und Punkt 89 (unbediente Nachfrage) und ist deshalb der erste Kandidat. Die Preisbildung
-ist die größere Arbeit und gehört hinter Punkt 15, weil sie ohne Verwendungen nichts zu
-bewerten hat.
-
-**Entschieden am 11.10.2026: zuerst das Verkaufsgedächtnis.** Es trägt Punkt 76 und die
-unbediente Nachfrage aus Punkt 89 gleich mit. Die Preisbildung folgt danach und bleibt
-hinter Punkt 15.
-
-### 91. Der Takt ist nicht atomar — erste Hälfte behoben (5.73)
-
-**Befund vom 23.08.2026.** `schlagen()` stellt zuerst die Weltuhr (`advanceWorld` schreibt
-`currentTick` und `lastTickAt`), und **danach** handelt die Stadt. Alles Weitere ergibt sich
-aus `lastTickAt` — also kommt eine angefangene Stunde nie wieder.
-
-**Zwei Wege, auf denen eine Stunde halb stattfindet:**
-
-- **Der Prozess endet mitten in `actForNpcs`** (Absturz, Deploy zur vollen Stunde). Die
-  vordere Hälfte der Einwohner hat gehandelt, die hintere nicht. Wegen Punkt 88 trifft es
-  reproduzierbar dieselben Leute.
-- **Ein einzelner NPC wirft.** `ausfuehren` hatte keinen eigenen Schutz; die Ausnahme lief
-  bis in das `try` von `schlagen()`. Der Rest der Schleife fiel aus — und mit ihm
-  **alles, was danach steht**: Zuzug, Wahl, Amtshandlungen, Versteigerungen, Grundsteuer,
-  Sold, Unglück und das Sterben. Ein kaputter Datensatz legte also nicht einen Einwohner
-  still, sondern die ganze Stunde, und im Log stand eine Zeile.
-
-**Der zweite ist behoben (5.73).** `actForNpcs` fängt je Einwohner: Der Fehlschlag wird
-unter `UNKNOWN/EXCEPTION` gebucht — dort, wo der Ticker ohnehin warnt — und mit der Kennung
-des Betroffenen protokolliert. Ein stillschweigend gefangener Fehler wäre schlimmer als der
-Absturz, weil ihn niemand fände.
-
-**Nicht als `IDLE` gebucht**, und das ist die Überlegung dahinter: Das läge nahe, verletzte
-aber die Zusicherung, dass zu jedem Müßiggang ein Grund gehört — und die Gründe in
-`IDLE_REASONS` sind Entscheidungen über ein Leben, kein Unfall im Code. Wer abstürzt, hat
-nichts gewählt und steht deshalb in keiner Handlungszählung.
-
-**Wie das geprüft wird, ist der interessante Teil.** Ein kaputter Charakter lässt sich
-nicht herstellen: `RegionId` darf nicht `null` sein, und ein Verweis ins Leere bricht am
-Fremdschlüssel — die Datenbank ist strenger als der Code. Gemockt wird in diesem Projekt
-nirgends. Also nimmt `actForNpcs` den Schritt als Parameter, wie `reapTheDead` den Würfel,
-und der Test lässt genau einen Einwohner werfen. Belegt ist beides: Mit der Naht, aber ohne
-den `catch` fliegt die Ausnahme aus `actForNpcs` heraus und reißt den Lauf mit; mit ihm
-handeln alle übrigen weiter.
-
-**Offen bleibt die erste Hälfte:** ein Vermerk, bis wohin ein Tick abgearbeitet ist. Das
-ist die Voraussetzung dafür, den Takt später aus einem Cron gegen einen geschützten
-Endpunkt zu rufen — was in `ticker.ts` ohnehin als der robustere Weg vermerkt ist.
-
-### 92. Der Verwalter arbeitet ohne Ende
-
-**Befund vom 23.08.2026.** `decideCaretakerAction` lässt für abwesende Spieler nur die
-erhaltenden Handlungen zu und schickt alles andere zur Arbeit:
-
-```ts
-if (state.workAvailable && state.actionPoints > 0) return 'WORK';
-```
-
-Die Begründung ist gut (Zeit, die am Deckel verfällt, ist ohnehin verloren). Zwei Folgen
-sind es nicht:
-
-- **Wer wegbleibt, kommt reicher zurück.** Ein Anwesender gibt Punkte für Werben, Bauen,
-  Herstellen und Ausbauen aus; der Verwalter darf nichts davon und verdingt sich stattdessen
-  jede Stunde. Abwesenheit ist damit die ertragreichste Spielweise — das Gegenteil dessen,
-  was 5.5 wollte.
-- **Er übt immer dasselbe.** Die Lohnarbeit ist seit 5.26 `REPAIR_FOR_HIRE`, und die übt
-  `CONSTRUCTION` — jede Schicht, ein Leben lang. Punkt 70 beschreibt dieselbe Monokultur
-  noch mit `SMITHING`; das stammt aus der Zeit der städtischen Schmiede und **gehört dort
-  richtiggestellt**: Der Befund gilt weiter, nur heißt das Handwerk inzwischen anders.
-
-**Zu entscheiden ist, wie viel ein Verwalter verdienen darf.** Denkbar: gar keine
-Lohnarbeit über das hinaus, was Essen und Instandhaltung kosten; oder ein Anteil der
-Punkte, der ungenutzt verfällt. „Erhalten ja, entscheiden nein" ist der richtige Satz — er
-sollte nur auch für den Geldbeutel gelten.
-
-**Entschieden am 11.10.2026:** Ein Verwalter arbeitet für Lohn nur so weit, wie Essen und
-Instandhaltung es verlangen — dann ruht er. „Erhalten ja, entscheiden nein" gilt auch für den
-Geldbeutel: Wer zurückkommt, findet sein Haus und seinen Hunger versorgt, aber keinen Schatz.
-**Umgesetzt mit 0.6.2** in `decideCaretakerAction`: Lohnarbeit nur, solange das Geld unter
-`caretakerNeed` liegt — Rücklage plus, wenn das Haus verfällt und Material fehlt, dessen
-Preis (das Herrichten selbst kostet seit 5.78 keine Münze). Auch die Arbeit, die die
-Hierarchie selbst vorschlägt, fällt darunter: Sparen auf ein Grundstück oder ein Haus ist
-ein Vorhaben, und das fasst der Spieler. Fällt der Tagelohn weg, fragt der Verwalter die
-Hierarchie ein zweites Mal ohne ihn — so kommt er zum Renovieren, das sonst hinter dem
-Sparen stand. Ungemessen: wie oft Verwalter in der laufenden Welt überhaupt greifen.
-
-**Erweitert mit 0.7.1:** Der Verwalter verkauft, was im Betrieb liegt, zum Katalogpreis. Er
-stellt nichts her und bedient keinen Marktstand. Anlass war Grünau am 07.11.2026: Die einzige
-Zimmerei gehörte `testt`, der seit Tick 5650 fort war, und ihre 56 Bretter kamen nie an den
-Markt. Damit stand auch die Instandsetzung still (Punkt 98). Erledigt ist die Frage damit
-nicht: Was der Verwalter verkauft, wird nicht nachproduziert. Ist das Lager leer, fehlt die
-Zimmerei wieder, solange der Spieler fort bleibt.
-
-**Offen bleibt die zweite Hälfte** (immer dasselbe Handwerk).
+Die Übersicht vom 29.08.2026, die hier stand, ist mit ihren Punkten ins Archiv gezogen
+(`ERLEDIGTE_PUNKTE.md`, am Ende).
 
 ### 98. Renoviert wird fast nie, und ein Brand kann eine Stadt um ihr Handwerk bringen
 
@@ -2129,191 +2407,6 @@ Danach Punkt 126: Mit einer Zufriedenheit sieht der Bürgermeister mehr als den 
 **Zu beobachten nach dem Deploy:** Das Waisenhaus lebt vom Brot am Markt, und dort lagen am
 07.11. nur zwei Laibe. Die Zeile `Waisen ohne Versorgung` im Log zeigt, wenn das nicht reicht.
 
-## Die Wirtschaft — Stand 04.10.2026
-
-**Die Brotkette trägt.** Im Lauf auf 5.101 (Saat 86, 2000 Ticks) kaufen Bäckereien Mehl
-(`BUY_INPUT` 892), die Stadt wächst auf 68 Häuser, und der Kornspeicher bringt nur noch 660
-Münzen — er überbrückt kaum noch etwas. Die größte Einnahme der Stadt ist die Grundsteuer.
-Was jetzt ansteht, steht in den Punkten darunter und bei 85: der Lauf ohne Kornspeicher,
-die überschießende Zahl der Mühlen (116) und der vierte Weg des Umsattelns (115).
-
-**Und ohne Kornspeicher** (5.103, gemessen am 09.10.): 77 Häuser, 63 Lebende, ein Hungertoter. Gründer und Zugezogene bringen Proviant mit; seit 0.5.105 läuft das alles live, nur der Kornspeicher bleibt dort, bis die Live-Welt eine eigene Kette hat (Punkt 85).
-
-Die Übersicht vom 29.08.2026, die hier stand, ist mit ihren Punkten ins Archiv gezogen
-(`ERLEDIGTE_PUNKTE.md`, am Ende).
-
-### 114. Der Zuzug fragt nach Gebäuden, nicht nach Bedarf
-
-**Befund vom 02.10.2026.** `skillToBring` bringt bevorzugt ein Handwerk, das in der Stadt
-fehlt, und „fehlt" heißt: kein Gebäude dieses Fachs in Bürgerhand. Ackerbau, Holzarbeit
-und Bergbau haben aber **kein eigenes Werkstattgebäude**; sie hängen an Pachtflächen und
-gelten deshalb **immer** als fehlend. Im Messlauf kamen in 2000 Ticks zwei Bäcker — auch in
-den tausend Ticks, in denen keine Mühle und kein Backhaus in Bürgerhand standen, war Backen
-nur eines von fünf, sechs Losen.
-
-**Zu entwerfen:** Der Zuzug sollte nach dem fragen, was knapp ist — dieselbe Rechnung wie
-in Punkt 89 —, statt nach dem, was fehlt. Gehört zu Punkt 115.
-
-### 115. Wer nichts absetzt, sattelt nicht um
-
-**Befund vom 02.10.2026.** Am Ende eines Laufs lagen 500 Bretter bei der Zimmerei, 617
-Quader bei der Steinmetzhütte und 98 Gewänder bei der Schneiderei — während die Stadt
-verhungerte. Niemand, dessen Ware liegen bleibt, wechselt zu einer, die fehlt:
-
-- Die Werkstattwahl fragt nur, wer **noch keine** Werkstatt hat, und dort entscheidet das
-  eigene Können vor der Knappheit.
-- Eine Anstellung nimmt nur, wer **keine** hat (`TAKE_JOB` in `sicherheit`).
-- Ein Betrieb, der nichts absetzt, wird nicht aufgegeben (Punkt 89).
-
-**Entschieden am 02.10.2026:** Alle drei Wege sollen gehen — in dieser Reihenfolge, je
-ein Schritt mit eigener Messung:
-
-1. **Werkstattwahl nach Bedarf.** Knappheit schlägt Können: Ein Zimmermann, dessen Bretter
-   auf Halde liegen, baut die Bäckerei, wenn Brot fehlt.
-2. **Anstellung im knappen Betrieb.** Wer nichts absetzt, nimmt eine Stelle dort an, auch
-   wenn er schon eine hat — und lernt dabei das Handwerk. Daran hängt
-   `WORK/EMPLOYER_BROKE` (300 Fehlschläge je Lauf): Wer einstellt, muss zahlen können.
-3. **Den eigenen Betrieb umstellen.** Wer eine Werkstatt voller unverkäuflicher Ware hat,
-   gibt sie auf und sattelt um. Hängt an Punkt 113, denn die aufgegebene Werkstatt braucht
-   einen Abnehmer.
-
-**Offen ist das Maß für „liegt auf Halde".** Für Nahrung gibt es die Verzehrzahl aus
-Punkt 89; für Bretter und Quader gibt es keine, ihr Bedarf hängt daran, wer gerade baut.
-
-**Die ersten beiden Wege sind gebaut (02.10.2026), gemessen ist noch keiner:**
-
-- **5.98 — Werkstattwahl nach Bedarf.** Knappes geht in `fehlendeWerkstatt` vor dem
-  Können. Damit das nicht Bäckereien neben eine Stadt ohne Mühle stellt, kennt die
-  Knappheit jetzt auch **Zutaten**: Ein Handwerk ist knapp, wenn seine Ware gegessen
-  **oder** von bestehenden Betrieben verarbeitet wird und weniger bereitliegt als nötig —
-  für Zutaten zehn Durchgänge je Verarbeiter (`INPUT_BUFFER_BATCHES`). Steht ein Backhaus
-  ohne Mehl, ist die Mühle knapp. Die Knappheitsfrage liegt dafür in `supplyService`.
-- **5.99 — Anstellung im knappen Betrieb.** Wer keinen eigenen Betrieb hat, wechselt in
-  eine Stelle bei einem Betrieb mit knapper Ware, auch aus einer bestehenden heraus
-  (`takeJob(…, kuendigen)`, alte und neue Stelle in einer Transaktion). Nur, wenn seine
-  jetzige Stelle nicht selbst knapp ist — sonst pendelte er —, und nur, wenn der
-  Arbeitgeber zehn Schichten bezahlen kann (`canCarryNewHand`). Bei der Arbeit lernt er
-  das Handwerk.
-
-Der dritte Weg — den eigenen Betrieb aufgeben — steht aus. Vor ihm gehört 5.97 (Punkt 113) entschieden, denn wer aufgibt, braucht eine Versteigerung, die an den Richtigen geht.
-
-**Gemessen am 03.10.2026 (Stand 5.99, Saat 86, 2000 Ticks)** gegen die Basis 5.96 und den
-Einbruch von 5.97:
-
-|                     |   5.96 |  5.97 |  5.99 |
-| ------------------- | -----: | ----: | ----: |
-| Häuser am Ende      |     52 |    30 |    28 |
-| Bäckereien / Mühlen |  8 / 1 | 1 / 0 | 2 / 1 |
-| `BUY_INPUT`         |    254 |     1 |   104 |
-| Tode (davon Not)    | 10 (1) | 9 (4) | 7 (2) |
-| `GRANARY`           |   3728 |  5700 |  4972 |
-| Bauland versteigert |     12 |    24 |    45 |
-
-**Die Kette kommt zurück, die Stadt wächst nicht.** Mühle mit Mehl im Laden, Bäckereien,
-die einkaufen, dreizehn Stellenwechsel, die wenigsten Toten der drei Läufe — und **zwei**
-Bäckereien statt acht, was zu Punkt 116 passt: Seit die Knappheit Zutaten kennt, liest sie
-fehlendes Mehl nicht mehr als fehlende Bäckerei. Gewachsen ist die Stadt trotzdem nicht;
-der Grund lag beim Bauland (Punkt 113, behoben mit 5.100 und 5.101).
-
-**Für Schritt 4 vorgemerkt:** Am Ende lagen 1336 Quader bei der Steinmetzhütte, 5056 Holz
-und 1832 Erz am Markt.
-
-### 117. Wer Grund hat, soll ihn nutzen — oder dafür zahlen
-
-**Aus der Entscheidung zu Punkt 113 (03.10.2026).** „Manchmal ist haben besser als
-brauchen — man kann ja bauen und dann Leute einstellen, dann trägt sich das vielleicht
-selbst." Mit 5.100 bietet für Bauland nur, wer darauf bauen will; das schneidet den Horter
-ab, aber auch den Unternehmer, den der Satz meint. Zwei Dinge fehlen dafür:
-
-- **Ein zweiter Betrieb.** In der Entscheidungslogik gibt es niemanden, der eine weitere
-  Werkstatt gründet und Leute darin arbeiten lässt — `BUILD` wählt nur, wer noch keine hat.
-  Ein Unternehmer, der das tut, wäre der Grund, warum Haben besser ist als Brauchen. Sobald
-  es ihn gibt, gehört seine Absicht in `bauabsicht` (auctionService).
-- **Eine Last auf unbebautem Grund** (Variante A aus Punkt 113). Wer Bauland hält und nicht
-  bebaut, zahlt — etwa eine höhere Grundsteuer auf leere Parzellen. Wer hortet, verliert
-  Geld; wer baut, nichts. Historisch nicht fern: Bauzwang und Heimfall bei Brachliegen
-  kannten viele Stadtrechte. Das wäre eine Gesetzesart für den Bürgermeister und gehört zu
-  Punkt 50 (Bauordnung).
-
-**Die Lücke, die beides berührte, ist mit 0.8.0 geschlossen:** Grund ließ sich nicht wieder
-abgeben. In Grünau waren am 07.11.2026 20 von 52 privaten Grundstücken unbebaut, und auf jedes
-lief Grundsteuer. Jetzt gibt ein NPC leeren Grund bis fünf Ticks vor dem Steuertermin auf, wenn
-er die Schuld nicht zahlen kann, Spieler können es jederzeit. Der Boden fällt ohne Entschädigung
-an die Stadt und kommt unter den Hammer. Das spät gelegte Fenster verhindert, dass jemand
-Land ersteigert, abgibt und wieder ersteigert. Ungemessen, ob es die Hungerlage spürbar lindert.
-Verwalter geben nichts auf, das bleibt dem Spieler vorbehalten. Wer zu
-viel hat, kann ihn weder verkaufen noch der Stadt zurückgeben.
-
-## Aus dem alten Phasenplan
-
-Drei Vorhaben standen bis zum 11.10.2026 nur in `ENTWICKLUNG.md` (Phasen 7 und 8), ohne eigene
-Nummer — obwohl andere Punkte auf ihnen aufbauen. Mit der Bauordnung haben sie eine.
-
-### 118. Verträge zwischen Charakteren
-
-Es gibt bisher genau einen Vertrag — die Anstellung. Es kommen drei dazu: **Bauauftrag**
-(Punkt 35), **Kredit** (Punkt 43) und **Lehrvertrag** für fremde Kinder (Punkt 45). Statt
-dreimal „A bietet, B nimmt an" zu bauen, entsteht die Form einmal: ein Angebot mit
-Bedingungen, das jemand annehmen oder ablehnen kann, und das danach in beide Richtungen
-bindet.
-
-_Fertig, wenn:_ Ein Angebot, das jemand annehmen oder ablehnen kann, ist eine Sache und
-nicht drei.
-
-### 119. Die zweite Stadt
-
-Gründung auf einer Kachel ohne Nachbarstadt (Punkt 31); alles, was heute regionsblind ist,
-wird regionsfähig. Der eigentliche Umbau — jede Abfrage, die stillschweigend „die
-Startstadt" annimmt, muss danach zwei Orte vertragen. **Vorher zählen**, wie viele Stellen
-das wirklich sind, statt es zu schätzen.
-
-_Fertig, wenn:_ Zwei Städte laufen nebeneinander, jede mit eigener Kasse, Wahl und Chronik.
-
-### 120. Fernhandel
-
-Eine Lieferung (`shipment`) mit Ankunfts-Tick, und Preisunterschiede zwischen Städten, die
-sie lohnend machen. Erst damit gibt es etwas zu überfallen, das nicht in derselben Stadt
-steht (Punkt 23), und etwas, worauf ein Zoll (Punkt 50) greifen kann.
-
-_Fertig, wenn:_ Eine Karawane bindet Kapital und kommt an — oder nicht.
-
-## Aus der Arbeit an Punkt 116
-
-### 121. Weniger Geburten bei Saat 86 — Zufall oder Mechanismus?
-
-**Befund vom 11.10.2026**, beim Messlauf zu 0.5.111 (Punkt 116, siehe `ERLEDIGTE_PUNKTE.md`).
-Dieselbe Stadt, je 2000 Ticks:
-
-| Saat 86         | vorher | nur Vorrat 3 | Vorrat 3 + Signal |
-| --------------- | -----: | -----------: | ----------------: |
-| Lebende am Ende |     58 |           49 |                45 |
-| Geburten        |     36 |           26 |                25 |
-| Häuser          |     74 |           78 |                61 |
-
-Bei Saat 7 leben nachher sieben **mehr** (46 → 53, Geburten 29 → 28), bei Saat 42 gleich
-viele (43, Geburten 21 → 21). Eine von drei Städten also, und eine kleine Änderung verschiebt
-jeden späteren Verlauf — **Zufall ist möglich.** Was dagegen spricht: Der Rückgang tritt bei
-86 in **beiden** Varianten auf, mit fast derselben Zahl, obwohl die eine 78 Häuser hat und
-die andere 61. Am Wohnraum allein liegt es demnach eher nicht.
-
-**Der Verdacht, ausdrücklich ungeprüft:** Mit dem kleineren Vorrat liegt weniger Mehl auf
-Lager und mehr Brot am Markt; wer Kinder will, braucht nach `npc.logic` Rücklage und Dach.
-Ob sich an der Rücklage junger Paare etwas verschoben hat — weil weniger Lohn in der Kette
-fließt, seit weniger Mühlen gebaut werden —, ist eine Vermutung und keine Messung.
-
-**Nachtrag vom 08.11.2026 — erst neu messen, dann deuten.** Zwei Läufe mit derselben Saat
-waren bis 0.8.4 nicht zwingend gleich: Die Ids kamen aus `randomUUID()` statt aus dem
-Saat-Würfel, und jede Abfrage, die in Id-Folge liefert, brachte so echten Zufall in den
-Lauf (nachgewiesen: 2 × 400 Ticks Saat 86 gingen ab Tick 250 auseinander). Seit 0.8.4
-zählen die Ids im Messlauf hoch, und die Läufe sind bitgleich. Wie viel von der Tabelle
-oben Zufall dieser Art war, ist offen — sie gehört mit 0.8.4 wiederholt, ehe jemand nach
-einem Mechanismus sucht.
-
-**Zu klären, bevor jemand eingreift:** Wann im Lauf gehen die Geburten auseinander? Woran
-scheitern die Paare, die keine Kinder bekommen — Ehe, Dach, Platz, Geld? `MEASURE_TRACE`
-auf ein Paar aus 86 und die Zahlen je 250 Ticks im Bericht reichen dafür. Und: eine vierte
-und fünfte Saat, um zu sehen, ob 86 die Ausnahme ist.
-
 ### 124. Bauland entsteht zu langsam — eine Erschließung braucht den ganzen Lauf
 
 **Befund vom 08.11.2026**, Saat 86, 600 Ticks, 0.8.5. Die Restklasse „sonstiges“ aus 0.8.3
@@ -2392,123 +2485,3 @@ als hineinpasst. Ohne das wanderte der Fehler nur weiter — nach dem Material s
 
 **Die Kasse bleibt die offene Frage.** Bei Saat 86 gehen 4239 von 4881 eingenommenen Münzen
 als Lohn hinaus, fast alles für die Erschließung; aus derselben Kasse kommt das Waisenbrot.
-
-### 125. Familien ziehen zu — und wer allein kommt, folgt dem Heiratsmarkt
-
-**Anlass, 08.11.2026:** Grünau hatte keine einzige ledige erwachsene Frau mehr. Von 22
-Zuzügen waren 14 Männer und 8 Frauen — ein Münzwurf, der schiefging. Jede der acht hat
-geheiratet, vier Männer blieben ledig. Geburten hängen an Frauen.
-
-**Gebaut mit 0.9.0:**
-
-- **Haushaltsformen** (`planHousehold`): allein 50 %, Paar 20 %, Familie mit ein bis drei
-  Kindern 20 %, Großfamilie mit ein oder zwei Großeltern 10 %. Passt der Haushalt nicht in
-  die freien Betten, schrumpft er. Eine Familie gründet ein Haus; Ehe und Abstammung sind
-  gesetzt (der Vater ist Kind der Großeltern), damit Erbe und Vormundschaft greifen. Jeder
-  Erwachsene bringt Geld und ein Handwerk mit, möglichst ein anderes als der Partner;
-  Kinder ziehen sofort in die Unterkunft. Ehrgeiz und Fleiß fest nur für die Eltern.
-- **Wer allein kommt, folgt dem Heiratsmarkt** (`arrivalGender`): Chance auf eine Frau =
-  (ledige Männer + 1) / (alle Ledigen + 2).
-- **Gemessen** im Abschnitt `=== ZUZUG UND HEIRATSMARKT ===`: Ankünfte je Form, Köpfe,
-  ledige Erwachsene im Mittel, Ticks mit einseitigem Heiratsmarkt.
-- Nebenbei: Die Chronik schrieb bei jeder Ankunft „ist **sein** Handwerk“, auch bei Frauen.
-
-**Vorher/nachher, 1000 Ticks:**
-
-|                            | Saat 86 alt | Saat 86 neu | Saat 1 alt | Saat 1 neu |
-| -------------------------- | ----------: | ----------: | ---------: | ---------: |
-| Lebende am Ende            |          31 |      **45** |         25 |     **37** |
-| Geburten                   |          11 |          12 |          5 |         10 |
-| Zuzug (Köpfe)              |          14 |          26 |         12 |         19 |
-| Frauen-Ticks ledig (18–45) |          75 |         988 |         54 |       1610 |
-
-**Was offen ist: Jetzt kippt der Heiratsmarkt nach der anderen Seite.** Im Mittel warten
-1,0 bis 1,6 ledige Frauen auf 0,1 ledige Männer; 614 bzw. 875 Ticks lang gab es keinen
-ledigen Mann, während eine Frau wartete. Die Regel für den Einzelnen gleicht das aus — aber
-nur 4 von 17 Ankünften kamen allein (erwartet die Hälfte; am Würfel liegt es nicht, ein
-Probelauf über fünf Millionen Würfe ergab 49,7 %). Und mitgebrachte Töchter werden
-erwachsen, ohne dass jemand für sie mitkommt.
-
-**Mögliche Hebel:** Bei einseitigem Heiratsmarkt öfter einen Einzelnen schicken; oder die
-Form selbst nach dem Bedarf richten. Erst mit mehr Saaten nachmessen, ob 4 von 17 Pech war.
-
-## Zufriedenheit
-
-### 126. Zufriedenheit am Charakter
-
-**Anlass, 10.11.2026 (Punkt 122):** Der Bürgermeister sah nur seine Kasse und erhöhte die
-Steuer, während die Stadt verhungerte. Ein Steuerausfall ist ein Hinweis, aber kein Maß dafür,
-wie es den Leuten geht. Und gewählt wird bisher allein nach Zuneigung (`npcService`, `VOTE`):
-Was ein Amtsinhaber im Amt tut, spielt für seine Wiederwahl keine Rolle.
-
-**Die Idee:** Ein Wert am Charakter, abgeleitet aus der Bedürfnishierarchie, die es seit 5.88
-gibt (Überleben, Sicherheit, Zugehörigkeit, Ansehen, Entfaltung) — wer nur ums Überleben
-kämpft, ist unzufrieden, wer bei Entfaltung ist, nicht. Dazu Abzüge für Lasten, die man
-spürt: Hunger, eine Steuer, die einen großen Teil des Geldes nimmt, keine Arbeit. **Träge**,
-wie die Zuneigung: Ein hungriger Tag treibt niemanden fort, ein hungriges Jahr schon.
-
-**Wer ihn nutzt, je ein eigener Schritt:**
-
-- **Der Bürgermeister** liest die Stimmung der Stadt und senkt Steuern, ehe gestorben wird.
-- **Die Wahl:** Unzufriedenheit belastet die Zuneigung zum Amtsinhaber — dann hat ein
-  ehrgeiziger Bürgermeister einen Grund für Steuergeschenke, gerade vor der Wahl. Gehört zu
-  Punkt 47 (Ruf aus Taten, hier aus der Amtsführung). Die Wahl allein reicht als Bremse nicht:
-  Sie kommt alle fünf Jahre, die Hungerwelle von 2026 war in fünf Jahren durch.
-  **Auch Auszahlungen zählen** (Wunsch vom 10.11.2026): Armenspeisung und Armengeld aus
-  0.11.0 sollen die Beliebtheit des Amtsinhabers heben — wer in der Not hilft, wird
-  wiedergewählt. Das ist zugleich die Bremse gegen das Horten: Eine volle Kasse bringt keine
-  Stimmen, eine, die in der Not gibt, schon.
-- **Kündigen:** Wer unzufrieden ist und anderswo eine Stelle sieht, geht. Bisher kann nur der
-  Arbeitgeber das Verhältnis beenden. Gehört zu Punkt 33.
-- **Wegziehen:** Punkt 127.
-
-**Zuerst messen:** Im ersten Schritt steht der Wert nur im Messbericht, damit sich prüfen
-lässt, ob er zeigt, was er soll, ehe etwas an ihm hängt.
-
-### 127. Wegziehen
-
-**Die Stadt wächst bisher nur und schrumpft nur durch den Tod.** Wer lange sehr unzufrieden
-ist, soll gehen können — dann verliert eine schlecht geführte Stadt ihre Leute, und eine gut
-geführte zieht sie an. Damit hinge auch der Zuzug nicht mehr allein an Gebäuden (Punkt 114).
-
-**Zu entscheiden:** Was mit Haus, Grund und Werkstatt geschieht (Verkauf, Heimfall, Erbe wie
-beim Tod?), wer mitgeht (Ehepartner, Kinder, Mündel), was Bindung ausmacht (Familie, Grund,
-Amt halten fest) und ob Weggezogene zurückkehren können.
-
-### 128. Ausbaumaterial wird gekauft, aber kaum verbaut
-
-**Befund vom 06.12.2026**, nebenbei beim Messen für 0.11.4 (aus der Sicherung vom selben Tag,
-300 Ticks, Saat 1): `BUY_UPGRADE_MATERIAL` 957-mal, im Kassenbuch −9.036 Münzen, dazu nur
-**4** `UPGRADE_HOME` und kein einziges `UPGRADE_WORKSHOP`. Mit dem Fix aus 0.11.4 fast
-gleich (980, −9.576, 4), der Befund bestand also schon vorher. Im 20-Tick-Probelauf waren
-es 102 Käufe.
-
-**Offen ist, wohin das Material geht.** Möglich: Es wird für einen Ausbau gekauft, der dann
-an etwas anderem scheitert, und die Kammer läuft voll. Oder es geht als Reparaturholz oder
-im Verkauf wieder weg, und gekauft wird von vorn. Erster Schritt: `MEASURE_TRACE` auf
-einen der Käufer, Kammer und Ausbau-Schalter Tick für Tick ansehen.
-
-**Behoben mit 0.11.8 (10.12.2026).** Das Material ging im Verkauf wieder weg — und zwar
-gleich doppelt falsch:
-
-1. **`marktUeberschuss` kannte das Ausbaumaterial nicht.** Behalten wurde nur, was Neubau,
-   Renovierung und Werkstatt brauchen. Die Bretter für den Ausbau galten als Überschuss und
-   gingen im nächsten Tick auf den Marktplatz. Belegt mit einer Protokollzeile je Kauf und
-   Verkauf (40 Ticks, Sicherung vom 10.12., Saat 1): Ein NPC kaufte neunmal ein bis drei
-   Bretter auf zwölf und verkaufte sie jedes Mal sofort wieder; 40 der 120 Marktverkäufe
-   waren Bretter.
-2. **Es wurde auf den falschen Ausbau gespart.** `auszubauen` nahm jedes fertige Wohnhaus,
-   auch eines mit freien Betten, obwohl der Kommentar „das Haus, wenn es voll ist“ sagte.
-   Ein Werkstattbesitzer mit Haus beschaffte Bretter für den Hausausbau, wählte dann
-   `UPGRADE_WORKSHOP` und scheiterte an Quadern und Eisen, die er nie kaufte. Deshalb gab es
-   nie einen Werkstattausbau.
-
-**Messung** (150 Ticks, Sicherung vom 10.12., Saat 1, vorher → nachher):
-`BUY_UPGRADE_MATERIAL` 282 → 46, Ausgaben dafür −2.820 → −1.098 Münzen, Standgeld −452 → −4,
-`UPGRADE_WORKSHOP` 0 → **3**. Bei den Leuten bleiben 517 Münzen mehr, in der Stadtkasse
-genauso viel weniger — das ist das Standgeld, das vorher für den Wiederverkauf in die Kasse
-floss. `UPGRADE_HOME` ging von 5 auf 3, **ungeklärt**. Geburten und Zuzüge sind in beiden Läufen
-gleich, an mehr oder weniger vollen Häusern liegt es also nicht. Naheliegend, aber nicht
-gemessen: Bretter werden knapper. Vorher kamen die Wiederverkäufe zurück auf den Markt, jetzt
-verbrauchen die drei Werkstattausbauten Bretter, die vorher im Kreis gingen. Zu prüfen mit
-einem längeren Lauf und mehreren Saaten, dazu der Bretterbestand am Markt.

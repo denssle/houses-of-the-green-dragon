@@ -67,6 +67,7 @@ Ausgelagert am 04.10.2026, als das Erledigte vierzig Prozent der Liste ausmachte
 | 112 | Ein Betrieb im Umland stand außerhalb des Steuerrechts — **behoben (5.94)**                              | —          | erledigt  |
 | 113 | Eine Versteigerung, bei der niemand bieten darf — **behoben mit 5.97, 5.100, 5.101**                     | —          | erledigt  |
 | 116 | Wie viele Menschen eine Bäckerei satt macht — **erledigt mit 0.5.111**                                   | —          | erledigt  |
+| 128 | Ausbaumaterial gekauft und wieder verkauft — **behoben mit 0.11.8**                                      | —          | erledigt  |
 
 **Gestrichene Nummern.** Zehn Punkte sind erledigt und samt Abschnitt aus der Liste
 gefallen — Code und Text verweisen aber weiter auf sie, denn die Kommentare stammen aus der
@@ -3526,3 +3527,41 @@ wieder auftaucht.
 besaß, schrieb Tick für Tick eine Stelle aus, die `offerJob` ablehnte. `canOfferJob` ist
 für Rohbauten jetzt falsch. Saat 2, 600 Ticks: 34 Fehlschläge vorher, 0 nachher, der übrige
 Bericht unverändert.
+
+### 128. Ausbaumaterial wird gekauft, aber kaum verbaut
+
+**Befund vom 06.12.2026**, nebenbei beim Messen für 0.11.4 (aus der Sicherung vom selben Tag,
+300 Ticks, Saat 1): `BUY_UPGRADE_MATERIAL` 957-mal, im Kassenbuch −9.036 Münzen, dazu nur
+**4** `UPGRADE_HOME` und kein einziges `UPGRADE_WORKSHOP`. Mit dem Fix aus 0.11.4 fast
+gleich (980, −9.576, 4), der Befund bestand also schon vorher. Im 20-Tick-Probelauf waren
+es 102 Käufe.
+
+**Offen ist, wohin das Material geht.** Möglich: Es wird für einen Ausbau gekauft, der dann
+an etwas anderem scheitert, und die Kammer läuft voll. Oder es geht als Reparaturholz oder
+im Verkauf wieder weg, und gekauft wird von vorn. Erster Schritt: `MEASURE_TRACE` auf
+einen der Käufer, Kammer und Ausbau-Schalter Tick für Tick ansehen.
+
+**Behoben mit 0.11.8 (10.12.2026).** Das Material ging im Verkauf wieder weg — und zwar
+gleich doppelt falsch:
+
+1. **`marktUeberschuss` kannte das Ausbaumaterial nicht.** Behalten wurde nur, was Neubau,
+   Renovierung und Werkstatt brauchen. Die Bretter für den Ausbau galten als Überschuss und
+   gingen im nächsten Tick auf den Marktplatz. Belegt mit einer Protokollzeile je Kauf und
+   Verkauf (40 Ticks, Sicherung vom 10.12., Saat 1): Ein NPC kaufte neunmal ein bis drei
+   Bretter auf zwölf und verkaufte sie jedes Mal sofort wieder; 40 der 120 Marktverkäufe
+   waren Bretter.
+2. **Es wurde auf den falschen Ausbau gespart.** `auszubauen` nahm jedes fertige Wohnhaus,
+   auch eines mit freien Betten, obwohl der Kommentar „das Haus, wenn es voll ist“ sagte.
+   Ein Werkstattbesitzer mit Haus beschaffte Bretter für den Hausausbau, wählte dann
+   `UPGRADE_WORKSHOP` und scheiterte an Quadern und Eisen, die er nie kaufte. Deshalb gab es
+   nie einen Werkstattausbau.
+
+**Messung** (150 Ticks, Sicherung vom 10.12., Saat 1, vorher → nachher):
+`BUY_UPGRADE_MATERIAL` 282 → 46, Ausgaben dafür −2.820 → −1.098 Münzen, Standgeld −452 → −4,
+`UPGRADE_WORKSHOP` 0 → **3**. Bei den Leuten bleiben 517 Münzen mehr, in der Stadtkasse
+genauso viel weniger — das ist das Standgeld, das vorher für den Wiederverkauf in die Kasse
+floss. `UPGRADE_HOME` ging von 5 auf 3, **ungeklärt**. Geburten und Zuzüge sind in beiden Läufen
+gleich, an mehr oder weniger vollen Häusern liegt es also nicht. Naheliegend, aber nicht
+gemessen: Bretter werden knapper. Vorher kamen die Wiederverkäufe zurück auf den Markt, jetzt
+verbrauchen die drei Werkstattausbauten Bretter, die vorher im Kreis gingen. Zu prüfen mit
+einem längeren Lauf und mehreren Saaten, dazu der Bretterbestand am Markt.
