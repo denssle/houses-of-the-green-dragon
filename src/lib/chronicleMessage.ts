@@ -126,7 +126,11 @@ function satz(entry: ChronicleLine): string {
 		case 'BUILDING_BUILT':
 			return `${haus} wurde errichtet${entry.subject ? ` — von ${wer}` : ''}.`;
 		case 'BUILDING_RENOVATED':
-			return `${wer} hat ${haus} herrichten lassen (${entry.value ?? 0} Münzen).`;
+			// **Der Wert sind Zustandspunkte, keine Münzen** (0.11.9). Seit 5.78 kostet eine
+			// Renovierung kein Geld mehr, sondern Arbeit; der Satz sprach trotzdem weiter von
+			// Münzen und nannte dabei die Punkte. „Herrichten lassen" stimmte auch nicht mehr:
+			// Wer renoviert, legt selbst Hand an.
+			return `${wer} hat ${haus} ausgebessert.`;
 		case 'BUILDING_RUINED':
 			// **Der Name aus der Zeile, nicht aus dem Gebäude** (5.85): Das ist zu diesem
 			// Zeitpunkt gelöscht, und die Auflösung ergab „jemand".

@@ -208,7 +208,17 @@ export async function die(
 			'DEATH',
 			tot.dataValues.RegionId,
 			tick,
-			{ subjectId: characterId, dynastyId: tot.dataValues.DynastyId, value: alter },
+			// **Die Ursache steht im Datenfeld, nicht im Satz** (0.11.9). Die Chronik nennt
+			// weiterhin nur das Alter (siehe `dominantRisk`: für einen Nachruf zu grob), aber
+			// wer die Toten einer Stadt auszählt, soll nicht nachrechnen müssen. Ohne sie
+			// ließ sich der Tod der dreizehnjährigen Irmintrud nur über Alter, Sättigung und
+			// den Code rekonstruieren.
+			{
+				subjectId: characterId,
+				dynastyId: tot.dataValues.DynastyId,
+				value: alter,
+				detail: cause
+			},
 			t
 		);
 		if (erbeId) {

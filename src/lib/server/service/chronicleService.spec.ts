@@ -129,6 +129,18 @@ describe('Die Chronik', () => {
 
 			const chronik = await chronicleService.getChronicle({ regionId: stadtId });
 			expect(chronicleMessage(chronik[0])).toBe('Alte ist mit 71 Jahren gestorben.');
+			expect(chronik[0].detail).toBe('AGE');
+		});
+
+		// **Die Ursache für die Auswertung, nicht für den Satz** (0.11.9).
+		it('ein Hungertod: die Ursache im Datenfeld, der Satz bleibt beim Alter', async () => {
+			const kind = await person('Kind', { birthTick: JETZT - yearsToTicks(13) });
+
+			await lifecycleService.die(kind, JETZT, 'HUNGER');
+
+			const chronik = await chronicleService.getChronicle({ regionId: stadtId });
+			expect(chronik[0].detail).toBe('HUNGER');
+			expect(chronicleMessage(chronik[0])).toBe('Kind ist mit 13 Jahren gestorben.');
 		});
 
 		it('ein Erbfall — als eigener Eintrag neben dem Tod', async () => {

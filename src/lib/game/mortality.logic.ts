@@ -84,7 +84,8 @@ export function diesThisTick(age: number, roll: number, extraRiskPerYear = 0): b
  * Das genügt für die Frage, für die es gebaut wurde (Punkt 96, 5.71): Ob eine Stadt an
  * ihrer Steuer zugrunde geht oder schlicht altert, entscheidet sich an Dutzenden von
  * Todesfällen und nicht an einem. Für einen einzelnen Nachruf wäre es zu grob — die
- * Chronik nennt deshalb weiterhin nur das Alter.
+ * Chronik nennt deshalb weiterhin nur das Alter. Gespeichert wird die Zuschreibung seit
+ * 0.11.9 trotzdem, im Feld `detail` des Eintrags: zum Auszählen, nicht zum Vorlesen.
  */
 export const DEATH_CAUSES = ['AGE', 'HUNGER'] as const;
 export type DeathCause = (typeof DEATH_CAUSES)[number];

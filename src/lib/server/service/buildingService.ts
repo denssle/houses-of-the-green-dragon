@@ -952,6 +952,21 @@ export async function renovateBuilding(
 		);
 		// Renovieren schult das Bauen — vier Aktionspunkte, vier Uebungen.
 		await skillService.addPractice(characterId, 'CONSTRUCTION', RENOVATION_ACTION_POINT_COST, t);
+		// **Auch die private Renovierung kommt in die Chronik** (0.11.9). Bis dahin schrieb
+		// nur der Bürgermeister mit, wenn er ein städtisches Haus herrichtete. Ob ein Bürger
+		// sein Haus instand hielt, ließ sich danach nur aus `lastConditionTick` erraten —
+		// und das überschreibt jede Renovierung, so dass von einem Haus nur die letzte
+		// übrig blieb. Beim Nachprüfen des Sparziels aus 0.11.4 fehlte genau das.
+		const grundstück = gebäude.dataValues.PlotId
+			? await PlotModel.findByPk(gebäude.dataValues.PlotId, { transaction: t })
+			: null;
+		await chronicleService.record(
+			'BUILDING_RENOVATED',
+			grundstück?.dataValues.RegionId ?? eigentümer.dataValues.RegionId,
+			tick,
+			{ subjectId: characterId, buildingId, value: ergebnis.repaired },
+			t
+		);
 		return { ok: true, spent: 0 } as const;
 	});
 }

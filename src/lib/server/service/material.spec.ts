@@ -4,6 +4,7 @@ import { sequelize } from '$lib/db/sequelize';
 import '$lib/db/db';
 import { Building } from '$lib/db/model/building';
 import { Character } from '$lib/db/model/character';
+import { Event } from '$lib/db/model/event';
 import { Inventory } from '$lib/db/model/inventory';
 import { Plot } from '$lib/db/model/plot';
 import { Region } from '$lib/db/model/region';
@@ -184,6 +185,28 @@ describe('Baumaterial', () => {
 			// Nur Bretter, kein Stein und kein Eisen: Wer sein Haus pflegt, kommt billig weg.
 			expect(await vorrat(besitzerin, 'PLANK')).toBeLessThan(50);
 			expect(await vorrat(besitzerin, 'BLOCK')).toBe(50);
+		});
+
+		// **Und es steht in der Chronik** (0.11.9) — vorher nur, wenn der Bürgermeister
+		// renovierte. Ein gescheiterter Versuch schreibt nichts.
+		it('schreibt einen Chronikeintrag mit den gewonnenen Zustandspunkten', async () => {
+			const besitzerin = await person();
+			const haus = await verfallenesHaus(besitzerin);
+			await buildingService.renovateBuilding(besitzerin, haus);
+			expect(await Event.count({ where: { kind: 'BUILDING_RENOVATED', buildingId: haus } })).toBe(
+				0
+			);
+
+			await material(besitzerin, 50);
+			await buildingService.renovateBuilding(besitzerin, haus);
+
+			const eintraege = await Event.findAll({
+				where: { kind: 'BUILDING_RENOVATED', buildingId: haus }
+			});
+			expect(eintraege).toHaveLength(1);
+			expect(eintraege[0].dataValues.subjectId).toBe(besitzerin);
+			expect(eintraege[0].dataValues.value).toBeGreaterThan(0);
+			expect(eintraege[0].dataValues.RegionId).not.toBeNull();
 		});
 	});
 
