@@ -1,55 +1,106 @@
 /**
- * Namen für Neugeborene.
+ * Namen für Neugeborene und Zugezogene.
  *
  * Bewusst im Code und nicht in der Datenbank: Das ist Weltinhalt wie die Gebäudevorlagen,
- * er wächst mit dem Spiel und niemand soll ihn zur Laufzeit ändern. Der Vorrat darf klein
- * sein — Namensgleichheit ist mittelalterlich der Normalfall, und Charaktere werden über
- * ihre Herkunft unterschieden, nicht über einen eindeutigen Namen.
+ * er wächst mit dem Spiel und niemand soll ihn zur Laufzeit ändern. Namensgleichheit ist
+ * mittelalterlich der Normalfall, und Charaktere werden über ihre Herkunft unterschieden,
+ * nicht über einen eindeutigen Namen.
+ *
+ * **Verdoppelt mit 0.11.6**, von 19 auf 38 je Geschlecht. Mit 19 hießen in Grünau bei 59
+ * Lebenden sechs Leute Odilia und je vier Gisela, Hedwig, Kunigunde, Sigward und
+ * Thiedrada — mehr, als ein Dorf glaubhaft trägt, und genug, dass Auswertungen der
+ * Chronik zweimal den Falschen erwischten (Odilia im Messlauf, Norbert beim Verfall).
+ * Ausgewertet wird trotzdem nach der Kennung, nie nach dem Namen; der größere Vorrat
+ * macht das nur seltener nötig.
+ *
+ * **Keine Schreibvarianten nebeneinander.** Bis 0.11.5 standen Cunigunde neben Kunigunde
+ * und Conrad neben Konrad: zwei Lose für denselben Namen, und in der Datenbank zwei
+ * Schreibungen für eine Person. Neue Namen sollen sich deshalb auch nicht nur in einer
+ * Silbe von einem alten unterscheiden (kein Thietmar neben Dietmar, keine Mathilde neben
+ * Mechthild).
  *
  * Erweitern gehört zu Punkt 15 der offenen Punkte (Weltinhalte).
  */
 export const NEUGEBORENE = {
 	FEMALE: [
 		'Adelheid',
+		'Agnes',
+		'Benedicta',
+		'Berchta',
 		'Bertrada',
-		'Cunigunde',
+		'Brunhild',
+		'Clementia',
 		'Dietlinde',
+		'Engelburg',
 		'Ermgard',
 		'Frideswid',
+		'Fridarun',
+		'Gerberga',
+		'Gertrud',
 		'Gisela',
 		'Hedwig',
+		'Hildegard',
+		'Hiltrud',
+		'Ida',
+		'Imma',
 		'Irmintrud',
+		'Jutta',
 		'Kunigunde',
 		'Liutgard',
 		'Mechthild',
 		'Nortrud',
+		'Oda',
 		'Odilia',
+		'Reginlind',
 		'Richinza',
 		'Sibylla',
+		'Swanhild',
+		'Tetta',
 		'Thiedrada',
 		'Uta',
-		'Walburga'
+		'Walburga',
+		'Wendelgard',
+		'Wiborada'
 	],
 	MALE: [
+		'Adalbert',
 		'Anselm',
+		'Arnold',
 		'Baldemar',
-		'Conrad',
+		'Bernward',
+		'Bruno',
+		'Burchard',
+		'Dankwart',
 		'Dietmar',
+		'Eberhard',
 		'Eckhart',
+		'Egino',
 		'Folkmar',
 		'Gerwin',
+		'Gottschalk',
+		'Gunther',
 		'Hartmut',
+		'Heribert',
+		'Hugo',
 		'Ingram',
 		'Konrad',
+		'Lambert',
+		'Liudger',
 		'Ludolf',
 		'Meinhard',
 		'Norbert',
+		'Notker',
+		'Ortwin',
 		'Otfried',
+		'Poppo',
 		'Reimar',
+		'Ruprecht',
 		'Sigward',
 		'Thankmar',
 		'Ulrich',
-		'Wigbert'
+		'Walram',
+		'Wigbert',
+		'Wolfram'
 	]
 } as const satisfies Record<'FEMALE' | 'MALE', readonly string[]>;
 
