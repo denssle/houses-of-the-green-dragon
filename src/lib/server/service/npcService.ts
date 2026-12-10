@@ -1064,7 +1064,14 @@ async function lageAufnehmen(
 	// Frage — das Haus, wenn es voll ist, sonst die Werkstatt —, und welcher es wird,
 	// entscheidet die Bedürfnishierarchie in `npc.logic`. Hier wird nur beschafft, was der
 	// dort mögliche Ausbau verlangt.
-	const auszubauen = fertig(wohnhaus) ?? fertig(werkstatt);
+	//
+	// **„Wenn es voll ist" stand bis 0.11.8 nur im Kommentar** (Punkt 128). Der Code nahm
+	// jedes fertige Wohnhaus, auch eines mit freien Betten. Ein Werkstattbesitzer mit Haus
+	// sparte deshalb auf die Bretter für den Hausausbau, und hatte er sie, wählte er
+	// `UPGRADE_WORKSHOP` — der an Quadern und Eisen scheiterte, die nie gekauft wurden.
+	// Dieselbe Bedingung wie in `eigenesDach`: verheiratet, eigenes Haus, kein Bett frei.
+	const hausVoll: boolean = werte.spouseId !== null && wohnhaus !== undefined && (platz ?? 0) <= 0;
+	const auszubauen = (hausVoll ? fertig(wohnhaus) : undefined) ?? fertig(werkstatt);
 	const ausbauVorlage = auszubauen
 		? buildingService.getBuildingOption(auszubauen.optionId)
 		: undefined;
@@ -1099,9 +1106,18 @@ async function lageAufnehmen(
 	// Inventar (eine Abfrage), der Marktplatz verlangt die Häuserzeile der Stadt und das
 	// Standgeld einen Blick ins Gesetzbuch. Beides je NPC und Tick abzufragen, obwohl im
 	// Regelfall nichts übrig ist, hat den Durchlauf spürbar verteuert.
+	//
+	// **Das Ausbaumaterial gehört zum Behalten** (0.11.8, Punkt 128). Es fehlte hier, und so
+	// verkaufte ein NPC die Bretter, die er im Tick davor für den Ausbau gekauft hatte, auf
+	// dem Markt wieder — und kaufte sie danach von vorn. Im Messlauf vom 10.12. kaufte so
+	// einer neunmal je ein bis drei Bretter auf zwölf, ohne je mehr als drei zu besitzen.
 	const rohUeberschuss = zuVerkaufen
 		? undefined
-		: await marktUeberschuss(besitz, werkstatt, [...materialBedarf, ...werkstattMaterial]);
+		: await marktUeberschuss(besitz, werkstatt, [
+				...materialBedarf,
+				...werkstattMaterial,
+				...ausbauMaterial
+			]);
 	const marktplatz = rohUeberschuss ? marktplatzIn(haeuserDerStadt) : undefined;
 	const standgeld: number = rohUeberschuss ? await lawService.rate(werte.RegionId, 'STALL_FEE') : 0;
 	// **Wer das Standgeld nicht hat, hat keinen Stand.** Ohne diese Frage wählte ein

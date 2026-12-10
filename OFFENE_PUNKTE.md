@@ -66,7 +66,7 @@ offenen, nach Nummer sortiert.
 | 125 | Familien ziehen zu — **gebaut mit 0.9.0**; jetzt fehlen ledige Männer                              | —                          | teilweise   |
 | 126 | Zufriedenheit am Charakter — Grundlage für Amt, Wahl, Kündigen und Wegzug                          | 122                        | Entwurf     |
 | 127 | Wegziehen: wer lange unzufrieden ist, verlässt die Stadt — Haus, Grund und Familie                 | 126                        | Entwurf     |
-| 128 | Ausbaumaterial für 9.000 Münzen in 300 Ticks, aber nur 4 Ausbauten — wo bleibt es?                 | —                          | Befund      |
+| 128 | Ausbaumaterial gekauft und wieder verkauft — **behoben mit 0.11.8**                                | —                          | erledigt    |
 
 ## Die Bauordnung
 
@@ -2487,3 +2487,28 @@ es 102 Käufe.
 an etwas anderem scheitert, und die Kammer läuft voll. Oder es geht als Reparaturholz oder
 im Verkauf wieder weg, und gekauft wird von vorn. Erster Schritt: `MEASURE_TRACE` auf
 einen der Käufer, Kammer und Ausbau-Schalter Tick für Tick ansehen.
+
+**Behoben mit 0.11.8 (10.12.2026).** Das Material ging im Verkauf wieder weg — und zwar
+gleich doppelt falsch:
+
+1. **`marktUeberschuss` kannte das Ausbaumaterial nicht.** Behalten wurde nur, was Neubau,
+   Renovierung und Werkstatt brauchen. Die Bretter für den Ausbau galten als Überschuss und
+   gingen im nächsten Tick auf den Marktplatz. Belegt mit einer Protokollzeile je Kauf und
+   Verkauf (40 Ticks, Sicherung vom 10.12., Saat 1): Ein NPC kaufte neunmal ein bis drei
+   Bretter auf zwölf und verkaufte sie jedes Mal sofort wieder; 40 der 120 Marktverkäufe
+   waren Bretter.
+2. **Es wurde auf den falschen Ausbau gespart.** `auszubauen` nahm jedes fertige Wohnhaus,
+   auch eines mit freien Betten, obwohl der Kommentar „das Haus, wenn es voll ist“ sagte.
+   Ein Werkstattbesitzer mit Haus beschaffte Bretter für den Hausausbau, wählte dann
+   `UPGRADE_WORKSHOP` und scheiterte an Quadern und Eisen, die er nie kaufte. Deshalb gab es
+   nie einen Werkstattausbau.
+
+**Messung** (150 Ticks, Sicherung vom 10.12., Saat 1, vorher → nachher):
+`BUY_UPGRADE_MATERIAL` 282 → 46, Ausgaben dafür −2.820 → −1.098 Münzen, Standgeld −452 → −4,
+`UPGRADE_WORKSHOP` 0 → **3**. Bei den Leuten bleiben 517 Münzen mehr, in der Stadtkasse
+genauso viel weniger — das ist das Standgeld, das vorher für den Wiederverkauf in die Kasse
+floss. `UPGRADE_HOME` ging von 5 auf 3, **ungeklärt**. Geburten und Zuzüge sind in beiden Läufen
+gleich, an mehr oder weniger vollen Häusern liegt es also nicht. Naheliegend, aber nicht
+gemessen: Bretter werden knapper. Vorher kamen die Wiederverkäufe zurück auf den Markt, jetzt
+verbrauchen die drei Werkstattausbauten Bretter, die vorher im Kreis gingen. Zu prüfen mit
+einem längeren Lauf und mehreren Saaten, dazu der Bretterbestand am Markt.
