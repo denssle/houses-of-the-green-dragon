@@ -1,3 +1,4 @@
+import { Op } from 'sequelize';
 import { Character } from '$lib/db/model/character';
 import { Lease } from '$lib/db/model/lease';
 import { Plot } from '$lib/db/model/plot';
@@ -43,6 +44,7 @@ import * as buildingService from '$lib/server/service/buildingService';
 import * as electionService from '$lib/server/service/electionService';
 import * as employmentService from '$lib/server/service/employmentService';
 import * as lawService from '$lib/server/service/lawService';
+import * as regionService from '$lib/server/service/regionService';
 import { MAYOR_MAINTAINS_BELOW } from '$lib/server/service/buildingService';
 import { TAGELOHN } from '$lib/game/economy';
 
@@ -320,13 +322,23 @@ async function satzalter(regionId: string, tick: number): Promise<Record<NpcMayo
  * `collectPropertyTax` einzieht. Der Zehnt zählt laufende Pachten; er greift auf die
  * Ernte, und wo niemand pachtet, bringt er nichts.
  *
- * **Pachten werden weltweit gezählt**, nicht je Stadt: Die Abbauflächen im Umland hängen
- * heute an keiner Stadt (`getAreas` nimmt sie ebenso alle), und solange es eine gibt, ist
- * das dieselbe Zahl. Mit der zweiten Stadt (Punkt 31) gehört beides zusammen angefasst.
+ * **Pachten werden je Stadt gezählt**, über ihr Umland (`umlandOf`). Bis 0.11.10 zählte
+ * diese Stelle alle Pachten der Welt, und `getAreas` bot alle Flächen an — mit einer Stadt
+ * dieselbe Zahl. Beides ist mit der Blaupause für weitere Städte zusammen angefasst worden.
  */
 async function bemessungsgrundlage(regionId: string): Promise<Record<NpcMayorLaw, number>> {
 	return {
 		PROPERTY_TAX: await Plot.count({ where: { RegionId: regionId, ownerType: 'CHARACTER' } }),
-		TITHE: await Lease.count()
+		// **Die Pachten im eigenen Umland** (0.11.10) — bis dahin alle Pachten der Welt.
+		TITHE: await Lease.count({
+			include: [
+				{
+					model: Plot,
+					as: 'plot',
+					where: { RegionId: { [Op.in]: await regionService.umlandOf(regionId) } },
+					required: true
+				}
+			]
+		})
 	};
 }

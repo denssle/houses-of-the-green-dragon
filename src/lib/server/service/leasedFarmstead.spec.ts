@@ -254,7 +254,9 @@ describe('Der Hof einer Pacht', () => {
 		await productionService.leasePlot(paechterin, flaeche);
 		const hof = (await hofAuf(flaeche))!;
 
-		const eintrag = (await productionService.getAreas(fremde)).find((f) => f.plotId === flaeche);
+		const eintrag = (await productionService.getAreas(fremde, stadtId)).find(
+			(f) => f.plotId === flaeche
+		);
 
 		// Auch für die Fremde: Wo ein Haus steht, sieht man es — wem es gehört, steht auf
 		// seiner Seite.
@@ -271,7 +273,9 @@ describe('Der Hof einer Pacht', () => {
 		const jemand = await person('Jemand');
 		const flaeche = await freieFlaeche();
 
-		const eintrag = (await productionService.getAreas(jemand)).find((f) => f.plotId === flaeche);
+		const eintrag = (await productionService.getAreas(jemand, stadtId)).find(
+			(f) => f.plotId === flaeche
+		);
 
 		expect(eintrag).toMatchObject({ leased: false, buildingId: null, buildingName: null });
 	});

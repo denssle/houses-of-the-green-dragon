@@ -21,7 +21,7 @@ import type { HazardReport } from '$lib/server/service/hazardService';
 import type { NpcTick } from '$lib/server/service/npcService';
 import type { OrphanCare } from '$lib/server/service/orphanService';
 import type { Stipend, TaxRun } from '$lib/server/service/lawService';
-import { findStartRegionId } from '$lib/db/seed';
+import { findCityIds } from '$lib/db/seed';
 
 /**
  * **Eine Stunde in dieser Welt — an einer Stelle.**
@@ -57,9 +57,15 @@ import { findStartRegionId } from '$lib/db/seed';
  * - **Das Unglück kommt nach dem Handeln** — niemandem soll die Werkstatt abbrennen, in
  *   der er in derselben Stunde noch arbeiten wollte.
  */
-export interface WorldTick {
-	family: FamilyTick;
-	npcs: NpcTick;
+/**
+ * **Was in einer Stadt in dieser Stunde geschah** (0.11.10, Punkt 119).
+ *
+ * Bis dahin stand das alles flach in `WorldTick`, weil es nur eine Stadt gab. Familie, die
+ * NPC-Schleife und das Sterben gehen über Personen und bleiben weltweit; alles hier gehört
+ * einer Stadt — ihr Zuzug, ihre Wahl, ihre Kasse.
+ */
+export interface CityTick {
+	regionId: string;
 	arrival?: Arrival;
 	election: ElectionTick;
 	maintained?: { building: string; spent: number };
@@ -72,6 +78,13 @@ export interface WorldTick {
 	/** Die Armenspeisung (0.11.0, Punkt 122). */
 	alms: AlmsReport;
 	hazard?: HazardReport;
+}
+
+export interface WorldTick {
+	family: FamilyTick;
+	npcs: NpcTick;
+	/** Je Stadt eine Zeile, die älteste zuerst. */
+	cities: CityTick[];
 	deaths: Death[];
 }
 
@@ -88,16 +101,37 @@ export interface WorldTickOptions {
 	 * kostete jeder Deploy der Stadt Ankünfte.
 	 */
 	elapsedTicks?: number;
-	/** Die Stadt. Wird sonst gesucht — im Messlauf ein Zugriff je Tick weniger. */
-	regionId?: string;
+	/** Die Städte. Werden sonst gesucht — im Messlauf ein Zugriff je Tick weniger. */
+	cityIds?: string[];
 }
 
 export async function tickWorld(tick: number, options: WorldTickOptions = {}): Promise<WorldTick> {
 	const { roll = Math.random, elapsedTicks = 1 } = options;
-	const stadtId: string = options.regionId ?? (await findStartRegionId());
+	const stadtIds: string[] = options.cityIds ?? (await findCityIds());
 
 	const family = await familyService.advanceFamilies(tick, roll);
 	const npcs = await npcService.actForNpcs(tick);
+
+	// **Eine Stadt nach der anderen, die älteste zuerst** (0.11.10). Die Reihenfolge darf
+	// nicht von der Datenbank kommen: Alle Städte teilen sich einen Würfel, und wer zuerst
+	// würfelt, bekommt andere Zahlen.
+	const cities: CityTick[] = [];
+	for (const stadtId of stadtIds) {
+		cities.push(await tickCity(stadtId, tick, roll, elapsedTicks));
+	}
+
+	const deaths = await lifecycleService.reapTheDead(tick, roll);
+
+	return { family, npcs, cities, deaths };
+}
+
+/** Eine Stunde in einer Stadt — in der Reihenfolge, in der der Takt sie immer ging. */
+async function tickCity(
+	stadtId: string,
+	tick: number,
+	roll: () => number,
+	elapsedTicks: number
+): Promise<CityTick> {
 	const arrival = await migrationService.admitNewcomers(stadtId, tick, roll, elapsedTicks);
 
 	const election = await electionService.advanceElections(stadtId, tick);
@@ -114,11 +148,9 @@ export async function tickWorld(tick: number, options: WorldTickOptions = {}): P
 	const alms = await almsService.feedThePoor(stadtId, tick);
 
 	const hazard = await hazardService.strike(stadtId, tick, roll);
-	const deaths = await lifecycleService.reapTheDead(tick, roll);
 
 	return {
-		family,
-		npcs,
+		regionId: stadtId,
 		arrival,
 		election,
 		maintained,
@@ -129,7 +161,6 @@ export async function tickWorld(tick: number, options: WorldTickOptions = {}): P
 		stipends,
 		orphans,
 		alms,
-		hazard,
-		deaths
+		hazard
 	};
 }

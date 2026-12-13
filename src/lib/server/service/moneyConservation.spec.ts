@@ -119,7 +119,7 @@ describe('Geld entsteht nicht und vergeht nicht', () => {
 		// ist er beim ersten Anlauf vorbeigelaufen. Deshalb steht unten die Zusicherung,
 		// dass überhaupt verzehntet wurde.
 		const bäuerin = await person('Bäuerin', 200);
-		const flächen = await productionService.getAreas(bäuerin);
+		const flächen = await productionService.getAreas(bäuerin, stadtId);
 		const frei = flächen.find((fläche) => !fläche.leased && fläche.resourceType);
 		await zehntsatz(frei!.plotId, 30);
 		await productionService.leasePlot(bäuerin, frei!.plotId);
@@ -138,7 +138,7 @@ describe('Geld entsteht nicht und vergeht nicht', () => {
 		// Mit Geld pachten, dann verarmen: Die Pacht selbst kostet, und darum geht es hier
 		// nicht.
 		const arm = await person('Arme', 100);
-		const flächen = await productionService.getAreas(arm);
+		const flächen = await productionService.getAreas(arm, stadtId);
 		const frei = flächen.find((fläche) => !fläche.leased && fläche.resourceType);
 		await zehntsatz(frei!.plotId, 30);
 		await productionService.leasePlot(arm, frei!.plotId);

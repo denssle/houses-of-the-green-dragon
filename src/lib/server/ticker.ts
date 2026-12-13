@@ -1,5 +1,6 @@
 import * as worldService from '$lib/server/service/worldService';
-import { tickWorld, type WorldTick } from '$lib/server/worldTick';
+import * as regionService from '$lib/server/service/regionService';
+import { tickWorld, type CityTick, type WorldTick } from '$lib/server/worldTick';
 import { OFFICE_NAMES } from '$lib/game/election.logic';
 
 /**
@@ -71,7 +72,23 @@ async function schlagen(): Promise<void> {
 		// **Und was in dieser Stunde geschehen ist, kommt ins Log.** Das Erzählen gehört
 		// hierher und nicht in den Takt (5.69): Derselbe Takt läuft im Messlauf und in den
 		// Tests, und dort wäre jede dieser Zeilen Lärm.
-		berichten(stunde);
+		// Mit mehr als einer Stadt muss jede Zeile sagen, wo es geschah (0.11.10). Mit einer
+		// bleibt das Log, wie es war.
+		const namen: Map<string, string> | undefined =
+			stunde.cities.length > 1
+				? new Map(
+						await Promise.all(
+							stunde.cities.map(
+								async (ort) =>
+									[
+										ort.regionId,
+										(await regionService.getRegion(ort.regionId))?.name ?? '?'
+									] as const
+							)
+						)
+					)
+				: undefined;
+		berichten(stunde, namen);
 	} catch (error) {
 		// Ein gescheiterter Takt darf den Server nicht mitnehmen: Der nächste Durchlauf
 		// holt dieselbe Zeit nach, weil sich alles aus `lastTickAt` ergibt und nicht aus
@@ -81,7 +98,7 @@ async function schlagen(): Promise<void> {
 }
 
 /** Eine Stunde Grünau, in Zeilen. */
-function berichten(stunde: WorldTick): void {
+function berichten(stunde: WorldTick, namen?: Map<string, string>): void {
 	for (const geburt of stunde.family.births) {
 		console.info(`${geburt.name} ist zur Welt gekommen.`);
 	}
@@ -138,8 +155,28 @@ function berichten(stunde: WorldTick): void {
 		console.warn('Woran es scheiterte:', stunde.npcs.byFailure);
 	}
 
-	if (stunde.arrival) {
-		const ankunft = stunde.arrival;
+	for (const ort of stunde.cities) {
+		if (namen) console.info(`— ${namen.get(ort.regionId)} —`);
+		berichteStadt(ort);
+	}
+
+	for (const fall of stunde.deaths) {
+		console.info(
+			`${fall.name} ist mit ${fall.age} Jahren ` +
+				`${fall.cause === 'HUNGER' ? 'an Entkräftung gestorben' : 'gestorben'}` +
+				(fall.extinctDynastyId
+					? ' — ohne Erben. Das Haus ist erloschen.'
+					: fall.heirId
+						? `. Erbe: ${fall.heirId}.`
+						: '.')
+		);
+	}
+}
+
+/** Was in einer Stadt geschah (0.11.10) — bis dahin Teil von `berichten`. */
+function berichteStadt(ort: CityTick): void {
+	if (ort.arrival) {
+		const ankunft = ort.arrival;
 		// **Eine Familie als Familie** (0.9.0): wer mitkam, mit Rolle und Alter.
 		const mit: string =
 			ankunft.members.length > 1
@@ -153,47 +190,47 @@ function berichten(stunde: WorldTick): void {
 		);
 	}
 
-	if (stunde.election.opened) console.info('Eine Wahl ist ausgerufen.');
-	if (stunde.election.closed) {
+	if (ort.election.opened) console.info('Eine Wahl ist ausgerufen.');
+	if (ort.election.closed) {
 		console.info(
-			`Wahl ausgezaehlt: ${stunde.election.closed.votes} Stimmen auf ` +
-				`${stunde.election.closed.candidates} Kandidaten.`
+			`Wahl ausgezaehlt: ${ort.election.closed.votes} Stimmen auf ` +
+				`${ort.election.closed.candidates} Kandidaten.`
 		);
 	}
 
-	if (stunde.maintained) {
+	if (ort.maintained) {
 		console.info(
-			`Der Buergermeister liess ${stunde.maintained.building} herrichten ` +
-				`(${stunde.maintained.spent} Muenzen).`
+			`Der Buergermeister liess ${ort.maintained.building} herrichten ` +
+				`(${ort.maintained.spent} Muenzen).`
 		);
 	}
 
-	if (stunde.escheated > 0) {
-		console.info(`${stunde.escheated} heimgefallene Anwesen sind ausgeboten.`);
+	if (ort.escheated > 0) {
+		console.info(`${ort.escheated} heimgefallene Anwesen sind ausgeboten.`);
 	}
 
-	if (stunde.auctions.closed > 0) {
+	if (ort.auctions.closed > 0) {
 		console.info(
-			`${stunde.auctions.closed} Versteigerungen beendet, ${stunde.auctions.awarded} mit Zuschlag.`
+			`${ort.auctions.closed} Versteigerungen beendet, ${ort.auctions.awarded} mit Zuschlag.`
 		);
 	}
 
-	if (stunde.governed) {
+	if (ort.governed) {
 		console.info(
-			`Amtshandlung: ${stunde.governed.action}` +
-				(stunde.governed.detail ? ` (${stunde.governed.detail})` : '') +
-				(stunde.governed.value !== undefined ? ` — ${stunde.governed.value}` : '')
+			`Amtshandlung: ${ort.governed.action}` +
+				(ort.governed.detail ? ` (${ort.governed.detail})` : '') +
+				(ort.governed.value !== undefined ? ` — ${ort.governed.value}` : '')
 		);
 	}
 
-	if (stunde.tax) {
+	if (ort.tax) {
 		console.info(
-			`Grundsteuer: ${stunde.tax.collected} Muenzen von ${stunde.tax.payers} Besitzern` +
-				(stunde.tax.shortfall > 0 ? `, ${stunde.tax.shortfall} nicht eintreibbar.` : '.')
+			`Grundsteuer: ${ort.tax.collected} Muenzen von ${ort.tax.payers} Besitzern` +
+				(ort.tax.shortfall > 0 ? `, ${ort.tax.shortfall} nicht eintreibbar.` : '.')
 		);
 	}
 
-	for (const sold of stunde.stipends) {
+	for (const sold of ort.stipends) {
 		if (sold.paid > 0) {
 			console.info(
 				`${OFFICE_NAMES[sold.office]} ${sold.name}: ${sold.paid} Muenzen Aufwandsentschaedigung` +
@@ -206,39 +243,27 @@ function berichten(stunde: WorldTick): void {
 		}
 	}
 
-	for (const fall of stunde.orphans.fostered) {
+	for (const fall of ort.orphans.fostered) {
 		console.info(`Waise ${fall.child} kommt bei ${fall.guardian} unter.`);
 	}
-	if (stunde.orphans.admitted.length > 0) {
-		console.info(`${stunde.orphans.admitted.length} Waisen ins Waisenhaus aufgenommen.`);
+	if (ort.orphans.admitted.length > 0) {
+		console.info(`${ort.orphans.admitted.length} Waisen ins Waisenhaus aufgenommen.`);
 	}
-	if (stunde.orphans.bought > 0) {
+	if (ort.orphans.bought > 0) {
 		console.info(
-			`Die Stadt kaufte ${stunde.orphans.bought} Brote für die Waisen (${stunde.orphans.spent} Muenzen).`
+			`Die Stadt kaufte ${ort.orphans.bought} Brote für die Waisen (${ort.orphans.spent} Muenzen).`
 		);
 	}
 	// **Was nicht geklappt hat, zuerst sichtbar machen:** Ein hungerndes Kind im Waisenhaus
 	// heißt, dass am Markt kein Brot lag oder die Kasse leer war.
-	if (stunde.orphans.unfed > 0 || stunde.orphans.unplaced > 0) {
+	if (ort.orphans.unfed > 0 || ort.orphans.unplaced > 0) {
 		console.warn(
-			`Waisen ohne Versorgung: ${stunde.orphans.unfed} ohne Brot, ` +
-				`${stunde.orphans.unplaced} ohne Platz.`
+			`Waisen ohne Versorgung: ${ort.orphans.unfed} ohne Brot, ` +
+				`${ort.orphans.unplaced} ohne Platz.`
 		);
 	}
 
-	if (stunde.hazard) {
-		console.info(`Brand in ${stunde.hazard.what} — Zustand um ${stunde.hazard.value} gefallen.`);
-	}
-
-	for (const fall of stunde.deaths) {
-		console.info(
-			`${fall.name} ist mit ${fall.age} Jahren ` +
-				`${fall.cause === 'HUNGER' ? 'an Entkräftung gestorben' : 'gestorben'}` +
-				(fall.extinctDynastyId
-					? ' — ohne Erben. Das Haus ist erloschen.'
-					: fall.heirId
-						? `. Erbe: ${fall.heirId}.`
-						: '.')
-		);
+	if (ort.hazard) {
+		console.info(`Brand in ${ort.hazard.what} — Zustand um ${ort.hazard.value} gefallen.`);
 	}
 }

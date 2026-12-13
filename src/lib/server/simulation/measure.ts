@@ -7,7 +7,7 @@ import { BuildingStock, ShopOffer } from '$lib/db/model/shop';
 import { World } from '$lib/db/model/world';
 import { Event } from '$lib/db/model/event';
 import { WORLD_ID } from '$lib/db/attributes/world.attributes';
-import { findStartRegionId, seedWorld } from '$lib/db/seed';
+import { findCityIds, findStartRegionId, seedWorld } from '$lib/db/seed';
 import { seededRoll } from '$lib/game/testRoll';
 import type { EventKind } from '$lib/game/chronicle.logic';
 import type { IdleReason, NpcAction } from '$lib/game/npc.logic';
@@ -259,6 +259,7 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 		if (seed) await seedWorld(wuerfel);
 	}
 	const stadtId: string = await findStartRegionId();
+	const stadtIds: string[] = await findCityIds();
 	const anfang: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
 	messbeginn = anfang;
 
@@ -478,7 +479,9 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 		if (ledig.frauen === 0 && ledig.maenner > 0) heiratsmarkt.ohneFrauMitMann++;
 		if (ledig.maenner === 0 && ledig.frauen > 0) heiratsmarkt.ohneMannMitFrau++;
 
-		const stunde = await tickWorld(start + i, { roll: wuerfel, regionId: stadtId });
+		const stunde = await tickWorld(start + i, { roll: wuerfel, cityIds: stadtIds });
+		// Der Bericht gilt der Startstadt; gibt es weitere, laufen sie mit (0.11.10).
+		const ort = stunde.cities.find((stadt) => stadt.regionId === stadtId)!;
 
 		for (const [was, wieoft] of Object.entries(stunde.npcs.byAction)) {
 			handlungen[was as NpcAction] = (handlungen[was as NpcAction] ?? 0) + wieoft;
@@ -517,11 +520,11 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 		for (const fall of stunde.deaths) {
 			todesursachen[fall.cause] = (todesursachen[fall.cause] ?? 0) + 1;
 		}
-		if (stunde.arrival) {
+		if (ort.arrival) {
 			// **Gezählt werden Köpfe, nicht Wagen** (0.9.0) — und je Form, wie sie kamen.
-			chronik.zuzug += stunde.arrival.members.length;
-			zuzugFormen[stunde.arrival.form] = (zuzugFormen[stunde.arrival.form] ?? 0) + 1;
-			for (const kopf of stunde.arrival.members) {
+			chronik.zuzug += ort.arrival.members.length;
+			zuzugFormen[ort.arrival.form] = (zuzugFormen[ort.arrival.form] ?? 0) + 1;
+			for (const kopf of ort.arrival.members) {
 				const gruppe: string =
 					kopf.alter < AGE_OF_MAJORITY
 						? 'Kinder'
@@ -530,8 +533,8 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 							: 'Erwachsene';
 				zuzugKoepfe[gruppe] = (zuzugKoepfe[gruppe] ?? 0) + 1;
 			}
-			bilanz.zuzug += stunde.arrival.money;
-			for (const kopf of stunde.arrival.members) {
+			bilanz.zuzug += ort.arrival.money;
+			for (const kopf of ort.arrival.members) {
 				if (startgeld !== undefined) {
 					// Derselbe Betrag für den Zugezogenen — sonst wäre die Frage nach zwanzig
 					// Ticks wieder die alte, nur mit einer reicheren Gründergeneration.
@@ -553,20 +556,20 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 		// Untergrenze, weil diese beiden ihren Betrag nicht melden. Zwei Zählungen
 		// derselben Sache laufen früher oder später auseinander, und dann glaubt man der
 		// falschen.
-		if (stunde.hazard) {
+		if (ort.hazard) {
 			chronik.braende++;
 			// **Was brennt, nicht nur wie oft** (5.85, Punkte 98 und 103). Zwei Läufe zeigten
 			// eine Schmiede bei Tick 1750 und keine bei Tick 2000; ob sie abbrannte oder nie
 			// gebaut wurde, war aus dem Bericht nicht zu sagen.
-			braendeNach[stunde.hazard.what] = (braendeNach[stunde.hazard.what] ?? 0) + 1;
+			braendeNach[ort.hazard.what] = (braendeNach[ort.hazard.what] ?? 0) + 1;
 		}
-		chronik.steuer += stunde.tax?.collected ?? 0;
-		chronik.ausgefallen += stunde.tax?.shortfall ?? 0;
-		armenspeisung.mahlzeiten += stunde.alms.meals;
-		armenspeisung.leer += stunde.alms.unfed;
-		armenspeisung.ausgegeben += stunde.alms.spent;
-		armenspeisung.armengeld += stunde.alms.paid;
-		armenspeisung.bedacht += stunde.alms.relieved;
+		chronik.steuer += ort.tax?.collected ?? 0;
+		chronik.ausgefallen += ort.tax?.shortfall ?? 0;
+		armenspeisung.mahlzeiten += ort.alms.meals;
+		armenspeisung.leer += ort.alms.unfed;
+		armenspeisung.ausgegeben += ort.alms.spent;
+		armenspeisung.armengeld += ort.alms.paid;
+		armenspeisung.bedacht += ort.alms.relieved;
 
 		const inhaber = await electionService.getHolder(stadtId);
 		if (!inhaber) amt.ohneInhaber++;
@@ -575,14 +578,14 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 			if (person?.dataValues.role === 'NPC') amt.npc++;
 			else amt.spieler++;
 		}
-		if (stunde.election.opened) amt.wahlenEroeffnet++;
-		if (stunde.election.closed) {
-			if (stunde.election.closed.winner) amt.wahlenMitSieger++;
+		if (ort.election.opened) amt.wahlenEroeffnet++;
+		if (ort.election.closed) {
+			if (ort.election.closed.winner) amt.wahlenMitSieger++;
 			else amt.wahlenOhneSieger++;
 		}
-		if (stunde.governed) {
+		if (ort.governed) {
 			const was: string =
-				stunde.governed.action + (stunde.governed.detail ? ` (${stunde.governed.detail})` : '');
+				ort.governed.action + (ort.governed.detail ? ` (${ort.governed.detail})` : '');
 			amtshandlungen[was] = (amtshandlungen[was] ?? 0) + 1;
 		}
 		// **Wie schnell erschlossen wird** (0.8.4): Schichten aus dem Zuwachs je Baustelle,

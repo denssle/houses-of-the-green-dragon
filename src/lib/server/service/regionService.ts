@@ -1,4 +1,5 @@
 import { Region as RegionModel } from '$lib/db/model/region';
+import { Op } from 'sequelize';
 import { RegionLink } from '$lib/db/model/regionLink';
 import type { Region } from '$lib/model/region';
 import { convertToRegion } from '$lib/db/attributes/region.attributes';
@@ -34,4 +35,27 @@ export async function cityOf(regionId: string): Promise<string> {
 	// Ohne Verbindung bleibt es bei der Fläche selbst: lieber eine Kasse, die niemand
 	// leert, als ein Absturz beim Ernten.
 	return weg?.dataValues.toRegionId ?? regionId;
+}
+
+/**
+ * **Das Umland einer Stadt** (0.11.10, Punkt 119) — die Gegenrichtung zu `cityOf`.
+ *
+ * Alles, was über eine Verbindung an der Stadt hängt und selbst keine Stadt ist. Verbindungen
+ * zwischen zwei Städten gibt es heute nicht; sobald es sie gibt, sorgt der Typ dafür, dass
+ * eine Nachbarstadt nicht als Acker gilt.
+ */
+export async function umlandOf(cityId: string): Promise<string[]> {
+	const wege = await RegionLink.findAll({
+		where: { fromRegionId: cityId },
+		attributes: ['toRegionId']
+	});
+	if (wege.length === 0) return [];
+	const orte = await RegionModel.findAll({
+		where: {
+			id: { [Op.in]: wege.map((weg) => weg.dataValues.toRegionId) },
+			type: { [Op.ne]: 'CITY' }
+		},
+		attributes: ['id']
+	});
+	return orte.map((ort) => ort.dataValues.id);
 }

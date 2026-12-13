@@ -1,4 +1,5 @@
 import { WAISENHAUS_OPTION_ID } from '$lib/game/guardianship.logic';
+import type { RegionType, ResourceType } from '$lib/db/attributes/enums';
 import { randomUUID } from 'node:crypto';
 import { randomPersonality } from '$lib/game/personality.logic';
 import { FOUNDER_PROVISIONS, SATIETY_MAX } from '$lib/game/need.logic';
@@ -27,7 +28,36 @@ import { TICKS_PER_YEAR, yearsToTicks } from '$lib/game/time';
  */
 export const WORLD_STARTS_AT_TICK = yearsToTicks(100);
 
-const STADT = 'Grünau';
+/**
+ * **Die Blaupause einer Stadt** (0.11.10, Punkt 119).
+ *
+ * Bis dahin war der Weltaufbau Grünau: Name, Gassen, Umland, Stadtgebäude und Gründer
+ * standen als feste Konstanten in `seedWorld`. Jetzt ist Grünau ein Datensatz dieser Form,
+ * und `seedCity` legt jede Stadt an, die man ihr gibt. Die zweite Stadt ist damit eine
+ * Frage von Daten, nicht von Code.
+ */
+export interface CityBlueprint {
+	name: string;
+	/** Je Gasse entstehen vier Grundstücke. */
+	gassen: readonly string[];
+	umland: readonly {
+		name: string;
+		type: Exclude<RegionType, 'CITY'>;
+		resource: ResourceType;
+		distance: number;
+		flaechen: number;
+	}[];
+	/** Die Adressen müssen in den Gassen liegen. */
+	stadtgebaeude: readonly { optionId: number; name: string; adresse: string }[];
+	bevoelkerung: readonly {
+		firstName: string;
+		lastName: string;
+		gender: 'MALE' | 'FEMALE';
+		age: number;
+		unternehmend: boolean;
+	}[];
+	kasse: number;
+}
 
 /** Die Startstadt und ihr Umland. Weitere Orte sind später je eine Zeile mehr. */
 const UMLAND = [
@@ -150,6 +180,16 @@ const GRUENDER_FLEISS = 45;
 const STARTKAPITAL_MIN = 20;
 const STARTKAPITAL_MAX = 90;
 
+/** Grünau, die Stadt, mit der die Welt beginnt. */
+export const GRUENAU: CityBlueprint = {
+	name: 'Grünau',
+	gassen: GASSEN,
+	umland: UMLAND,
+	stadtgebaeude: STADTGEBAEUDE,
+	bevoelkerung: BEVOELKERUNG,
+	kasse: STADTKASSE_BEI_WELTBEGINN
+};
+
 /**
  * Der Weltaufbau — mit einem Würfel, den man festhalten kann (Punkt 54).
  *
@@ -171,15 +211,32 @@ export async function seedWorld(roll: () => number = Math.random): Promise<boole
 	const jetzt = WORLD_STARTS_AT_TICK;
 	await World.create({ id: WORLD_ID, currentTick: jetzt, lastTickAt: new Date() });
 
+	await seedCity(GRUENAU, jetzt, roll);
+	return true;
+}
+
+/**
+ * Eine Stadt samt Gassen, Stadtgebäuden, Umland und Gründern anlegen (0.11.10).
+ *
+ * **In genau der Reihenfolge, in der `seedWorld` es bis dahin tat** — und das ist
+ * Absicht: Im Messlauf mit Saat zählen die Ids hoch, und jede andere Folge ergäbe eine
+ * andere Welt. Der Umbau sollte Grünau nicht verändern, und der bitgleiche Messlauf belegt,
+ * dass er es nicht tut.
+ */
+export async function seedCity(
+	stadt: CityBlueprint,
+	jetzt: number,
+	roll: () => number = Math.random
+): Promise<string> {
 	const stadtId = randomUUID();
 	await Region.create({
 		id: stadtId,
-		name: STADT,
+		name: stadt.name,
 		type: 'CITY',
-		treasury: STADTKASSE_BEI_WELTBEGINN
+		treasury: stadt.kasse
 	});
 
-	for (const gasse of GASSEN) {
+	for (const gasse of stadt.gassen) {
 		for (let hausnummer = 1; hausnummer <= 4; hausnummer++) {
 			await Plot.create({
 				id: randomUUID(),
@@ -190,8 +247,12 @@ export async function seedWorld(roll: () => number = Math.random): Promise<boole
 		}
 	}
 
-	for (const bauwerk of STADTGEBAEUDE) {
-		const grundstück = await Plot.findOne({ where: { address: bauwerk.adresse } });
+	for (const bauwerk of stadt.stadtgebaeude) {
+		// **Mit dem Ort**, sonst fände die zweite Stadt den Marktplatz der ersten: Die
+		// Adressen „Am Markt 1" und Co. sind nur innerhalb einer Stadt eindeutig.
+		const grundstück = await Plot.findOne({
+			where: { address: bauwerk.adresse, RegionId: stadtId }
+		});
 		if (!grundstück) continue;
 		// Das Grundstück gehört der Stadt, nicht niemandem: Es ist vergeben, nur eben an
 		// die Allgemeinheit.
@@ -213,7 +274,7 @@ export async function seedWorld(roll: () => number = Math.random): Promise<boole
 		});
 	}
 
-	for (const ort of UMLAND) {
+	for (const ort of stadt.umland) {
 		const ortId = randomUUID();
 		await Region.create({ id: ortId, name: ort.name, type: ort.type });
 
@@ -242,7 +303,7 @@ export async function seedWorld(roll: () => number = Math.random): Promise<boole
 		}
 	}
 
-	for (const person of BEVOELKERUNG) {
+	for (const person of stadt.bevoelkerung) {
 		// Ein Haus ohne Benutzer: eine Familie, die niemand spielt. Es gilt dieselbe
 		// Mechanik wie für Spielerhäuser — Erbfolge, Erlöschen, Fehden.
 		const hausId = randomUUID();
@@ -279,14 +340,36 @@ export async function seedWorld(roll: () => number = Math.random): Promise<boole
 		await Inventory.create({ CharacterId: id, itemId: 'BREAD', quantity: FOUNDER_PROVISIONS });
 	}
 
-	return true;
+	return stadtId;
 }
 
 /** Die Stadt, in der neue Spieler beginnen. */
 export async function findStartRegionId(): Promise<string> {
-	const stadt = await Region.findOne({ where: { type: 'CITY' } });
+	// **Die älteste Stadt**, nicht irgendeine (0.11.10): Ohne Reihenfolge entschiede bei
+	// zwei Städten die Datenbank. Wo neue Spieler anfangen, ist eine eigene Frage (Punkt 49);
+	// bis sie entschieden ist, ist es die Stadt, mit der die Welt begann.
+	const stadt = await Region.findOne({ where: { type: 'CITY' }, order: [['createdAt', 'ASC']] });
 	if (!stadt) {
 		throw new Error('Keine Stadt in der Welt — der Weltaufbau ist nicht gelaufen.');
 	}
 	return stadt.dataValues.id;
+}
+
+/**
+ * Alle Städte der Welt, die älteste zuerst (0.11.10).
+ *
+ * Die feste Reihenfolge ist für den Takt wichtig: Er geht die Städte nacheinander durch, und
+ * ein Würfel für den ganzen Takt hieße sonst, dass dieselbe Saat je nach Datenbank eine
+ * andere Welt ergäbe.
+ */
+export async function findCityIds(): Promise<string[]> {
+	const staedte = await Region.findAll({
+		where: { type: 'CITY' },
+		order: [
+			['createdAt', 'ASC'],
+			['id', 'ASC']
+		],
+		attributes: ['id']
+	});
+	return staedte.map((stadt) => stadt.dataValues.id);
 }

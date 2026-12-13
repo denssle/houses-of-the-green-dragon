@@ -79,7 +79,7 @@ async function hofMitWare(
 	itemId: string,
 	menge: number
 ): Promise<{ buildingId: string; umlandId: string }> {
-	const flaechen = await productionService.getAreas(besitzerId);
+	const flaechen = await productionService.getAreas(besitzerId, stadtId);
 	const frei = flaechen.find((flaeche) => !flaeche.leased && flaeche.resourceType);
 	await productionService.leasePlot(besitzerId, frei!.plotId);
 

@@ -53,7 +53,7 @@ async function weltLaufenLassen(ticks: number, wuerfel: () => number): Promise<v
 	for (let i = 0; i < ticks; i++) {
 		jetzt += 1;
 		await World.update({ currentTick: jetzt }, { where: { id: WORLD_ID } });
-		await tickWorld(jetzt, { roll: wuerfel, regionId: stadtId });
+		await tickWorld(jetzt, { roll: wuerfel, cityIds: [stadtId] });
 	}
 }
 

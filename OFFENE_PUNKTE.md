@@ -1366,6 +1366,65 @@ das wirklich sind, statt es zu schätzen.
 
 _Fertig, wenn:_ Zwei Städte laufen nebeneinander, jede mit eigener Kasse, Wahl und Chronik.
 
+**Erster Schritt, beschlossen am 10.12.2026: Grünau wird zur Blaupause.** Bevor eine zweite
+Stadt kommt, wird die eine so gebaut, als gäbe es mehrere — ohne Sechseckkarte (Punkt 31),
+auf der heutigen Ortsliste. Belegt wird das doppelt: Ein Messlauf aus derselben Sicherung muss
+vorher und nachher **bitgleich** sein (am Spiel ändert sich nichts), und ein Test mit einer
+zweiten Stadt, die es nur im Test gibt, zeigt, dass keine der anderen etwas wegnimmt. Denn mit
+einer einzigen Stadt fällt eine stadtblinde Abfrage nie auf — sie liefert zufällig das Richtige.
+
+**Gezählt am 10.12.2026** (alle Abfragen in `src/lib/server` und `src/routes` ohne
+Ortsbezug, einzeln durchgesehen). Die Lage ist besser als befürchtet: 13 der 16 Schritte des
+Takts nehmen die Stadt schon als Parameter, die übrigen drei (Familie, NPC-Handlungen, Sterben)
+gehen über Personen und dürfen weltweit bleiben. Markt, Arbeitssuche, Partnersuche, Zuzug,
+Wahl, Steuer, Armenspeisung, Waisen, Notunterkunft, Brände und die Seiten für Markt, Arbeit,
+Leute und Rat fragen schon nach der Stadt. **Echte Lücken:**
+
+1. **Der Takt kennt eine Stadt.** `tickWorld` sucht sie über `findStartRegionId` und nimmt die
+   erste. Daraus wird eine Schleife über alle Städte.
+2. **Die Zehnt-Bemessung zählt alle Pachten der Welt** (`bemessungsgrundlage` in
+   `mayorService`, `Lease.count()` ohne Ort). Im Code schon als Stelle für die zweite Stadt
+   vermerkt.
+3. **`getAreas` liefert alle Pachtflächen der Welt.** Daraus wählen der NPC (in jeder
+   Lageaufnahme), die Seite „Land“ und die Gebäudeseite. Mit zwei Städten pachtete man im
+   Umland der anderen.
+4. **Die Gebäudeseite rechnet mit der Stadt des Betrachters statt der des Gebäudes:** Standgeld,
+   Schulgeld und die Amtsdaten. Mit einer Stadt dasselbe, mit zwei falsch.
+5. **Der Weltaufbau ist Grünau.** `seedWorld` legt Stadt, Gassen, Umland und Stadtgebäude aus
+   festen Konstanten an. Daraus wird ein `seedCity(…)`, dem man die Daten einer Stadt übergibt —
+   die eigentliche Blaupause.
+
+**Bleibt, wie es ist, mit Begründung:** `findStartRegionId` für neue Spielfiguren (wo man
+anfängt, ist eine eigene Frage, Punkt 49) und als Rückfall der Chronik für Besucher ohne Figur.
+`cityOf` ordnet eine Umlandfläche der Stadt zu, mit der sie verbunden ist; das trägt, solange
+jedes Umland genau **eine** Stadt hat. Diese Bedingung wird als Test festgehalten, statt sie
+stillschweigend vorauszusetzen.
+
+**Gebaut mit 0.11.10 (13.12.2026).** Alle fünf Lücken sind geschlossen, und beim Bauen kam
+eine **sechste** dazu: `seedWorld` suchte die Grundstücke der Stadtgebäude nur nach der
+Adresse. Eine zweite Stadt mit eigenem „Am Markt 1“ hätte ihr Rathaus in Grünau gebaut.
+Grünau ist jetzt der Datensatz `GRUENAU`, angelegt von `seedCity`; der Takt geht über
+`findCityIds`, die älteste Stadt zuerst.
+
+**Belegt:**
+
+- **Bitgleich.** Messlauf aus der Sicherung vom 13.12. (100 Ticks, Saat 1) und aus frischer
+  Welt (300 Ticks, Saat 86), vorher und nachher: Die Berichte unterscheiden sich nur in der
+  Laufzeit (+3 % und +2 %, beide Paare liefen gleichzeitig; dazu kommt eine Abfrage mehr je
+  NPC für `umlandOf`).
+- **Zwei Städte im Test** (`twoCities.spec.ts`, mit der Teststadt Talheim aus
+  `testCities.ts`): eigene Stadtgebäude, eigene Gründer, getrenntes Umland, keine Pacht in der
+  fremden Stadt, der Takt bedient beide. Jede der Lücken, probeweise wieder eingebaut, macht
+  genau einen dieser Tests rot.
+- **Zwei Städte über 150 Ticks** (`twoCitiesApart.spec.ts`, im Projekt `sim`): Arbeit, Pacht,
+  Besitz, Wohnung, Ehe und Kinder bleiben in der eigenen Stadt. **Dieser Lauf allein beweist
+  die Pachtregel nicht:** Mit der Lücke wieder eingebaut blieb er grün, weil die eigenen
+  Flächen in der Liste zuerst stehen und in 150 Ticks niemand zur fremden griff. Die Regel
+  sichert der kurze Test.
+
+**Offen für die echte zweite Stadt:** wo neue Spieler anfangen (Punkt 49), Reisen (41) und
+Verbindungen zwischen Städten — `umlandOf` schließt Städte als Umland bereits aus.
+
 ### 41. Reisen
 
 **Die Richtung steht** (`KONZEPT.md`, Abschnitt 2): Der Aufenthaltsort ist die Bedingung

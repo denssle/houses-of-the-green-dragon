@@ -7,6 +7,7 @@ import { RATHAUS_OPTION_ID } from '$lib/server/service/buildingService';
 import * as auctionService from '$lib/server/service/auctionService';
 import { LAW_KINDS, type LawKind, LAW_RULES } from '$lib/game/law.logic';
 import * as buildingActionService from '$lib/server/service/buildingActionService';
+import * as regionService from '$lib/server/service/regionService';
 import * as plotService from '$lib/server/service/plotService';
 import type { BuildingAction } from '$lib/model/buildingAction';
 import { actionMessage, nameMessage } from '$lib/actionMessage';
@@ -56,6 +57,12 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	// Einmal geladen und zweimal gebraucht: für die Lage und für die Stadt, deren Kasse
 	// den Sold eines städtischen Hauses zahlt.
 	const grundstueck = building.plotId ? await plotService.getPlot(building.plotId) : undefined;
+	// **Die Stadt, in der das Haus steht** (0.11.10, Punkt 119) — für Sätze und Amt. Bis dahin
+	// nahm die Seite die Stadt des Betrachters; mit einer Stadt dasselbe. Ein Hof im Umland
+	// gehört zu der Stadt, an der sein Umland hängt.
+	const hausStadt: string | undefined = grundstueck
+		? await regionService.cityOf(grundstueck.regionId)
+		: locals.currentCharacter?.regionId;
 
 	// **Wer hier über Leute bestimmt** — gefragt wird der Dienst und nicht die Seite: Beim
 	// eigenen Betrieb ist es der Eigentümer, bei einem städtischen Haus der Amtsinhaber.
@@ -84,8 +91,14 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	// **Ist dies das Rathaus, gehören die Amtsgeschäfte dazu** (5.57). Bis dahin standen sie
 	// auf einer eigenen Seite, und die Übersicht führte zweimal „Rathaus" — einmal hierher,
 	// einmal dorthin. Ein Haus hat eine Adresse.
+	//
+	// **Nur im Rathaus der eigenen Stadt** (0.11.10): Gewählt und regiert wird am Wohnort,
+	// und die Knöpfe darunter handeln in der eigenen Stadt. Die Amtsgeschäfte einer fremden
+	// Stadt anzuzeigen hieße, Daten der einen neben Knöpfe für die andere zu stellen.
 	const amt =
-		building.optionId === RATHAUS_OPTION_ID && locals.currentCharacter
+		building.optionId === RATHAUS_OPTION_ID &&
+		locals.currentCharacter &&
+		hausStadt === locals.currentCharacter.regionId
 			? await officeData(locals.currentCharacter.regionId, locals.currentCharacter.id)
 			: undefined;
 
@@ -96,9 +109,12 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 
 	const pacht =
 		gehoertMir && option?.type === 'EXTRACTION' && locals.currentCharacter
-			? (await productionService.getAreas(locals.currentCharacter.id)).find(
-					(flaeche) => flaeche.plotId === building.plotId && flaeche.leasedByMe
-				)
+			? (
+					await productionService.getAreas(
+						locals.currentCharacter.id,
+						locals.currentCharacter.regionId
+					)
+				).find((flaeche) => flaeche.plotId === building.plotId && flaeche.leasedByMe)
 			: undefined;
 	const ernteRezept = pacht ? productionService.harvestRecipe(pacht.resourceType) : undefined;
 	const jahreszeit = seasonOf(await worldService.currentTick());
@@ -179,10 +195,9 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 				: 0
 		},
 		isMarket: building.optionId === tradeService.MARKET_OPTION_ID,
-		// Der Satz gilt je Stadt, und der Betrachter steht in einer — seine ist die richtige.
-		stallFee: locals.currentCharacter
-			? await lawService.rate(locals.currentCharacter.regionId, 'STALL_FEE')
-			: 0,
+		// Der Satz gilt je Stadt — die des Marktes, an dem man verkauft (0.11.10; bis dahin
+		// die des Betrachters, was mit einer Stadt dasselbe war).
+		stallFee: hausStadt ? await lawService.rate(hausStadt, 'STALL_FEE') : 0,
 		staff: await employmentService.getStaff(params.building_id),
 		// **Was der Aushang bewirkt, bevor man ihn aushängt** (Punkt: Feedback beim
 		// Anstellen). Bis hierher stand im Abschnitt „Leute" ein Zahlenfeld und ein Knopf
@@ -214,7 +229,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 			building.optionId === schoolService.SCHOOL_OPTION_ID && locals.currentCharacter
 				? {
 						teachers: await schoolService.getTeachers(params.building_id),
-						fee: await lawService.rate(locals.currentCharacter.regionId, 'SCHOOL_FEE'),
+						fee: await lawService.rate(hausStadt ?? locals.currentCharacter.regionId, 'SCHOOL_FEE'),
 						children: (
 							await lifecycleService.getChildren(
 								locals.currentCharacter.id,

@@ -59,7 +59,7 @@ describe('Die Welt aus eigener Kraft', () => {
 		const stadtId: string = await findStartRegionId();
 		const start: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
 		for (let i = 0; i < TICKS; i++) {
-			const stunde = await tickWorld(start + i, { roll: wuerfel, regionId: stadtId });
+			const stunde = await tickWorld(start + i, { roll: wuerfel, cityIds: [stadtId] });
 			for (const [handlung, anzahl] of Object.entries(stunde.npcs.byAction)) {
 				handlungen[handlung as NpcAction] = (handlungen[handlung as NpcAction] ?? 0) + anzahl;
 			}

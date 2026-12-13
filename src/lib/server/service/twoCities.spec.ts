@@ -1,0 +1,107 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { sequelize } from '$lib/db/sequelize';
+import '$lib/db/db';
+import { Building } from '$lib/db/model/building';
+import { Character } from '$lib/db/model/character';
+import { Plot } from '$lib/db/model/plot';
+import { World } from '$lib/db/model/world';
+import { WORLD_ID } from '$lib/db/attributes/world.attributes';
+import { findCityIds, findStartRegionId, GRUENAU, seedCity, seedWorld } from '$lib/db/seed';
+import { TALHEIM } from '$lib/db/testCities';
+import { seededRoll } from '$lib/game/testRoll';
+import { tickWorld } from '$lib/server/worldTick';
+import * as productionService from '$lib/server/service/productionService';
+import * as regionService from '$lib/server/service/regionService';
+
+/**
+ * **Zwei Städte, die es nur hier gibt** (0.11.10, Punkt 119).
+ *
+ * Die laufende Welt hat eine Stadt, und darin fällt eine stadtblinde Abfrage nie auf: Sie
+ * liefert zufällig das Richtige. Belegt, dass Grünau als Blaupause taugt, ist es erst, wenn
+ * eine zweite Stadt danebensteht und keine der anderen etwas wegnimmt.
+ *
+ * **Dieselben Gassennamen mit Absicht.** „Am Markt 1" gibt es in beiden Städten; der
+ * Weltaufbau suchte die Grundstücke der Stadtgebäude bis 0.11.10 nur nach der Adresse und
+ * hätte das Rathaus der zweiten Stadt in die erste gestellt.
+ */
+
+let gruenauId: string;
+let talheimId: string;
+
+beforeAll(async () => {
+	await sequelize.sync({ force: true });
+	await seedWorld(seededRoll(7));
+	const jetzt: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
+	gruenauId = await findStartRegionId();
+	talheimId = await seedCity(TALHEIM, jetzt, seededRoll(8));
+});
+
+describe('Die Blaupause', () => {
+	it('legt eine zweite Stadt mit eigenen Stadtgebäuden an', async () => {
+		for (const stadtId of [gruenauId, talheimId]) {
+			const haeuser = await Building.findAll({
+				where: { ownerType: 'CITY' },
+				include: [{ model: Plot, as: 'plot', where: { RegionId: stadtId }, required: true }]
+			});
+			expect(haeuser.map((haus) => haus.dataValues.name).sort()).toEqual(
+				GRUENAU.stadtgebaeude.map((bau) => bau.name).sort()
+			);
+		}
+	});
+
+	it('und mit eigenen Gründern', async () => {
+		expect(await Character.count({ where: { RegionId: talheimId } })).toBe(
+			TALHEIM.bevoelkerung.length
+		);
+	});
+
+	it('kennt die älteste Stadt als Startstadt und alle Städte in fester Folge', async () => {
+		expect(await findStartRegionId()).toBe(gruenauId);
+		expect(await findCityIds()).toEqual([gruenauId, talheimId]);
+	});
+});
+
+describe('Das Umland', () => {
+	// `cityOf` trägt nur, solange jedes Umland genau eine Stadt hat — hier steht diese
+	// Bedingung als Test, statt stillschweigend vorausgesetzt zu werden.
+	it('gehört genau einer Stadt, und beide Richtungen stimmen überein', async () => {
+		const umlandG: string[] = await regionService.umlandOf(gruenauId);
+		const umlandT: string[] = await regionService.umlandOf(talheimId);
+		expect(umlandG).toHaveLength(GRUENAU.umland.length);
+		expect(umlandT).toHaveLength(TALHEIM.umland.length);
+		expect(umlandG.filter((ort) => umlandT.includes(ort))).toEqual([]);
+		for (const ort of umlandG) expect(await regionService.cityOf(ort)).toBe(gruenauId);
+		for (const ort of umlandT) expect(await regionService.cityOf(ort)).toBe(talheimId);
+	});
+
+	it('wird nur der eigenen Stadt zum Pachten angeboten', async () => {
+		const gruenauer = await Character.findOne({ where: { RegionId: gruenauId } });
+		const flaechen = await productionService.getAreas(gruenauer!.dataValues.id, gruenauId);
+		const umland: string[] = await regionService.umlandOf(gruenauId);
+		const orte = await Plot.findAll({
+			where: { id: flaechen.map((flaeche) => flaeche.plotId) },
+			attributes: ['RegionId']
+		});
+		expect(orte.length).toBeGreaterThan(0);
+		expect(orte.every((ort) => umland.includes(ort.dataValues.RegionId))).toBe(true);
+	});
+
+	it('lässt sich in der fremden Stadt nicht pachten', async () => {
+		const gruenauer = await Character.findOne({ where: { RegionId: gruenauId } });
+		await gruenauer!.update({ money: 500 });
+		const fremd = await Plot.findOne({
+			where: { type: 'RESOURCE', RegionId: (await regionService.umlandOf(talheimId))[0] }
+		});
+		expect(
+			await productionService.leasePlot(gruenauer!.dataValues.id, fremd!.dataValues.id)
+		).toEqual({ ok: false, reason: 'WRONG_REGION' });
+	});
+});
+
+describe('Der Takt', () => {
+	it('bedient jede Stadt, die älteste zuerst', async () => {
+		const jetzt: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
+		const stunde = await tickWorld(jetzt + 1, { roll: seededRoll(9) });
+		expect(stunde.cities.map((stadt) => stadt.regionId)).toEqual([gruenauId, talheimId]);
+	});
+});

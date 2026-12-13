@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	}
 
 	const jetzt: number = await worldService.currentTick();
-	const flaechen = await productionService.getAreas(character.id);
+	const flaechen = await productionService.getAreas(character.id, character.regionId);
 
 	return {
 		season: SEASON_NAMES[seasonOf(jetzt)],

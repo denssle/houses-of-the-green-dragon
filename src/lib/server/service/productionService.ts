@@ -139,6 +139,13 @@ export async function leasePlot(characterId: string, plotId: string): Promise<Le
 
 		const paechter = await characterService.loadForAction(characterId, tick, t);
 		if (!paechter) return { ok: false, reason: 'NO_SUCH_PERSON' } as const;
+		// Gepachtet wird im Umland der eigenen Stadt (0.11.10). Die Liste zeigt nur dieses;
+		// hier steht die Regel, damit sie nicht an der Oberfläche hängt.
+		if (
+			(await regionService.cityOf(flaeche.dataValues.RegionId)) !== paechter.dataValues.RegionId
+		) {
+			return { ok: false, reason: 'WRONG_REGION' } as const;
+		}
 		if (paechter.dataValues.money < LEASE_FEE) {
 			return { ok: false, reason: 'NOT_ENOUGH_MONEY' } as const;
 		}
@@ -235,12 +242,18 @@ export interface LeasableArea {
 	buildingName: string | null;
 }
 
-export async function getAreas(characterId: string): Promise<LeasableArea[]> {
+export async function getAreas(characterId: string, regionId: string): Promise<LeasableArea[]> {
 	// **Geordnet, weil man daraus wählt** (Punkt 60). Vorher stand da Mühlenfeld 1,
 	// Kräuterwiese, Schafweide 2, Eichwald 1 — die Reihenfolge der Datenbank, also keine.
 	// Nach der Adresse heißt: nach Ort und darin nach Nummer, so wie eine Gasse zählt.
+	//
+	// **Nur das Umland der eigenen Stadt** (0.11.10, Punkt 119). Bis dahin kamen alle
+	// Abbauflächen der Welt — mit einer Stadt dasselbe, mit zwei hätte man im Umland der
+	// anderen gepachtet.
+	const umland: string[] = await regionService.umlandOf(regionId);
+	if (umland.length === 0) return [];
 	const flaechen = await Plot.findAll({
-		where: { type: 'RESOURCE' },
+		where: { type: 'RESOURCE', RegionId: { [Op.in]: umland } },
 		order: [['address', 'ASC']]
 	});
 	if (flaechen.length === 0) return [];

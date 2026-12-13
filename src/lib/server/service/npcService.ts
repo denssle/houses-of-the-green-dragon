@@ -970,7 +970,7 @@ async function lageAufnehmen(
 			? await lawService.plotTaxSoon(werte.RegionId, grundstuecke.length, tick)
 			: 0;
 	const freiesBauland: boolean = await plotService.hasFreeBuildingLand(werte.RegionId);
-	const flaechen = await productionService.getAreas(npcId);
+	const flaechen = await productionService.getAreas(npcId, werte.RegionId);
 	const eigenePacht = flaechen.find((flaeche) => flaeche.leasedByMe);
 	// **Die Fläche, die zum Betrieb passt — nicht die erste beste** (5.84, Punkt 103).
 	//

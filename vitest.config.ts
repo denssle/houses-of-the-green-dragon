@@ -14,7 +14,9 @@ import { sveltekit } from '@sveltejs/kit/vite';
 const SIMULATIONEN = [
 	'src/lib/server/service/worldComesAlive.spec.ts',
 	'src/lib/server/service/selfSustaining.spec.ts',
-	'src/lib/server/service/selfSustainingEconomy.spec.ts'
+	'src/lib/server/service/selfSustainingEconomy.spec.ts',
+	// Zwei Städte nebeneinander (0.11.10, Punkt 119).
+	'src/lib/server/service/twoCitiesApart.spec.ts'
 ];
 
 export default defineConfig({
