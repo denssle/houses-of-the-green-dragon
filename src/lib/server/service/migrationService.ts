@@ -193,6 +193,9 @@ export async function admitNewcomers(
 					gender: person.geschlecht,
 					birthTick: tick - person.alter * TICKS_PER_YEAR,
 					lastTickProcessed: tick,
+					// Kein Geburtsort (0.11.11): Wer zuzieht, kommt von hinter dem Kartenrand, und
+					// dort gibt es keine Region, auf die er zeigen könnte.
+					BirthRegionId: null,
 					// Wer ankommt, hat unterwegs gegessen.
 					satiety: SATIETY_MAX,
 					lastNeedTick: tick,

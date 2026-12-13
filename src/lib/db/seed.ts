@@ -325,6 +325,8 @@ export async function seedCity(
 			satiety: SATIETY_MAX,
 			lastNeedTick: jetzt,
 			RegionId: stadtId,
+			// Die Gründer sind hier geboren (0.11.11) — die Stadt steht seit hundert Jahren.
+			BirthRegionId: stadtId,
 			DynastyId: hausId,
 			// Was einer mitbringt — gewürfelt, damit die Stadt ungleich anfängt.
 			money: STARTKAPITAL_MIN + Math.floor(roll() * (STARTKAPITAL_MAX - STARTKAPITAL_MIN + 1)),

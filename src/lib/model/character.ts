@@ -22,7 +22,14 @@ export interface Character {
 	money: number;
 	birthTick: number;
 	deathTick: number | null;
+	/** Der Wohnsitz (0.11.11): Dort wählt man, dort zahlt man Steuern. */
 	regionId: string;
+	/** Wo man gerade ist (0.11.11) — dort handelt man. Zu Hause gleich `regionId`. */
+	locationRegionId: string;
+	/** Die laufende Reise, oder nichts. */
+	travel: { destinationId: string; arrivalTick: number } | null;
+	birthRegionId: string | null;
+	deathRegionId: string | null;
 	dynastyId: string | null;
 	homeBuildingId: string | null;
 	spouseId: string | null;

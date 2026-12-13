@@ -137,7 +137,15 @@ export async function die(
 		);
 
 		// Erst der Tote: Sein Vermögen ist ab hier verteilt, nicht mehr seines.
-		await tot.update({ deathTick: tick, money: 0 }, { transaction: t });
+		// Gestorben wird, wo man gerade ist (0.11.11) — unterwegs am Ort des Aufbruchs.
+		await tot.update(
+			{
+				deathTick: tick,
+				money: 0,
+				DeathRegionId: tot.dataValues.LocationRegionId ?? tot.dataValues.RegionId
+			},
+			{ transaction: t }
+		);
 
 		// **Die Pacht fällt an die Stadt zurück, und der Hof fällt mit ihr** (Punkt 8).
 		// Genau das unterscheidet Pacht von Eigentum — sonst sicherte sich die erste

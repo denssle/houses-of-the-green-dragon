@@ -297,6 +297,8 @@ async function zurWeltBringen(
 				actionPoints: 0,
 				money: 0,
 				RegionId: mutter.dataValues.RegionId,
+				// Geboren wird, wo die Mutter gerade ist (0.11.11) — mit einer Stadt ihr Wohnsitz.
+				BirthRegionId: mutter.dataValues.LocationRegionId ?? mutter.dataValues.RegionId,
 				DynastyId: assignDynasty(
 					{
 						dynastyId: mutter.dataValues.DynastyId,

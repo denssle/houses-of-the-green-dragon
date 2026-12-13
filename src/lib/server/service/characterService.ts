@@ -26,6 +26,7 @@ export async function create(
 	gender: Gender
 ): Promise<Character> {
 	const jetzt = await worldService.currentTick();
+	const startstadt: string = await findStartRegionId();
 	const angelegt = await CharacterModel.create({
 		id: randomUUID(),
 		firstName,
@@ -42,7 +43,9 @@ export async function create(
 		// seit Weltbeginn gehungert.
 		satiety: SATIETY_MAX,
 		lastNeedTick: jetzt,
-		RegionId: await findStartRegionId(),
+		RegionId: startstadt,
+		// Der Stammvater einer Dynastie gilt als in seiner Startstadt geboren (0.11.11).
+		BirthRegionId: startstadt,
 		DynastyId: dynastyId,
 		// Der Stammvater eines Hauses hat keine Eltern, von denen er etwas erben könnte —
 		// also gewürfelt. Ab der zweiten Generation vererbt `familyService` die Anlagen.

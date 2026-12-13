@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { sequelize } from '$lib/db/sequelize';
 import '$lib/db/db';
@@ -12,6 +13,10 @@ import { seededRoll } from '$lib/game/testRoll';
 import { tickWorld } from '$lib/server/worldTick';
 import * as productionService from '$lib/server/service/productionService';
 import * as regionService from '$lib/server/service/regionService';
+import * as familyService from '$lib/server/service/familyService';
+import * as lifecycleService from '$lib/server/service/lifecycleService';
+import { PREGNANCY_TICKS } from '$lib/game/family.logic';
+import { TICKS_PER_YEAR } from '$lib/game/time';
 
 /**
  * **Zwei Städte, die es nur hier gibt** (0.11.10, Punkt 119).
@@ -103,5 +108,57 @@ describe('Der Takt', () => {
 		const jetzt: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
 		const stunde = await tickWorld(jetzt + 1, { roll: seededRoll(9) });
 		expect(stunde.cities.map((stadt) => stadt.regionId)).toEqual([gruenauId, talheimId]);
+	});
+});
+
+describe('Wohnsitz, Aufenthalt, Geburts- und Sterbeort (0.11.11)', () => {
+	async function frau(stadtId: string, extras: Record<string, unknown> = {}): Promise<string> {
+		const jetzt: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
+		const id: string = randomUUID();
+		await Character.create({
+			id,
+			firstName: 'Probandin',
+			role: 'NPC',
+			gender: 'FEMALE',
+			birthTick: jetzt - 25 * TICKS_PER_YEAR,
+			lastTickProcessed: jetzt,
+			satiety: 100,
+			lastNeedTick: jetzt,
+			RegionId: stadtId,
+			...extras
+		});
+		return id;
+	}
+
+	it('wer angelegt wird, ist dort, wo er wohnt', async () => {
+		const id: string = await frau(talheimId);
+		expect((await Character.findByPk(id))!.dataValues.LocationRegionId).toBe(talheimId);
+	});
+
+	it('die Gründer sind in ihrer Stadt geboren', async () => {
+		const gruender = await Character.findAll({ where: { RegionId: talheimId, role: 'NPC' } });
+		expect(gruender.some((p) => p.dataValues.BirthRegionId === talheimId)).toBe(true);
+		expect(gruender.every((p) => p.dataValues.BirthRegionId !== gruenauId)).toBe(true);
+	});
+
+	it('geboren wird, wo die Mutter gerade ist — nicht, wo sie wohnt', async () => {
+		const jetzt: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
+		const mutterId: string = await frau(gruenauId, {
+			LocationRegionId: talheimId,
+			pregnantSinceTick: jetzt - PREGNANCY_TICKS
+		});
+		await familyService.advanceFamilies(jetzt, seededRoll(3));
+		const kind = await Character.findOne({ where: { motherId: mutterId } });
+		expect(kind!.dataValues.RegionId).toBe(gruenauId);
+		expect(kind!.dataValues.BirthRegionId).toBe(talheimId);
+	});
+
+	it('gestorben wird, wo man gerade ist', async () => {
+		const jetzt: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
+		const id: string = await frau(gruenauId, { LocationRegionId: talheimId });
+		await lifecycleService.die(id, jetzt);
+		const tot = (await Character.findByPk(id))!.dataValues;
+		expect(tot.deathTick).toBe(jetzt);
+		expect(tot.DeathRegionId).toBe(talheimId);
 	});
 });

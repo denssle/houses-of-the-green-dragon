@@ -66,7 +66,25 @@ export const Character: ModelStatic<Model<CharacterAttributes, CharacterCreation
 			lastSeenTick: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
 			// Wann jemand von auswärts ankam (5.24) — null heißt: hier geboren.
 			arrivedTick: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
-			lastNeedTick: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 }
+			lastNeedTick: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
+			// Aufenthalt, Reise, Geburts- und Sterbeort (0.11.11, Migration 0033).
+			LocationRegionId: { type: DataTypes.STRING, allowNull: true, defaultValue: null },
+			TravelDestinationId: { type: DataTypes.STRING, allowNull: true, defaultValue: null },
+			travelArrivalTick: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
+			BirthRegionId: { type: DataTypes.STRING, allowNull: true, defaultValue: null },
+			DeathRegionId: { type: DataTypes.STRING, allowNull: true, defaultValue: null }
 		},
-		{ timestamps: true }
+		{
+			timestamps: true,
+			hooks: {
+				// **Wer neu angelegt wird, ist dort, wo er wohnt** (0.11.11). An vier Stellen
+				// entstehen Charaktere; ohne diesen Haken müsste jede den Aufenthalt selbst
+				// setzen, und wer es vergäße, legte jemanden an, der nirgends ist.
+				beforeCreate: (person) => {
+					if (!person.dataValues.LocationRegionId) {
+						person.dataValues.LocationRegionId = person.dataValues.RegionId;
+					}
+				}
+			}
+		}
 	);

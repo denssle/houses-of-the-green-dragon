@@ -64,6 +64,20 @@ export interface CharacterAttributes {
 	 */
 	arrivedTick: number | null;
 	HomeBuildingId: string | null;
+	/**
+	 * **Wo jemand gerade ist** (0.11.11). `RegionId` ist der Wohnsitz — dort wählt und zahlt man;
+	 * hier steht, wo man handelt. Zu Hause sind beide gleich. Beim Anlegen setzt das Modell
+	 * den Wohnsitz ein, wenn nichts anderes übergeben wird.
+	 */
+	LocationRegionId: string | null;
+	/** Wohin jemand unterwegs ist — leer, wenn er nicht reist. */
+	TravelDestinationId: string | null;
+	/** Wann er dort ankommt. Gehört zu `TravelDestinationId`: beide oder keines. */
+	travelArrivalTick: number | null;
+	/** Wo jemand zur Welt kam — leer bei Zugezogenen, die von hinter dem Kartenrand kamen. */
+	BirthRegionId: string | null;
+	/** Wo jemand starb. */
+	DeathRegionId: string | null;
 }
 
 export type CharacterCreationAttributes = Optional<
@@ -93,6 +107,11 @@ export type CharacterCreationAttributes = Optional<
 	| 'lastSeenTick'
 	| 'arrivedTick'
 	| 'HomeBuildingId'
+	| 'LocationRegionId'
+	| 'TravelDestinationId'
+	| 'travelArrivalTick'
+	| 'BirthRegionId'
+	| 'DeathRegionId'
 >;
 
 export function convertToCharacter(attributes: CharacterAttributes): Character {
@@ -110,6 +129,16 @@ export function convertToCharacter(attributes: CharacterAttributes): Character {
 		birthTick: attributes.birthTick,
 		deathTick: attributes.deathTick,
 		regionId: attributes.RegionId,
+		locationRegionId: attributes.LocationRegionId ?? attributes.RegionId,
+		travel:
+			attributes.TravelDestinationId !== null && attributes.travelArrivalTick !== null
+				? {
+						destinationId: attributes.TravelDestinationId,
+						arrivalTick: attributes.travelArrivalTick
+					}
+				: null,
+		birthRegionId: attributes.BirthRegionId,
+		deathRegionId: attributes.DeathRegionId,
 		dynastyId: attributes.DynastyId,
 		homeBuildingId: attributes.HomeBuildingId,
 		spouseId: attributes.spouseId,

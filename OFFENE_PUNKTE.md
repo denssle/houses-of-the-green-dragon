@@ -67,6 +67,7 @@ offenen: **in der Tabelle nach Nummer, darunter nach den Strängen der Bauordnun
 | 125 | Familien ziehen zu — **gebaut mit 0.9.0**; jetzt fehlen ledige Männer                              | —                          | teilweise   |
 | 126 | Zufriedenheit am Charakter — Grundlage für Amt, Wahl, Kündigen und Wegzug                          | 122                        | Entwurf     |
 | 127 | Wegziehen: wer lange unzufrieden ist, verlässt die Stadt — Haus, Grund und Familie                 | 126                        | Entwurf     |
+| 129 | Wo lebt es sich besser? NPCs vergleichen Städte (Steuern, Schulen, Arbeit, Sicherheit); Händler    | 41, 126, 127               | Entwurf     |
 
 ## Die Bauordnung
 
@@ -823,6 +824,21 @@ geführte zieht sie an. Damit hinge auch der Zuzug nicht mehr allein an Gebäude
 beim Tod?), wer mitgeht (Ehepartner, Kinder, Mündel), was Bindung ausmacht (Familie, Grund,
 Amt halten fest) und ob Weggezogene zurückkehren können.
 
+### 129. Wo lebt es sich besser?
+
+**Die Idee** (Dominik, 13.12.2026): Mit mehreren Städten sollen NPCs abwägen können, wo sie
+leben — wie Menschen es tun. Was dabei zählt: **Steuern**, **Schulen** für die Kinder,
+**Kriminalität**, **Arbeitsplätze**. Eine gut geführte Stadt zieht Leute an, eine schlecht
+geführte verliert sie; damit bekämen Wahl und Gesetz eine Folge, die man an der
+Einwohnerzahl ablesen kann.
+
+**Dazu gehören reisende Händler**: NPCs, die eine Ware dort kaufen, wo sie billig ist, und
+dort verkaufen, wo sie fehlt. Sie brauchen ein Bild der Preise anderswo — das berührt das
+Gedächtnis (Punkt 90).
+
+**Hängt an:** Reisen (41), Zufriedenheit (126), Wegziehen (127). Ohne Zufriedenheit fehlt
+der Maßstab, ohne Reisen der Weg.
+
 ## Recht und Schuld
 
 ### 32. Die Ämter: Zuschnitt, Wahl und Ernennung
@@ -1460,6 +1476,20 @@ Fällig wird das mit der **zweiten Stadt** — vorher gibt es nichts, wohin man 
 könnte. Der Punkt hängt damit an 31.
 
 _Fertig, wenn:_ Wer in einer anderen Stadt etwas will, ist erst einmal ein paar Ticks unterwegs. (aus dem alten Phasenplan)
+
+**Entschieden am 13.12.2026** (mit Dominik):
+
+- **Wohnsitz und Aufenthalt werden getrennt.** `RegionId` bleibt der Wohnsitz; dazu kommen
+  `LocationRegionId`, `TravelDestinationId` und `travelArrivalTick`. Gleich mit erfasst:
+  **Geburts- und Sterbeort** (`BirthRegionId`, `DeathRegionId`). Gebaut mit 0.11.11 —
+  Migration 0033; mit einer Stadt ohne Wirkung auf den Ablauf, weil Aufenthalt und
+  Wohnsitz bei allen zusammenfallen und kein Würfel daran hängt (Messlauf aus der Sicherung
+  vom 13.12. und aus frischer Welt, vorher/nachher: bitgleich bis auf die Laufzeit).
+- **Zuerst die Möglichkeit, dann die Reisenden.** Spieler können reisen; NPCs reisen
+  vorerst nicht. Ihre Gründe dafür sind ein eigener Punkt (129).
+- **Die Reihenfolge:** Aufenthalt (0.11.11) → zweite Stadt mit Verbindung zu Grünau → Reisen
+  für Spieler samt der Liste, was Anwesenheit verlangt → Handel durch Mitnehmen (die Kammer
+  reist mit) → später Karawanen (`shipment`, Punkt 120).
 
 ### 120. Fernhandel
 
