@@ -183,6 +183,13 @@ test.describe.serial('Ein Leben von vorn', () => {
 		await expect(page.locator('li a.link')).toHaveCount(0);
 	});
 
+	test('zeigt Gästen die Karte, mit Grünau darauf', async () => {
+		await page.goto(BASIS + '/map');
+		await expect(page.getByRole('heading', { name: 'Die Karte' })).toBeVisible();
+		await expect(page.locator('svg polygon')).toHaveCount(217);
+		await expect(page.locator('svg text', { hasText: 'Grünau' })).toBeVisible();
+	});
+
 	test('zeigt die Rechtstexte auch ohne Anmeldung', async () => {
 		// Wer wissen will, was mit seinen Daten geschieht, soll das entscheiden können,
 		// **bevor** er welche hergibt. Eine Datenschutzerklärung hinter einer Anmeldung

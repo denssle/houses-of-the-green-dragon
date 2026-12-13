@@ -12,6 +12,8 @@ export const load: LayoutServerLoad = ({ locals }) => {
 			sections: [
 				// Die Chronik steht auch Gästen offen — sie ist das Schaufenster der Welt.
 				{ slug: 'chronicle', title: 'Chronik' },
+				// Die Karte zeigt die Welt, nicht den eigenen Stand — also auch für Gäste (0.12.0).
+				{ slug: 'map', title: 'Karte' },
 				{ slug: 'register', title: 'Registrieren' },
 				{ slug: 'login', title: 'Anmelden' }
 			]
@@ -40,6 +42,7 @@ export const load: LayoutServerLoad = ({ locals }) => {
 			// man liest, wenn man nach einer Weile wiederkommt — und das tut man von jeder
 			// Seite aus, nicht nur von der Übersicht. Für Gäste steht sie schon länger hier.
 			{ slug: 'chronicle', title: 'Chronik' },
+			{ slug: 'map', title: 'Karte' },
 			{ slug: 'logout', title: 'Abmelden' }
 		]
 	};

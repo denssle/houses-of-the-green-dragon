@@ -1,0 +1,98 @@
+<script lang="ts">
+	import type { Terrain } from '$lib/db/attributes/enums';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+
+	/** Spitze oben: So liegen die Reihen waagerecht, wie man eine Landkarte liest. */
+	const GROESSE = 18;
+	const WURZEL3: number = Math.sqrt(3);
+
+	const ARTEN: Record<Terrain, { name: string; farbe: string }> = {
+		GRASSLAND: { name: 'Grasland', farbe: '#c5dc8f' },
+		FOREST: { name: 'Wald', farbe: '#5f8f4e' },
+		MOUNTAIN: { name: 'Gebirge', farbe: '#b3a491' },
+		SWAMP: { name: 'Sumpf', farbe: '#6f9488' },
+		WATER: { name: 'Gewässer', farbe: '#7fb2d9' }
+	};
+
+	function mitte(q: number, r: number): { x: number; y: number } {
+		return { x: GROESSE * WURZEL3 * (q + r / 2), y: GROESSE * 1.5 * r };
+	}
+
+	function ecken(q: number, r: number): string {
+		const { x, y } = mitte(q, r);
+		return Array.from({ length: 6 }, (_, i) => {
+			const winkel: number = (Math.PI / 180) * (60 * i - 30);
+			return `${(x + GROESSE * Math.cos(winkel)).toFixed(1)},${(y + GROESSE * Math.sin(winkel)).toFixed(1)}`;
+		}).join(' ');
+	}
+
+	const rahmen = $derived.by(() => {
+		const punkte = data.tiles.map((k) => mitte(k.q, k.r));
+		const xs = punkte.map((p) => p.x);
+		const ys = punkte.map((p) => p.y);
+		const rand = GROESSE + 2;
+		const x0 = Math.min(...xs) - rand;
+		const y0 = Math.min(...ys) - rand;
+		return `${x0} ${y0} ${Math.max(...xs) + rand - x0} ${Math.max(...ys) + rand - y0}`;
+	});
+
+	const staedte = $derived(data.tiles.filter((k) => k.region?.type === 'CITY'));
+</script>
+
+<h2>Die Karte</h2>
+
+<p>
+	<small>
+		Die Welt in Kacheln. Jede Stadt liegt auf einer, ihr Umland auf den Kacheln darum. Alles andere
+		ist noch unbesiedelt.
+	</small>
+</p>
+
+{#if data.tiles.length === 0}
+	<p><i>Die Welt ist noch nicht vermessen.</i></p>
+{:else}
+	<svg viewBox={rahmen} class="my-4 h-auto w-full" role="img" aria-label="Karte der Welt">
+		{#each data.tiles as kachel (`${kachel.q},${kachel.r}`)}
+			<polygon
+				points={ecken(kachel.q, kachel.r)}
+				fill={ARTEN[kachel.terrain].farbe}
+				stroke={kachel.region ? '#4a3b2a' : '#ffffff'}
+				stroke-width={kachel.region ? 1.5 : 0.6}
+			>
+				<title>
+					{kachel.region ? `${kachel.region.name} — ` : ''}{ARTEN[kachel.terrain].name}
+				</title>
+			</polygon>
+		{/each}
+		{#each staedte as stadt (stadt.region!.id)}
+			{@const p = mitte(stadt.q, stadt.r)}
+			<circle cx={p.x} cy={p.y} r={GROESSE / 3} fill="#7a2e1d" />
+			<text
+				x={p.x}
+				y={p.y - GROESSE * 0.6}
+				text-anchor="middle"
+				font-size={GROESSE * 0.7}
+				font-weight={stadt.region!.id === data.homeRegionId ? 700 : 500}
+				fill="#2a1f14"
+				stroke="#ffffff"
+				stroke-width="3"
+				paint-order="stroke">{stadt.region!.name}</text
+			>
+		{/each}
+	</svg>
+
+	<ul class="flex list-none flex-wrap gap-x-4 gap-y-1 pl-0 text-sm">
+		{#each Object.entries(ARTEN) as [art, { name, farbe }] (art)}
+			<li class="flex items-center gap-1">
+				<span class="inline-block h-3 w-3 rounded-sm" style="background: {farbe}"></span>
+				{name}
+			</li>
+		{/each}
+		<li class="flex items-center gap-1">
+			<span class="inline-block h-3 w-3 rounded-full" style="background: #7a2e1d"></span>
+			Stadt
+		</li>
+	</ul>
+{/if}

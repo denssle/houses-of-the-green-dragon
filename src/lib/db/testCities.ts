@@ -11,6 +11,8 @@ import { GRUENAU, type CityBlueprint } from '$lib/db/seed';
 export const TALHEIM: CityBlueprint = {
 	...GRUENAU,
 	name: 'Talheim',
+	// Weit genug weg, dass sich kein Umland berührt: fünf Kacheln östlich, zwei nördlich.
+	lage: { q: 5, r: -2 },
 	umland: GRUENAU.umland.map((ort) => ({ ...ort, name: `${ort.name} bei Talheim` })),
 	bevoelkerung: GRUENAU.bevoelkerung.map((person) => ({
 		...person,

@@ -10,6 +10,10 @@ import { Dynasty } from '$lib/db/model/dynasty';
 import { Plot } from '$lib/db/model/plot';
 import { Region } from '$lib/db/model/region';
 import { RegionLink } from '$lib/db/model/regionLink';
+import { Tile } from '$lib/db/model/tile';
+import { tileId } from '$lib/db/attributes/tile.attributes';
+import { hexKey, type Hex } from '$lib/game/hex.logic';
+import { generateLandscape, placeCity, TERRAIN_OF_REGION } from '$lib/game/landscape.logic';
 import { World } from '$lib/db/model/world';
 import { WORLD_ID } from '$lib/db/attributes/world.attributes';
 import { TICKS_PER_YEAR, yearsToTicks } from '$lib/game/time';
@@ -38,6 +42,8 @@ export const WORLD_STARTS_AT_TICK = yearsToTicks(100);
  */
 export interface CityBlueprint {
 	name: string;
+	/** Wo die Stadt auf der Karte steht (0.12.0); ihr Umland liegt im Ring darum. */
+	lage: Hex;
 	/** Je Gasse entstehen vier Grundstücke. */
 	gassen: readonly string[];
 	umland: readonly {
@@ -183,6 +189,8 @@ const STARTKAPITAL_MAX = 90;
 /** Grünau, die Stadt, mit der die Welt beginnt. */
 export const GRUENAU: CityBlueprint = {
 	name: 'Grünau',
+	// Die Mitte der Karte: Die Welt beginnt hier.
+	lage: { q: 0, r: 0 },
 	gassen: GASSEN,
 	umland: UMLAND,
 	stadtgebaeude: STADTGEBAEUDE,
@@ -211,8 +219,51 @@ export async function seedWorld(roll: () => number = Math.random): Promise<boole
 	const jetzt = WORLD_STARTS_AT_TICK;
 	await World.create({ id: WORLD_ID, currentTick: jetzt, lastTickAt: new Date() });
 
+	await seedMap();
 	await seedCity(GRUENAU, jetzt, roll);
 	return true;
+}
+
+/**
+ * **Die Landschaft anlegen** (0.12.0, Punkt 31) — einmal, für die ganze Welt, aus der festen
+ * Saat der Karte. Städte setzen sich danach mit `seedCity` darauf.
+ */
+export async function seedMap(): Promise<void> {
+	if ((await Tile.count()) > 0) return;
+	const karte = generateLandscape();
+	await Tile.bulkCreate(
+		[...karte.entries()].map(([schluessel, terrain]) => {
+			const [q, r] = schluessel.split(',').map(Number);
+			return { id: tileId(q, r), q, r, terrain, RegionId: null };
+		})
+	);
+}
+
+/**
+ * Einen Ort auf seine Kachel setzen. Die Art der Kachel folgt dem Ort — ein Wald liegt im
+ * Wald, auch wenn die Landschaft dort Wiese gewürfelt hatte.
+ *
+ * **Eine besetzte Kachel ist ein Fehler**, kein Fall zum Ausweichen: Wer eine Stadt so nah an
+ * eine andere legt, dass sich ihr Umland überschneidet, hat den Bauplan falsch geschrieben.
+ * `seedCity` prüft das vorab; hier steht es noch einmal, falls jemand anders `besetze` ruft.
+ */
+async function besetze(lage: Hex, regionId: string, type: RegionType): Promise<void> {
+	const id: string = tileId(lage.q, lage.r);
+	const kachel = await Tile.findByPk(id);
+	if (kachel?.dataValues.RegionId) {
+		throw new Error(`Die Kachel ${hexKey(lage)} ist schon besetzt`);
+	}
+	if (kachel) {
+		await kachel.update({ RegionId: regionId, terrain: TERRAIN_OF_REGION[type] });
+	} else {
+		await Tile.create({
+			id,
+			q: lage.q,
+			r: lage.r,
+			terrain: TERRAIN_OF_REGION[type],
+			RegionId: regionId
+		});
+	}
 }
 
 /**
@@ -228,6 +279,15 @@ export async function seedCity(
 	jetzt: number,
 	roll: () => number = Math.random
 ): Promise<string> {
+	// Erst prüfen, ob Platz ist — eine halb angelegte Stadt wäre schlimmer als keine.
+	const lage = placeCity(stadt.lage, stadt.umland.length);
+	for (const hex of [lage.stadt, ...lage.umland]) {
+		const kachel = await Tile.findByPk(tileId(hex.q, hex.r));
+		if (kachel?.dataValues.RegionId) {
+			throw new Error(`Die Kachel ${hexKey(hex)} ist schon besetzt`);
+		}
+	}
+
 	const stadtId = randomUUID();
 	await Region.create({
 		id: stadtId,
@@ -274,8 +334,10 @@ export async function seedCity(
 		});
 	}
 
+	const umlandIds: string[] = [];
 	for (const ort of stadt.umland) {
 		const ortId = randomUUID();
+		umlandIds.push(ortId);
 		await Region.create({ id: ortId, name: ort.name, type: ort.type });
 
 		// In beide Richtungen, damit ein Weg ohne ODER über zwei Spalten zu finden ist.
@@ -301,6 +363,13 @@ export async function seedCity(
 				ownerType: 'CITY'
 			});
 		}
+	}
+
+	// Auf die Karte (0.12.0). Verbraucht weder Würfel noch UUIDs — die Kacheln heißen nach
+	// ihrer Lage —, also bleibt die Folge der Ids, wie sie war.
+	await besetze(lage.stadt, stadtId, 'CITY');
+	for (const [i, ort] of stadt.umland.entries()) {
+		await besetze(lage.umland[i], umlandIds[i], ort.type);
 	}
 
 	for (const person of stadt.bevoelkerung) {

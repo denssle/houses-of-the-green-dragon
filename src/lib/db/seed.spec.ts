@@ -16,6 +16,7 @@ import { CARRIED_CAPACITY } from '$lib/game/inventory.logic';
 import { Plot } from '$lib/db/model/plot';
 import { Region } from '$lib/db/model/region';
 import { RegionLink } from '$lib/db/model/regionLink';
+import { Tile } from '$lib/db/model/tile';
 import { World } from '$lib/db/model/world';
 import { WORLD_ID } from '$lib/db/attributes/world.attributes';
 import { ageInYears } from '$lib/game/time';
@@ -163,11 +164,13 @@ describe('Der Würfel des Weltaufbaus', () => {
 		await sequelize.sync();
 		await Character.destroy({ where: {} });
 		await World.destroy({ where: { id: WORLD_ID } });
+		await Tile.destroy({ where: {} });
 		await seedWorld(seededRoll(54));
 		const erste: string = await abdruck();
 
 		await Character.destroy({ where: {} });
 		await World.destroy({ where: { id: WORLD_ID } });
+		await Tile.destroy({ where: {} });
 		await seedWorld(seededRoll(54));
 
 		expect(await abdruck()).toBe(erste);
@@ -178,11 +181,13 @@ describe('Der Würfel des Weltaufbaus', () => {
 		// keine Probe für ein Spiel, das von Unterschieden lebt.
 		await Character.destroy({ where: {} });
 		await World.destroy({ where: { id: WORLD_ID } });
+		await Tile.destroy({ where: {} });
 		await seedWorld(seededRoll(54));
 		const eine: string = await abdruck();
 
 		await Character.destroy({ where: {} });
 		await World.destroy({ where: { id: WORLD_ID } });
+		await Tile.destroy({ where: {} });
 		await seedWorld(seededRoll(4711));
 
 		expect(await abdruck()).not.toBe(eine);

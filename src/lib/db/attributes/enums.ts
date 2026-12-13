@@ -23,6 +23,17 @@ export type Gender = (typeof GENDERS)[number];
 export const REGION_TYPES = ['CITY', 'FOREST', 'QUARRY', 'FIELD', 'MINE'] as const;
 export type RegionType = (typeof REGION_TYPES)[number];
 
+/**
+ * Was eine Kachel der Karte ist (0.12.0, Punkt 31).
+ *
+ * Die Art bestimmt später, was eine Kachel hergibt (Erz und Stein aus dem Gebirge, Holz aus
+ * dem Wald, Getreide vom Grasland); welche Ware genau woran hängt, ist Teil des
+ * Warenkatalogs (Punkt 15). Sumpf und Gewässer geben vorerst nichts her — eine Landschaft,
+ * in der jede Kachel etwas abwirft, wäre ein Vorratsschrank.
+ */
+export const TERRAINS = ['GRASSLAND', 'FOREST', 'MOUNTAIN', 'SWAMP', 'WATER'] as const;
+export type Terrain = (typeof TERRAINS)[number];
+
 /** Ein Grundstück trägt entweder ein Gebäude oder liefert einen Rohstoff. */
 export const PLOT_TYPES = ['BUILDING_LAND', 'RESOURCE'] as const;
 export type PlotType = (typeof PLOT_TYPES)[number];

@@ -5,6 +5,10 @@ import '$lib/db/db';
 import { Building } from '$lib/db/model/building';
 import { Character } from '$lib/db/model/character';
 import { Plot } from '$lib/db/model/plot';
+import { Region } from '$lib/db/model/region';
+import { Tile } from '$lib/db/model/tile';
+import { hexDistance } from '$lib/game/hex.logic';
+import { TERRAIN_OF_REGION } from '$lib/game/landscape.logic';
 import { World } from '$lib/db/model/world';
 import { WORLD_ID } from '$lib/db/attributes/world.attributes';
 import { findCityIds, findStartRegionId, GRUENAU, seedCity, seedWorld } from '$lib/db/seed';
@@ -160,5 +164,37 @@ describe('Wohnsitz, Aufenthalt, Geburts- und Sterbeort (0.11.11)', () => {
 		const tot = (await Character.findByPk(id))!.dataValues;
 		expect(tot.deathTick).toBe(jetzt);
 		expect(tot.DeathRegionId).toBe(talheimId);
+	});
+});
+
+describe('Die Karte (0.12.0)', () => {
+	it('setzt jede Stadt auf ihre Lage und ihr Umland in den Ring darum', async () => {
+		for (const [stadtId, plan] of [
+			[gruenauId, GRUENAU],
+			[talheimId, TALHEIM]
+		] as const) {
+			const stadtKachel = await Tile.findOne({ where: { RegionId: stadtId } });
+			expect(stadtKachel!.dataValues.q).toBe(plan.lage.q);
+			expect(stadtKachel!.dataValues.r).toBe(plan.lage.r);
+			for (const ortId of await regionService.umlandOf(stadtId)) {
+				const kachel = (await Tile.findOne({ where: { RegionId: ortId } }))!.dataValues;
+				expect(hexDistance(kachel, plan.lage)).toBe(1);
+			}
+		}
+	});
+
+	it('gibt dem Umland die Art seines Ortes', async () => {
+		const ortId: string = (await regionService.umlandOf(gruenauId))[0];
+		const ort = await Region.findByPk(ortId);
+		const kachel = await Tile.findOne({ where: { RegionId: ortId } });
+		expect(kachel!.dataValues.terrain).toBe(TERRAIN_OF_REGION[ort!.dataValues.type]);
+	});
+
+	it('weigert sich, eine Stadt auf eine besetzte Kachel zu setzen', async () => {
+		const jetzt: number = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
+		const zuNah = { ...TALHEIM, name: 'Zunah', lage: { q: 1, r: 1 } };
+		await expect(seedCity(zuNah, jetzt, seededRoll(9))).rejects.toThrow(/besetzt/);
+		// Und legt dabei nichts an: keine halbe Stadt.
+		expect(await Region.count({ where: { name: 'Zunah' } })).toBe(0);
 	});
 });

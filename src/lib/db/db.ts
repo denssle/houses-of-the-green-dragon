@@ -10,6 +10,7 @@ import { DynastyRelationship } from '$lib/db/model/dynastyRelationship';
 import { Plot } from '$lib/db/model/plot';
 import { Region } from '$lib/db/model/region';
 import { RegionLink } from '$lib/db/model/regionLink';
+import { Tile } from '$lib/db/model/tile';
 import { Relationship } from '$lib/db/model/relationship';
 import { SessionToken } from '$lib/db/model/sessionToken';
 import { Inventory } from '$lib/db/model/inventory';
@@ -118,6 +119,9 @@ DynastyRelationship.belongsTo(Dynasty, { foreignKey: 'toDynastyId', as: 'to' });
 // Die Karte: Wege zwischen Orten, in beide Richtungen abgelegt.
 RegionLink.belongsTo(Region, { foreignKey: 'fromRegionId', as: 'from' });
 RegionLink.belongsTo(Region, { foreignKey: 'toRegionId', as: 'to' });
+// Die Kacheln (0.12.0): Ein Ort liegt auf einer oder mehreren, eine Kachel trägt höchstens einen.
+Region.hasMany(Tile, { foreignKey: 'RegionId', as: 'tiles' });
+Tile.belongsTo(Region, { foreignKey: 'RegionId', as: 'region' });
 
 // --- Start ---------------------------------------------------------------------------
 

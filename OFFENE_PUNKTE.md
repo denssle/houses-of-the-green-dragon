@@ -26,7 +26,7 @@ offenen: **in der Tabelle nach Nummer, darunter nach den Strängen der Bauordnun
 | 23  | Räuber als Beruf: Bande, Überfälle, Einbrüche — **Überfälle brauchen einen Täter**                 | 6, 44, 47                  | Entwurf     |
 | 24  | NPC-Eltern und die Schule: wer sein Kind hinschickt                                                | 45                         | Entwurf     |
 | 30  | Was NPCs noch nicht tun — **bis auf die Schule (24) alles gebaut**                                 | laufend                    | Entwurf     |
-| 31  | Die Karte als Sechseckraster — Umbau von `regionLink` auf Lagen                                    | —                          | Entwurf     |
+| 31  | Die Karte als Sechseckraster — **Karte gebaut mit 0.12.0**; offen: Tragfähigkeit, Gründen          | —                          | teilweise   |
 | 32  | Die Ämter — **Zuschnitt entschieden**: zwei Wahlen, drei Ernennungen                               | —                          | entschieden |
 | 33  | Lohn: Aushang und Verhandlung — Entlassen gebaut mit 5.31, Frist und Abfindung offen               | 90                         | Entwurf     |
 | 34  | Wer einen Handwerksbetrieb führen darf — **entschieden: Stufe 5, Stillstand beim Tod**             | —                          | entschieden |
@@ -1372,6 +1372,44 @@ Fällig wird es mit der **zweiten Stadt** oder mit der **Erschließung**, denn b
 nach einer Richtung, und eine Richtung hat eine Liste nicht.
 
 _Fertig, wenn:_ Eine Stadt verdichtet sich von selbst, ohne dass es eine Vorschrift gibt. (aus dem alten Phasenplan)
+
+**Entschieden am 13.12.2026** (mit Dominik) — die Karte wird **vor** Reisen und zweiter Stadt
+gebaut, weil eine Gründung nach dem Wohin fragt und eine Liste darauf keine Antwort hat:
+
+- **Eine Kachel ist ein Dorf samt Feldern**, ein, zwei Wegstunden. Grünau ist eine
+  Stadtkachel mit einem Ring Umland; Wachsen heißt Nachbarkacheln erschließen.
+- **Grünau und sein Umland bleiben von Hand gesetzt**, die Landschaft darum wird aus einer
+  festen Saat erzeugt.
+- **Eine Stadt erstreckt sich über mehrere Kacheln.** Erweitern (Nachbarkachel) und Gründen
+  (keine Nachbarstadt) unterscheidet die Karte, nicht der Handelnde — wie in `KONZEPT.md`.
+- **Tragfähigkeit statt Obergrenze.** Eine Kachel ernährt eine gewisse Zahl Menschen; darüber
+  wird jeder Kopf ärmer. Weich, damit niemand wegen einer Zahl zieht, sondern weil es sich
+  anderswo besser lebt (Punkt 129).
+- **Ein Dorf wird zur Stadt, indem es Felder in Wohnraum umwandelt** — es tauscht den Ertrag
+  seiner Kachel gegen Platz und muss sein Essen dann anderswo holen. Daraus entstehen Umland
+  und Handel von selbst.
+- **Gründen ist eine Handlung, kein Typ von NPC.** Wer sie ausführt, ist der Lokator — Spieler
+  wie NPC, über denselben Weg. Man tut es einmal im Leben; laufend ist das Danach: Der
+  Gründer wird Schulze, verteilt Land, wirbt Siedler, hält die Kasse über die Freijahre.
+  Vorbild ist die hochmittelalterliche Rodungssiedlung.
+
+**Gebaut mit 0.12.0:**
+
+- Tabelle `tiles` (axiale Koordinaten `q`/`r`, Art, `RegionId`), Logik in `hex.logic.ts` und
+  `landscape.logic.ts`, Migration 0034 für die laufende Welt, Seite `/map` (auch für Gäste).
+- **Die Karte:** 217 Kacheln (8 Ringe), Saat 13. Flecken aus Grasland, Wald, Sumpf; Gebirge in
+  zwei, drei Graten; ein Fluss mit Schlenkern von Rand zu Rand. Grat und Fluss halten Abstand
+  zur Mitte.
+- **Ohne Wirkung auf den Ablauf**, aus zwei Gründen: Kein Teil des Spiels fragt nach der Karte
+  (auch `distanceInTicks` in `regionLinks` liest bis heute niemand), und die Karte würfelt mit
+  eigener Saat und heißt ihre Kacheln nach der Lage — sie nimmt dem Spiel weder Würfel noch
+  UUIDs weg. Messlauf aus der Sicherung vom 13.12. (100 Ticks) und aus frischer Welt (300 Ticks), vorher/nachher: bitgleich bis auf die Laufzeit.
+- `seedCity` setzt eine Stadt auf `CityBlueprint.lage` und weigert sich bei besetzten Kacheln,
+  bevor es etwas anlegt.
+
+**Offen, in dieser Reihenfolge:** Tragfähigkeit (Regeländerung, braucht Messläufe) → Gründen
+als Handlung → Reisen (41). `regionLinks` bleibt vorerst, weil `cityOf` und `umlandOf` daran
+hängen; die Entfernung rechnet künftig die Karte.
 
 ### 119. Die zweite Stadt
 

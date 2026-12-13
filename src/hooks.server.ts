@@ -34,6 +34,8 @@ const noAuthURLs: string[] = [
 	'/about',
 	'/impressum',
 	'/chronicle',
+	// Die Karte aus demselben Grund wie die Chronik (0.12.0): Sie zeigt die Welt.
+	'/map',
 	// Rechtstexte müssen **vor** der Anmeldung lesbar sein: Wer wissen will, was mit
 	// seinen Daten geschieht, soll das entscheiden können, bevor er welche hergibt. Eine
 	// Datenschutzerklärung hinter einer Anmeldung wäre ein Widerspruch in sich.
