@@ -38,15 +38,28 @@
 		return `${x0} ${y0} ${Math.max(...xs) + rand - x0} ${Math.max(...ys) + rand - y0}`;
 	});
 
-	const staedte = $derived(data.tiles.filter((k) => k.region?.type === 'CITY'));
+	/**
+	 * Der Name einer Stadt steht einmal, auf ihrer vollsten Kachel — erstreckt sie sich über
+	 * mehrere (0.13.0), stünde er sonst auf jeder.
+	 */
+	const staedte = $derived.by(() => {
+		const beste = new Map<string, (typeof data.tiles)[number]>();
+		for (const k of data.tiles) {
+			if (k.region?.type !== 'CITY') continue;
+			const bisher = beste.get(k.region.id);
+			if (!bisher || k.buildingPlots > bisher.buildingPlots) beste.set(k.region.id, k);
+		}
+		return [...beste.values()];
+	});
 </script>
 
 <h2>Die Karte</h2>
 
 <p>
 	<small>
-		Die Welt in Kacheln. Jede Stadt liegt auf einer, ihr Umland auf den Kacheln darum. Alles andere
-		ist noch unbesiedelt.
+		Die Welt in Kacheln. Jede Stadt beginnt auf einer, ihr Umland liegt auf den Kacheln darum. Eine
+		Kachel fasst hundert Bauplätze; ist sie voll, wächst die Stadt auf eine Nachbarkachel — und was
+		dort wächst, gibt weniger her, je dichter gebaut wird.
 	</small>
 </p>
 
@@ -56,15 +69,26 @@
 	<svg viewBox={rahmen} class="my-4 h-auto w-full" role="img" aria-label="Karte der Welt">
 		{#each data.tiles as kachel (`${kachel.q},${kachel.r}`)}
 			<polygon
+				class="kachel"
 				points={ecken(kachel.q, kachel.r)}
 				fill={ARTEN[kachel.terrain].farbe}
 				stroke={kachel.region ? '#4a3b2a' : '#ffffff'}
 				stroke-width={kachel.region ? 1.5 : 0.6}
 			>
 				<title>
-					{kachel.region ? `${kachel.region.name} — ` : ''}{ARTEN[kachel.terrain].name}
+					{kachel.region ? `${kachel.region.name} — ` : ''}{ARTEN[kachel.terrain]
+						.name}{kachel.buildingPlots > 0 ? ` — ${kachel.buildingPlots} von 100 Bauplätzen` : ''}
 				</title>
 			</polygon>
+			{#if kachel.buildingPlots > 0}
+				<!-- Je voller, desto dunkler: Bebauung nimmt der Kachel ihren Ertrag (0.13.0). -->
+				<polygon
+					points={ecken(kachel.q, kachel.r)}
+					fill="#4a3b2a"
+					fill-opacity={Math.min(1, kachel.buildingPlots / 100) * 0.45}
+					pointer-events="none"
+				/>
+			{/if}
 		{/each}
 		{#each staedte as stadt (stadt.region!.id)}
 			{@const p = mitte(stadt.q, stadt.r)}
@@ -93,6 +117,10 @@
 		<li class="flex items-center gap-1">
 			<span class="inline-block h-3 w-3 rounded-full" style="background: #7a2e1d"></span>
 			Stadt
+		</li>
+		<li class="flex items-center gap-1">
+			<span class="inline-block h-3 w-3 rounded-sm" style="background: #8f8475"></span>
+			bebaut (je dunkler, desto voller)
 		</li>
 	</ul>
 {/if}

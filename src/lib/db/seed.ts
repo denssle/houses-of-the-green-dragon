@@ -302,7 +302,8 @@ export async function seedCity(
 				id: randomUUID(),
 				address: `${gasse} ${hausnummer}`,
 				type: 'BUILDING_LAND',
-				RegionId: stadtId
+				RegionId: stadtId,
+				TileId: tileId(lage.stadt.q, lage.stadt.r)
 			});
 		}
 	}
@@ -359,6 +360,7 @@ export async function seedCity(
 				type: 'RESOURCE',
 				resourceType: ort.resource,
 				RegionId: ortId,
+				TileId: tileId(lage.umland[umlandIds.length - 1].q, lage.umland[umlandIds.length - 1].r),
 				// Abbauflächen sind Gemeingut und werden verpachtet, nicht verkauft.
 				ownerType: 'CITY'
 			});

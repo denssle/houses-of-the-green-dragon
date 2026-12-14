@@ -26,6 +26,12 @@ export interface PlotAttributes {
 	developmentShifts: number | null;
 	/** Wann das Grundstück aus einem erbenlosen Nachlass an die Stadt fiel (5.101). */
 	escheatedTick: number | null;
+	/**
+	 * Auf welcher Kachel das Grundstück liegt (0.13.0). Bauplätze einer Stadt können auf
+	 * mehreren Kacheln liegen und mindern dort den Ertrag (`carryingCapacity.logic.ts`).
+	 * Leer in Welten ohne Karte — dann gilt keine Grenze.
+	 */
+	TileId: string | null;
 }
 
 export type PlotCreationAttributes = Optional<
@@ -36,6 +42,7 @@ export type PlotCreationAttributes = Optional<
 	| 'forSalePrice'
 	| 'developmentShifts'
 	| 'escheatedTick'
+	| 'TileId'
 >;
 
 export function convertToPlot(attributes: PlotAttributes): Plot {

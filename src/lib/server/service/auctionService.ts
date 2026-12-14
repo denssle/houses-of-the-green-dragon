@@ -38,6 +38,7 @@ import * as nameService from '$lib/server/service/nameService';
 import * as skillService from '$lib/server/service/skillService';
 import * as supplyService from '$lib/server/service/supplyService';
 import * as worldService from '$lib/server/service/worldService';
+import * as tileService from '$lib/server/service/tileService';
 
 /**
  * Erschließung und Versteigerung.
@@ -119,6 +120,15 @@ export async function developLand(
 		// die nächste anfangen. Sonst hieße jedes neue Grundstück „Neustadt 1".
 		const vorhanden: number = await Plot.count({ where: { RegionId: regionId }, transaction: t });
 		for (let i = 0; i < count; i++) {
+			// **Auf welche Kachel** (0.13.0): erst die Stadt selbst, bis sie voll ist, dann eine
+			// Nachbarkachel — freies Land vor Umland, Korn und Wolle zuletzt.
+			const kachel: string | null | undefined = await tileService.pickBuildTile(regionId, t);
+			if (kachel === null) {
+				// Nichts mehr frei in Reichweite. Was schon ausgewiesen ist, bleibt; mehr nicht.
+				if (i === 0) return { ok: false, reason: 'NOTHING_TO_DO' } as const;
+				count = i;
+				break;
+			}
 			const laufend: number = vorhanden + i;
 			const gasse: string = NEUE_GASSEN[Math.floor(laufend / 4) % NEUE_GASSEN.length];
 			const hausnummer: number = (laufend % 4) + 1;
@@ -129,6 +139,7 @@ export async function developLand(
 					address: `${gasse} ${hausnummer}`,
 					type: 'BUILDING_LAND',
 					RegionId: regionId,
+					TileId: kachel ?? null,
 					ownerType: 'NONE',
 					// Der erste Tag der Baustelle — nicht ihr Fehlen (siehe Migration 0026).
 					developmentShifts: 0

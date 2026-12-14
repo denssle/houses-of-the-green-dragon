@@ -186,7 +186,8 @@ test.describe.serial('Ein Leben von vorn', () => {
 	test('zeigt Gästen die Karte, mit Grünau darauf', async () => {
 		await page.goto(BASIS + '/map');
 		await expect(page.getByRole('heading', { name: 'Die Karte' })).toBeVisible();
-		await expect(page.locator('svg polygon')).toHaveCount(217);
+		// Nur die Kacheln, nicht die Schattierung der bebauten darüber (0.13.0).
+		await expect(page.locator('svg polygon.kachel')).toHaveCount(217);
 		await expect(page.locator('svg text', { hasText: 'Grünau' })).toBeVisible();
 	});
 

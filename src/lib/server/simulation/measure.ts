@@ -35,6 +35,8 @@ import { Law } from '$lib/db/model/law';
 import { CONDITION_MAX } from '$lib/game/building.logic';
 import type { LawKind } from '$lib/game/law.logic';
 import { ladeDump } from '$lib/server/simulation/ausDump';
+import * as mapService from '$lib/server/service/mapService';
+import { landYieldFactor } from '$lib/game/carryingCapacity.logic';
 import * as lawService from '$lib/server/service/lawService';
 
 /**
@@ -799,6 +801,21 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 		const haus = await Building.findByPk(zeile.dataValues.BuildingId);
 		zeilen.push(
 			`  ${haus?.dataValues.name}: ${zeile.dataValues.itemId} x${zeile.dataValues.quantity}`
+		);
+	}
+
+	// **Die Karte** (0.13.0): wo gebaut wird und was die Kachel dabei verliert. Ohne Bauplätze
+	// außerhalb der Stadtkachel greift die Tragfähigkeit nicht — genau das soll hier stehen.
+	zeilen.push('', '=== DIE KARTE ===');
+	for (const kachel of (await mapService.getMap()).filter((k) => k.buildingPlots > 0)) {
+		// Der Ertrag nur beim Umland: Eine Stadtkachel trägt keine Ernte, „0 %“ wäre dort falsch.
+		const ertrag: string =
+			kachel.region && kachel.region.type !== 'CITY'
+				? `, Ertrag ${Math.round(landYieldFactor(kachel.buildingPlots) * 100)} %`
+				: '';
+		zeilen.push(
+			`  ${kachel.q},${kachel.r} ${kachel.region?.name ?? '(frei)'}: ` +
+				`${kachel.buildingPlots} Bauplätze${ertrag}`
 		);
 	}
 

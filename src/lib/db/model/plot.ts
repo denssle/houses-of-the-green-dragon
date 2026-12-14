@@ -32,7 +32,9 @@ export const Plot: ModelStatic<Model<PlotAttributes, PlotCreationAttributes>> = 
 		// Wie viele Schichten die Erschließung schon hinter sich hat — `null` heißt: keine
 		// im Gange, die Fläche ist fertig (5.92, Punkt 102).
 		developmentShifts: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
-		escheatedTick: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null }
+		escheatedTick: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
+		// Die Kachel (0.13.0, Migration 0035).
+		TileId: { type: DataTypes.STRING, allowNull: true, defaultValue: null }
 	},
 	{ timestamps: true }
 );

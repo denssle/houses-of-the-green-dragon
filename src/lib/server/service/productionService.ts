@@ -19,6 +19,7 @@ import * as tradeService from '$lib/server/service/tradeService';
 import * as treasuryService from '$lib/server/service/treasuryService';
 import * as skillService from '$lib/server/service/skillService';
 import * as worldService from '$lib/server/service/worldService';
+import * as tileService from '$lib/server/service/tileService';
 
 /**
  * Die Produktionskette: pachten, ernten, mahlen, backen.
@@ -337,6 +338,15 @@ export async function harvest(characterId: string, plotId: string): Promise<Prod
 			seasonOf(tick)
 		);
 		if (!ergebnis.ok) return ergebnis;
+
+		// **Was die Kachel noch hergibt** (0.13.0): Jeder Bauplatz auf ihr mindert die Ernte,
+		// die ersten wenig, die letzten viel. Mindestens eines bleibt, wie bei `yieldOf` — sonst
+		// wären die Aktionspunkte verloren, ohne dass es jemand angesagt hätte. Bei voller
+		// Kachel (Faktor 1) ändert sich nichts, auch nicht durch Rundung.
+		const faktor: number = await tileService.yieldFactorOf(plotId, t);
+		if (faktor < 1) {
+			ergebnis.produced = Math.max(1, Math.round(ergebnis.produced * faktor));
+		}
 
 		// Der Zehnt ist seit 4.7b ein Gesetz: Der Satz kommt aus der Stadt, nicht aus dem
 		// Code — und seit 5.24 wird er auch **dort** nachgeschlagen, wo er beschlossen
