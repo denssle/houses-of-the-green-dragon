@@ -167,6 +167,10 @@ function satz(entry: ChronicleLine): string {
 			return entry.detail
 				? `${wer} hat ${entry.detail} fertig erschlossen — die Fläche kommt unter den Hammer.`
 				: `${wer} hat ein Grundstück fertig erschlossen.`;
+		case 'UMLAND_DEVELOPED':
+			return `${wer} lässt vor der Stadt neues Umland erschließen: ${entry.detail ?? 'ein Stück Land'}.`;
+		case 'UMLAND_SURVEYED':
+			return `${wer} hat ${entry.detail ?? 'eine Fläche im Umland'} fertig erschlossen — sie steht zur Pacht.`;
 		case 'AUCTION_WON':
 			return `${wer} hat ein Grundstück ersteigert — für ${entry.value ?? 0} Münzen.`;
 		case 'MOVED_IN':

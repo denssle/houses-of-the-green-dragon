@@ -14,60 +14,60 @@ vieles, was heute im Code steht. Die Nummern bleiben, wo sie sind. Hier stehen n
 offenen: **in der Tabelle nach Nummer, darunter nach den Strängen der Bauordnung** (seit dem
 10.12.2026; vorher in der Reihenfolge, in der sie dazukamen).
 
-| #   | Punkt                                                                                               | Baut auf                   | Art         |
-| --- | --------------------------------------------------------------------------------------------------- | -------------------------- | ----------- |
-| 5   | Krankheiten: Ursachen, Verlauf, Heilung                                                             | —                          | Entwurf     |
-| 6   | Kämpfe und Verletzungen                                                                             | —                          | Entwurf     |
-| 7   | NPC-Gewichte für Mut, Ehrgeiz und Verträglichkeit                                                   | 6, 32                      | Entwurf     |
-| 12  | Weitere öffentliche Gebäude, ihr Ausbau und ihre Wirkung                                            | laufend                    | Entwurf     |
-| 15  | Weltinhalte: Berufe, Waren und Rezepte                                                              | laufend                    | Entwurf     |
-| 16  | Balancing im engeren Sinn                                                                           | laufend                    | laufend     |
-| 20  | Verschleiß von Gegenständen — **entschieden: am Gebrauch, Ausrüstung einzeln**                      | 77                         | entschieden |
-| 23  | Räuber als Beruf: Bande, Überfälle, Einbrüche — **Überfälle brauchen einen Täter**                  | 6, 44, 47                  | Entwurf     |
-| 24  | NPC-Eltern und die Schule: wer sein Kind hinschickt                                                 | 45                         | Entwurf     |
-| 30  | Was NPCs noch nicht tun — **bis auf die Schule (24) alles gebaut**                                  | laufend                    | Entwurf     |
-| 31  | Die Karte als Sechseckraster — **Karte 0.12.0, Tragfähigkeit 0.13.0**; offen: neues Umland, Gründen | —                          | teilweise   |
-| 32  | Die Ämter — **Zuschnitt entschieden**: zwei Wahlen, drei Ernennungen                                | —                          | entschieden |
-| 33  | Lohn: Aushang und Verhandlung — Entlassen gebaut mit 5.31, Frist und Abfindung offen                | 90                         | Entwurf     |
-| 34  | Wer einen Handwerksbetrieb führen darf — **entschieden: Stufe 5, Stillstand beim Tod**              | —                          | entschieden |
-| 35  | Der Bauherr als Beruf: bauen lassen statt selbst bauen                                              | 118                        | Entwurf     |
-| 38  | Adoption: was sie kostet, wer zustimmt, wer abgegeben werden darf                                   | —                          | Entwurf     |
-| 39  | Religion, Kirche und Feste: Zuschlag, Verteilung, Wechsel, Kirchenstreit                            | — (Stadtreligion: 49, 119) | Entwurf     |
-| 41  | Reisen: was Anwesenheit verlangt, was eine Reise kostet, wer noch reist                             | 31, 119                    | Entwurf     |
-| 43  | Geldverleih: Zins, Zahlungsunfähigkeit, Schulden im Erbfall                                         | 44, 118                    | Entwurf     |
-| 44  | Der Schuldturm: Haft als Zustand, Dauer, Auslösung, wer richtet                                     | 32                         | Entwurf     |
-| 45  | Die Lehre im eigenen Betrieb — **entschieden: ab zwölf, halbes Lerntempo**                          | —                          | entschieden |
-| 46  | Zünfte: Mitgliedschaft, Meisterwürde, Preise, Zutritt, Kasse                                        | 34, 45                     | Entwurf     |
-| 47  | Ansehen und Ruf: woraus er entsteht, was er bewirkt, wie er abklingt                                | —                          | Entwurf     |
-| 49  | Bürgerrecht und Stand: Dauer des Erwerbs, Wohnsitzwechsel, Verlust                                  | 41, 119                    | Entwurf     |
-| 50  | Zoll, Bannrechte, Bauordnung und das Bürgerrecht für Auswärtige als Gesetzesarten                   | 49, 120                    | Entwurf     |
-| 51  | Mitgift, Testament und Stiftung                                                                     | 38, 77                     | Entwurf     |
-| 61  | Wer ledig ist, baut nie etwas — Werben blockiert die Entfaltungsstufe                               | —                          | Entwurf     |
-| 64  | Jedes Gebäude und jede Pachtfläche braucht eine eigene Seite                                        | —                          | Entwurf     |
-| 67  | Die NPC-Schleife ist zu teuer geworden — **halbiert mit 5.105, zurückgestellt**                     | —                          | Befund      |
-| 70  | Niemand lernt ein Handwerk, das es nicht gibt — **Mahlen eigenständig seit 5.96**                   | 115                        | teilweise   |
-| 73  | NPCs kaufen nur nach dem Preis, nicht nach dem Menschen                                             | 90                         | Entwurf     |
-| 75  | Die Testläufe dauern zu lange — **Alltag 17 s, volle Suite gut zwei Minuten**                       | 67                         | teilweise   |
-| 77  | Was das Inventar noch nicht kann: Gewicht, Einzelstücke, Vererben                                   | —                          | Entwurf     |
-| 85  | Der Kornspeicher backt aus dem Nichts — **live noch da (0.5.105), Abriss in Etappe B**              | live: Mühle, Bäckerei      | teilweise   |
-| 89  | Ein Betrieb je Handwerk, für immer — **für Nahrung behoben mit 5.95**                               | 34                         | teilweise   |
-| 90  | Die NPC-Entscheidung hat kein Gedächtnis — **zuerst das Verkaufsgedächtnis**                        | —                          | entschieden |
-| 91  | Der Takt ist nicht atomar — **NPC-Ausnahmen behoben (5.73)**; Tick-Vermerk offen                    | —                          | teilweise   |
-| 92  | Der Verwalter arbeitet ohne Ende — **Lohngrenze gebaut mit 0.6.2**, Monokultur offen                | —                          | teilweise   |
-| 98  | Renoviert wird fast nie — **Sparziel gebaut mit 0.11.4**; Ersetzbarkeit nach Brand offen            | —                          | teilweise   |
-| 114 | Der Zuzug fragt nach Gebäuden, nicht nach Bedarf                                                    | 115                        | Befund      |
-| 115 | Wer nichts absetzt, sattelt nicht um — **5.98 und 5.99 gebaut, Schritt 4 offen**                    | 117                        | teilweise   |
-| 117 | Wer Grund hat, soll ihn nutzen — oder dafür zahlen                                                  | —                          | Entwurf     |
-| 118 | Verträge zwischen Charakteren — eine Form für Auftrag, Kredit und Lehrvertrag                       | —                          | Entwurf     |
-| 119 | Die zweite Stadt — alles Regionsblinde wird regionsfähig                                            | 31                         | Entwurf     |
-| 120 | Fernhandel — Lieferungen mit Ankunft, Preisunterschiede zwischen Städten                            | 41, 119                    | Entwurf     |
-| 121 | Weniger Geburten bei Saat 86 seit 0.5.111 — Zufall oder Mechanismus?                                | —                          | Befund      |
-| 122 | Die Hungersnot von Grünau — **behoben mit 0.11.0**: 0 statt 18 Hungertote; offen: das Zehnt-Pendel  | —                          | Befund      |
-| 124 | Bauland entsteht zu langsam — **Mitarbeit gebaut mit 0.9.1**; die Kasse trägt es knapp              | —                          | teilweise   |
-| 125 | Familien ziehen zu — **gebaut mit 0.9.0**; jetzt fehlen ledige Männer                               | —                          | teilweise   |
-| 126 | Zufriedenheit am Charakter — Grundlage für Amt, Wahl, Kündigen und Wegzug                           | 122                        | Entwurf     |
-| 127 | Wegziehen: wer lange unzufrieden ist, verlässt die Stadt — Haus, Grund und Familie                  | 126                        | Entwurf     |
-| 129 | Wo lebt es sich besser? NPCs vergleichen Städte (Steuern, Schulen, Arbeit, Sicherheit); Händler     | 41, 126, 127               | Entwurf     |
+| #   | Punkt                                                                                                      | Baut auf                   | Art         |
+| --- | ---------------------------------------------------------------------------------------------------------- | -------------------------- | ----------- |
+| 5   | Krankheiten: Ursachen, Verlauf, Heilung                                                                    | —                          | Entwurf     |
+| 6   | Kämpfe und Verletzungen                                                                                    | —                          | Entwurf     |
+| 7   | NPC-Gewichte für Mut, Ehrgeiz und Verträglichkeit                                                          | 6, 32                      | Entwurf     |
+| 12  | Weitere öffentliche Gebäude, ihr Ausbau und ihre Wirkung                                                   | laufend                    | Entwurf     |
+| 15  | Weltinhalte: Berufe, Waren und Rezepte                                                                     | laufend                    | Entwurf     |
+| 16  | Balancing im engeren Sinn                                                                                  | laufend                    | laufend     |
+| 20  | Verschleiß von Gegenständen — **entschieden: am Gebrauch, Ausrüstung einzeln**                             | 77                         | entschieden |
+| 23  | Räuber als Beruf: Bande, Überfälle, Einbrüche — **Überfälle brauchen einen Täter**                         | 6, 44, 47                  | Entwurf     |
+| 24  | NPC-Eltern und die Schule: wer sein Kind hinschickt                                                        | 45                         | Entwurf     |
+| 30  | Was NPCs noch nicht tun — **bis auf die Schule (24) alles gebaut**                                         | laufend                    | Entwurf     |
+| 31  | Die Karte als Sechseckraster — **Karte 0.12.0, Tragfähigkeit 0.13.0, neues Umland 0.14.0**; offen: Gründen | —                          | teilweise   |
+| 32  | Die Ämter — **Zuschnitt entschieden**: zwei Wahlen, drei Ernennungen                                       | —                          | entschieden |
+| 33  | Lohn: Aushang und Verhandlung — Entlassen gebaut mit 5.31, Frist und Abfindung offen                       | 90                         | Entwurf     |
+| 34  | Wer einen Handwerksbetrieb führen darf — **entschieden: Stufe 5, Stillstand beim Tod**                     | —                          | entschieden |
+| 35  | Der Bauherr als Beruf: bauen lassen statt selbst bauen                                                     | 118                        | Entwurf     |
+| 38  | Adoption: was sie kostet, wer zustimmt, wer abgegeben werden darf                                          | —                          | Entwurf     |
+| 39  | Religion, Kirche und Feste: Zuschlag, Verteilung, Wechsel, Kirchenstreit                                   | — (Stadtreligion: 49, 119) | Entwurf     |
+| 41  | Reisen: was Anwesenheit verlangt, was eine Reise kostet, wer noch reist                                    | 31, 119                    | Entwurf     |
+| 43  | Geldverleih: Zins, Zahlungsunfähigkeit, Schulden im Erbfall                                                | 44, 118                    | Entwurf     |
+| 44  | Der Schuldturm: Haft als Zustand, Dauer, Auslösung, wer richtet                                            | 32                         | Entwurf     |
+| 45  | Die Lehre im eigenen Betrieb — **entschieden: ab zwölf, halbes Lerntempo**                                 | —                          | entschieden |
+| 46  | Zünfte: Mitgliedschaft, Meisterwürde, Preise, Zutritt, Kasse                                               | 34, 45                     | Entwurf     |
+| 47  | Ansehen und Ruf: woraus er entsteht, was er bewirkt, wie er abklingt                                       | —                          | Entwurf     |
+| 49  | Bürgerrecht und Stand: Dauer des Erwerbs, Wohnsitzwechsel, Verlust                                         | 41, 119                    | Entwurf     |
+| 50  | Zoll, Bannrechte, Bauordnung und das Bürgerrecht für Auswärtige als Gesetzesarten                          | 49, 120                    | Entwurf     |
+| 51  | Mitgift, Testament und Stiftung                                                                            | 38, 77                     | Entwurf     |
+| 61  | Wer ledig ist, baut nie etwas — Werben blockiert die Entfaltungsstufe                                      | —                          | Entwurf     |
+| 64  | Jedes Gebäude und jede Pachtfläche braucht eine eigene Seite                                               | —                          | Entwurf     |
+| 67  | Die NPC-Schleife ist zu teuer geworden — **halbiert mit 5.105, zurückgestellt**                            | —                          | Befund      |
+| 70  | Niemand lernt ein Handwerk, das es nicht gibt — **Mahlen eigenständig seit 5.96**                          | 115                        | teilweise   |
+| 73  | NPCs kaufen nur nach dem Preis, nicht nach dem Menschen                                                    | 90                         | Entwurf     |
+| 75  | Die Testläufe dauern zu lange — **Alltag 17 s, volle Suite gut zwei Minuten**                              | 67                         | teilweise   |
+| 77  | Was das Inventar noch nicht kann: Gewicht, Einzelstücke, Vererben                                          | —                          | Entwurf     |
+| 85  | Der Kornspeicher backt aus dem Nichts — **live noch da (0.5.105), Abriss in Etappe B**                     | live: Mühle, Bäckerei      | teilweise   |
+| 89  | Ein Betrieb je Handwerk, für immer — **für Nahrung behoben mit 5.95**                                      | 34                         | teilweise   |
+| 90  | Die NPC-Entscheidung hat kein Gedächtnis — **zuerst das Verkaufsgedächtnis**                               | —                          | entschieden |
+| 91  | Der Takt ist nicht atomar — **NPC-Ausnahmen behoben (5.73)**; Tick-Vermerk offen                           | —                          | teilweise   |
+| 92  | Der Verwalter arbeitet ohne Ende — **Lohngrenze gebaut mit 0.6.2**, Monokultur offen                       | —                          | teilweise   |
+| 98  | Renoviert wird fast nie — **Sparziel gebaut mit 0.11.4**; Ersetzbarkeit nach Brand offen                   | —                          | teilweise   |
+| 114 | Der Zuzug fragt nach Gebäuden, nicht nach Bedarf                                                           | 115                        | Befund      |
+| 115 | Wer nichts absetzt, sattelt nicht um — **5.98 und 5.99 gebaut, Schritt 4 offen**                           | 117                        | teilweise   |
+| 117 | Wer Grund hat, soll ihn nutzen — oder dafür zahlen                                                         | —                          | Entwurf     |
+| 118 | Verträge zwischen Charakteren — eine Form für Auftrag, Kredit und Lehrvertrag                              | —                          | Entwurf     |
+| 119 | Die zweite Stadt — alles Regionsblinde wird regionsfähig                                                   | 31                         | Entwurf     |
+| 120 | Fernhandel — Lieferungen mit Ankunft, Preisunterschiede zwischen Städten                                   | 41, 119                    | Entwurf     |
+| 121 | Weniger Geburten bei Saat 86 seit 0.5.111 — Zufall oder Mechanismus?                                       | —                          | Befund      |
+| 122 | Die Hungersnot von Grünau — **behoben mit 0.11.0**: 0 statt 18 Hungertote; offen: das Zehnt-Pendel         | —                          | Befund      |
+| 124 | Bauland entsteht zu langsam — **Mitarbeit gebaut mit 0.9.1**; die Kasse trägt es knapp                     | —                          | teilweise   |
+| 125 | Familien ziehen zu — **gebaut mit 0.9.0**; jetzt fehlen ledige Männer                                      | —                          | teilweise   |
+| 126 | Zufriedenheit am Charakter — Grundlage für Amt, Wahl, Kündigen und Wegzug                                  | 122                        | Entwurf     |
+| 127 | Wegziehen: wer lange unzufrieden ist, verlässt die Stadt — Haus, Grund und Familie                         | 126                        | Entwurf     |
+| 129 | Wo lebt es sich besser? NPCs vergleichen Städte (Steuern, Schulen, Arbeit, Sicherheit); Händler            | 41, 126, 127               | Entwurf     |
 
 ## Die Bauordnung
 
@@ -1428,9 +1428,25 @@ gebaut, weil eine Gründung nach dem Wohin fragt und eine Liste darauf keine Ant
 - **Ebenfalls aufgefallen:** über 5000 Kräuter auf dem Markt — ein Überfluss, der in keinem
   Verhältnis zum Verbrauch steht. Ein eigener Befund, noch nicht untersucht.
 
-**Offen, in dieser Reihenfolge:** neues Umland auf freien Kacheln neben der Stadt erschließen
-(Dominik: „Wenn sich Grünau über zwei Kacheln erstreckt, kommen auch neue Umländer hinzu“) →
-Gründen als Handlung → Reisen (41). `regionLinks` bleibt vorerst, weil `cityOf` und `umlandOf` daran
+**Neues Umland, gebaut am 15.12.2026 mit 0.14.0** (`umland.logic.ts`, `umlandService.ts`).
+Dominik: „Wenn sich Grünau über zwei Kacheln erstreckt, dann kommen ja auch neue Umländer hinzu
+und die können ja wieder erschlossen werden.“
+
+- **Wo:** auf freien Kacheln neben jeder Kachel, auf der die Stadt Bauland hat. Wiese gibt Korn,
+  Wolle oder Kräuter, Wald Holz, Fels Stein oder Erz; Sumpf und Wasser nichts.
+- **Wie:** eine Amtshandlung, dann Lohnarbeit wie beim Bauland (zwanzig Schichten je Fläche aus
+  der Stadtkasse). Am Ende wird verpachtet, nicht versteigert. Es läuft immer nur eine
+  Erschließung, Bauland eingerechnet.
+- **Wann ein NPC es tut:** wenn es keine unverpachtete Fläche mit mindestens halbem Ertrag gibt
+  **und** nichts von der Ware am Markt liegt. Korn vor Wolle vor dem Rest, und vor dem Bauland.
+- **Gemessen** (dieselbe Sicherung und Saaten wie bei 0.13.0): **kein einziges Mal ausgelöst**,
+  alle drei Läufe bitgleich bis auf die geänderten Berichtszeilen. Der Grund: Neben der
+  Kräuterwiese liegt nur eine nutzbare freie Kachel, eine Wiese (0,2), also kommen nur Korn,
+  Wolle und Kräuter in Frage, und daran herrscht kein Mangel. In der frischen Welt verlässt die
+  Stadt ihren Kern nicht. **Dass ein NPC es tut, belegt bisher nur ein Test** mit künstlich
+  verpachteten Feldern, kein Messlauf.
+
+**Offen, in dieser Reihenfolge:** Gründen als Handlung → Reisen (41). `regionLinks` bleibt vorerst, weil `cityOf` und `umlandOf` daran
 hängen; die Entfernung rechnet künftig die Karte.
 
 ### 119. Die zweite Stadt

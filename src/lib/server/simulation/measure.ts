@@ -675,6 +675,8 @@ export async function measure(options: MeasureOptions): Promise<Measurement> {
 		`  Bauland ausgewiesen ${await ereignissumme('LAND_DEVELOPED')} Parzellen, ` +
 			`davon fertig erschlossen ${await ereignisse('LAND_SURVEYED')}, ` +
 			`versteigert ${await ereignisse('AUCTION_WON')}`,
+		`  Neues Umland beschlossen ${await ereignisse('UMLAND_DEVELOPED')}×, ` +
+			`Flächen fertig ${await ereignisse('UMLAND_SURVEYED')}`,
 		'',
 		...(startgeld === undefined
 			? []

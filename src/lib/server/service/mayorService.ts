@@ -39,6 +39,7 @@ export function stadtRuecklage(): number {
 	return treasuryReserve(developmentWageBill(GRUNDSTUECKE_JE_ERSCHLIESSUNG));
 }
 import { isUnderConstruction } from '$lib/game/building.logic';
+import * as umlandService from '$lib/server/service/umlandService';
 import * as auctionService from '$lib/server/service/auctionService';
 import * as buildingService from '$lib/server/service/buildingService';
 import * as electionService from '$lib/server/service/electionService';
@@ -158,6 +159,8 @@ export async function governAsNpcMayor(
 	const fehlt = await fehlenderBau(regionId);
 	const freiesLand = await buildingService.getFreeCityPlots(regionId);
 
+	const fehlendeWare = await umlandService.missingResource(regionId);
+
 	const lage: CityState = {
 		personality: {
 			courage: amtsperson.dataValues.courage,
@@ -183,6 +186,7 @@ export async function governAsNpcMayor(
 		// Dieselbe Lehre wie in den Punkten 59, 63, 87 und 97.
 		missingBuilding: fehlt !== undefined && freiesLand.length > 0,
 		publicConstruction: oeffentliche.some(isUnderConstruction),
+		umlandNeeded: fehlendeWare !== null,
 		landExhausted: freiesLand.length === 0,
 		developmentRunning: await auctionService.developmentRunning(regionId),
 		developmentCost: developmentWageBill(GRUNDSTUECKE_JE_ERSCHLIESSUNG),
@@ -230,6 +234,18 @@ export async function governAsNpcMayor(
 			// **Kein Betrag mehr** (5.93): Der Bau kostet die Kasse nichts; eine Zahl hier
 			// behauptete eine Münze, die niemand gezahlt hat.
 			return ergebnis.ok ? { action: entschluss, detail: fehlt.name } : undefined;
+		}
+
+		case 'DEVELOP_UMLAND': {
+			if (!fehlendeWare) return undefined;
+			const ergebnis = await umlandService.developUmland(
+				inhaber.characterId,
+				regionId,
+				fehlendeWare
+			);
+			return ergebnis.ok
+				? { action: entschluss, detail: ergebnis.name, value: ergebnis.plots }
+				: undefined;
 		}
 
 		case 'DEVELOP_LAND': {

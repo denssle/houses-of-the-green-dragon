@@ -18,6 +18,7 @@ export const MAYOR_ACTIONS = [
 	'PAY_WAGE',
 	'REPAIR',
 	'BUILD_PUBLIC',
+	'DEVELOP_UMLAND',
 	'DEVELOP_LAND',
 	'SET_STIPEND',
 	'SET_TAX',
@@ -53,6 +54,11 @@ export interface CityState {
 	 * kein fertiges.
 	 */
 	publicConstruction: boolean;
+	/**
+	 * Fehlt eine Ware, für die sich neben der Stadt Umland anlegen ließe (0.14.0)? Siehe
+	 * `umland.logic.ts`.
+	 */
+	umlandNeeded: boolean;
 	/** Ist die Stadt ohne freies Bauland? */
 	landExhausted: boolean;
 	/**
@@ -416,7 +422,12 @@ export function decideMayorAction(state: CityState): MayorAction {
 		return 'BUILD_PUBLIC';
 	}
 
-	// 4. Land erschließen, wenn keines mehr frei ist — und wenn nicht ohnehin schon eine
+	// 4. Neues Umland, wenn eine Ware fehlt (0.14.0). **Vor dem Bauland**, denn erst kommt,
+	//    was trägt: Jeder Bauplatz vor dem Tor nimmt dem Umland Ertrag, und eine Stadt ohne
+	//    freies Bauland gibt es fast immer — dahinter käme der Acker nie an die Reihe.
+	if (state.umlandNeeded && !state.developmentRunning) return 'DEVELOP_UMLAND';
+
+	// 5. Land erschließen, wenn keines mehr frei ist — und wenn nicht ohnehin schon eine
 	//    Erschließung läuft.
 	//
 	//    **Ohne Kassenprüfung, seit es nichts mehr kostet** (5.92, Punkt 102). Die alte
@@ -431,7 +442,7 @@ export function decideMayorAction(state: CityState): MayorAction {
 		return 'DEVELOP_LAND';
 	}
 
-	// 5. **Erst bei sich selbst sparen.** Die Entschädigung ist der größte stetige Abfluss
+	// 6. **Erst bei sich selbst sparen.** Die Entschädigung ist der größte stetige Abfluss
 	//    der Kasse, und sie geht an den, der hier entscheidet. Sie vor der Steuer zu
 	//    prüfen, ist keine Feinheit der Reihenfolge, sondern der Unterschied zwischen einem
 	//    Amt und einer Pfründe: Wer die Steuer der anderen anhebt, während sein eigenes
@@ -439,7 +450,7 @@ export function decideMayorAction(state: CityState): MayorAction {
 	//    Verzichten ist — nicht, weil ihm niemand die Wahl gelassen hat (Punkte 93, 96).
 	if (nextStipendChange(state) !== undefined) return 'SET_STIPEND';
 
-	// 6. An der Steuer drehen. Zuletzt, weil sie andere trifft: Wer sie anhebt, nimmt
+	// 7. An der Steuer drehen. Zuletzt, weil sie andere trifft: Wer sie anhebt, nimmt
 	//    seinen Wählern etwas weg — und wird daran gemessen.
 	if (nextTaxChange(state) !== undefined) return 'SET_TAX';
 

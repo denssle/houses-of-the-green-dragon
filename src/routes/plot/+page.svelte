@@ -142,13 +142,13 @@
 				<i>
 					Hier legt die Stadt Wege an und lässt vermessen. Wer Hand anlegt, bekommt den Tagelohn aus
 					der Stadtkasse — und wer die letzte Schicht tut, macht aus der Baustelle ein Grundstück,
-					das versteigert wird.
+					das versteigert wird — oder, draußen im Umland, eine Fläche zum Pachten.
 				</i>
 			</p>
 			<ul>
 				{#each data.developments as baustelle (baustelle.id)}
 					<li>
-						<b>{baustelle.address}</b>
+						<b>{baustelle.address}</b>{#if baustelle.umland}<small>&nbsp;(Umland)</small>{/if}
 						— {baustelle.shifts} von {baustelle.shiftsNeeded} Schichten
 						<form method="POST" action="?/survey" use:enhance>
 							<input type="hidden" name="plotId" value={baustelle.id} />

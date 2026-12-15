@@ -134,6 +134,10 @@ export async function leasePlot(characterId: string, plotId: string): Promise<Le
 		if (!flaeche || flaeche.dataValues.type !== 'RESOURCE') {
 			return { ok: false, reason: 'NOT_LEASED' } as const;
 		}
+		// Neues Umland lässt sich erst pachten, wenn es fertig erschlossen ist (0.14.0).
+		if (flaeche.dataValues.developmentShifts !== null) {
+			return { ok: false, reason: 'UNDER_CONSTRUCTION' } as const;
+		}
 
 		const vergeben = await Lease.findOne({ where: { PlotId: plotId }, transaction: t });
 		if (vergeben) return { ok: false, reason: 'PLOT_NOT_OWNED' } as const;
@@ -254,7 +258,8 @@ export async function getAreas(characterId: string, regionId: string): Promise<L
 	const umland: string[] = await regionService.umlandOf(regionId);
 	if (umland.length === 0) return [];
 	const flaechen = await Plot.findAll({
-		where: { type: 'RESOURCE', RegionId: { [Op.in]: umland } },
+		// Was noch erschlossen wird, steht nicht zur Pacht (0.14.0).
+		where: { type: 'RESOURCE', RegionId: { [Op.in]: umland }, developmentShifts: null },
 		order: [['address', 'ASC']]
 	});
 	if (flaechen.length === 0) return [];

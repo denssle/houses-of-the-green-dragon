@@ -3,11 +3,15 @@ import * as buildingService from '$lib/server/service/buildingService';
 import * as electionService from '$lib/server/service/electionService';
 import * as employmentService from '$lib/server/service/employmentService';
 import * as lawService from '$lib/server/service/lawService';
+import * as umlandService from '$lib/server/service/umlandService';
 import * as worldService from '$lib/server/service/worldService';
 import { OFFICE_NAMES } from '$lib/game/election.logic';
 import { DEVELOPMENT_SHIFTS_PER_PLOT, MAX_PLOTS_PER_DEVELOPMENT } from '$lib/game/auction.logic';
 import { LAW_KINDS, LAW_RULES } from '$lib/game/law.logic';
 import { ticksToYears, yearOf } from '$lib/game/time';
+import { UMLAND_OF_RESOURCE } from '$lib/game/umland.logic';
+import { harvestRecipe } from '$lib/server/service/productionService';
+import { getItemTemplate } from '$lib/model/itemTemplate';
 
 /**
  * Die Amtsgeschäfte einer Stadt — Amt, Wahl, Kasse, Gesetze, öffentliche Bauten.
@@ -83,6 +87,12 @@ export async function officeData(regionId: string, characterId: string) {
 			sites: await auctionService.getDevelopments(regionId),
 			running: (await auctionService.getOpenAuctions(regionId)).length
 		},
+		// Neues Umland (0.14.0): was sich auf den freien Kacheln neben der Stadt anlegen ließe.
+		umland: (await umlandService.options(regionId)).map((ware) => ({
+			resource: ware,
+			name: getItemTemplate(harvestRecipe(ware)?.outputItemId ?? '')?.name ?? ware,
+			plots: UMLAND_OF_RESOURCE[ware].plots
+		})),
 		freePlots: await buildingService.getFreeCityPlots(regionId),
 		buildable: await baubar(regionId),
 		lawChronicle: (await lawService.chronicle(regionId, 8)).map((eintrag) => ({

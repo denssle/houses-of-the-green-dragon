@@ -35,6 +35,7 @@ import * as chronicleService from '$lib/server/service/chronicleService';
 import * as electionService from '$lib/server/service/electionService';
 import * as lawService from '$lib/server/service/lawService';
 import * as nameService from '$lib/server/service/nameService';
+import * as regionService from '$lib/server/service/regionService';
 import * as skillService from '$lib/server/service/skillService';
 import * as supplyService from '$lib/server/service/supplyService';
 import * as worldService from '$lib/server/service/worldService';
@@ -163,10 +164,18 @@ export async function developLand(
 	});
 }
 
-/** Läuft in dieser Stadt gerade eine Erschließung? */
+/** Die Stadt und ihr Umland — erschlossen wird in beidem (0.14.0). */
+async function mitUmland(regionId: string): Promise<string[]> {
+	return [regionId, ...(await regionService.umlandOf(regionId))];
+}
+
+/** Läuft in dieser Stadt gerade eine Erschließung — Bauland oder neues Umland? */
 export async function developmentRunning(regionId: string, t?: Transaction): Promise<boolean> {
 	const offen: number = await Plot.count({
-		where: { RegionId: regionId, developmentShifts: { [Op.ne]: null } },
+		where: {
+			RegionId: { [Op.in]: await mitUmland(regionId) },
+			developmentShifts: { [Op.ne]: null }
+		},
 		...(t ? { transaction: t } : {})
 	});
 	return offen > 0;
@@ -175,12 +184,16 @@ export async function developmentRunning(regionId: string, t?: Transaction): Pro
 /** Die Baustellen der Stadt — was an Erschließung offen ist, in der Reihenfolge ihrer Adresse. */
 export async function getDevelopments(regionId: string): Promise<DevelopmentSite[]> {
 	const flaechen = await Plot.findAll({
-		where: { RegionId: regionId, developmentShifts: { [Op.ne]: null } },
+		where: {
+			RegionId: { [Op.in]: await mitUmland(regionId) },
+			developmentShifts: { [Op.ne]: null }
+		},
 		order: [['address', 'ASC']]
 	});
 	return flaechen.map((flaeche) => ({
 		id: flaeche.dataValues.id,
 		address: flaeche.dataValues.address,
+		umland: flaeche.dataValues.type === 'RESOURCE',
 		shifts: flaeche.dataValues.developmentShifts ?? 0,
 		shiftsNeeded: DEVELOPMENT_SHIFTS_PER_PLOT
 	}));
@@ -189,6 +202,8 @@ export async function getDevelopments(regionId: string): Promise<DevelopmentSite
 export interface DevelopmentSite {
 	id: string;
 	address: string;
+	/** Neues Umland statt Bauland (0.14.0) — es wird am Ende verpachtet, nicht versteigert. */
+	umland: boolean;
 	shifts: number;
 	shiftsNeeded: number;
 }
@@ -219,7 +234,8 @@ export async function surveyForHire(characterId: string, plotId: string): Promis
 			return { ok: false, reason: 'NOTHING_TO_DO' } as const;
 		}
 
-		const regionId: string = flaeche.dataValues.RegionId;
+		// Gezahlt wird aus der Stadtkasse, auch draußen vor dem Tor: Umland führt keine (0.14.0).
+		const regionId: string = await regionService.cityOf(flaeche.dataValues.RegionId);
 		const stadt = await Region.findByPk(regionId, { transaction: t, lock: t.LOCK.UPDATE });
 		if (!stadt) return { ok: false, reason: 'NOT_A_WORKPLACE' } as const;
 
@@ -260,7 +276,17 @@ export async function surveyForHire(characterId: string, plotId: string): Promis
 			{ developmentShifts: fertig ? null : ergebnis.shifts },
 			{ transaction: t }
 		);
-		if (fertig) {
+		if (fertig && flaeche.dataValues.type === 'RESOURCE') {
+			// Neues Umland kommt nicht unter den Hammer: Es gehört der Stadt und steht ab jetzt
+			// zur Pacht (`productionService.getAreas`).
+			await chronicleService.record(
+				'UMLAND_SURVEYED',
+				regionId,
+				tick,
+				{ subjectId: characterId, value: 1, detail: flaeche.dataValues.address },
+				t
+			);
+		} else if (fertig) {
 			await Auction.create(
 				{
 					id: randomUUID(),

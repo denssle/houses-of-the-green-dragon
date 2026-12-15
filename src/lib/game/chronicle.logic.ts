@@ -39,6 +39,9 @@ export const EVENT_KINDS = [
 	// Schichten. Beides unter einen Namen zu legen hieße, im Bericht nicht unterscheiden
 	// zu können, ob die Stadt beschlossen oder zustande gebracht hat.
 	'LAND_SURVEYED',
+	// Dasselbe Paar für neues Umland (0.14.0): beschlossen und zustande gebracht.
+	'UMLAND_DEVELOPED',
+	'UMLAND_SURVEYED',
 	'AUCTION_WON',
 	// Wo jemand gewohnt hat und was er erworben hat, gehört zu den wenigen Angaben, die ein
 	// ganzes Leben umspannen — und stand bis 5.3 nirgends.

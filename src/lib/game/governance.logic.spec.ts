@@ -38,6 +38,7 @@ function ruhig(werte: Partial<CityState> = {}): CityState {
 		repairCost: 40,
 		missingBuilding: false,
 		publicConstruction: false,
+		umlandNeeded: false,
 		landExhausted: false,
 		developmentRunning: false,
 		developmentCost: ERSCHLIESSUNG,
@@ -106,6 +107,13 @@ describe('Was ein Bürgermeister tut', () => {
 			// Arbeit ist statt eines Preises, fällt der Lohn schichtweise an — und wird
 			// schichtweise geprüft.
 			expect(decideMayorAction(ruhig({ treasury: 0, landExhausted: true }))).toBe('DEVELOP_LAND');
+		});
+
+		it('legt erst das fehlende Umland an, dann Bauland', () => {
+			const stadt = ruhig({ umlandNeeded: true, landExhausted: true });
+
+			expect(decideMayorAction(stadt)).toBe('DEVELOP_UMLAND');
+			expect(decideMayorAction({ ...stadt, developmentRunning: true })).not.toBe('DEVELOP_UMLAND');
 		});
 
 		it('weist nicht zweimal aus, solange die erste Baustelle offen ist', () => {

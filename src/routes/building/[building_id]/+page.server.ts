@@ -1,5 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
+import { RESOURCE_TYPES } from '$lib/db/attributes/enums';
+import * as umlandService from '$lib/server/service/umlandService';
 import * as buildingService from '$lib/server/service/buildingService';
 import * as chronicleService from '$lib/server/service/chronicleService';
 import { officeData } from '$lib/server/pages/officeData';
@@ -436,6 +438,22 @@ export const actions = {
 			message:
 				ergebnis.plots +
 				' Grundstücke ausgewiesen — die Vermesser können anfangen, bezahlt wird je Schicht.'
+		};
+	},
+
+	/** Neues Umland auf einer freien Nachbarkachel anlegen (0.14.0). */
+	developUmland: async ({ request, locals }) => {
+		const character = locals.currentCharacter;
+		if (!character) return fail(401, { message: 'Nicht angemeldet' });
+
+		const ware = (await request.formData()).get('resource')?.toString();
+		const resource = RESOURCE_TYPES.find((art) => art === ware);
+		if (!resource) return fail(400, { message: 'Was soll dort entstehen?' });
+
+		const ergebnis = await umlandService.developUmland(character.id, character.regionId, resource);
+		if (!ergebnis.ok) return fail(400, { message: actionMessage(ergebnis.reason) });
+		return {
+			message: `${ergebnis.name} wird erschlossen — die Vermesser können anfangen, bezahlt wird je Schicht.`
 		};
 	},
 

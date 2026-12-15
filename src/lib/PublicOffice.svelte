@@ -255,6 +255,33 @@
 			</small>
 		</p>
 	</section>
+
+	<section>
+		<h3>Umland erschließen</h3>
+		{#if amt.umland.length === 0}
+			<p>
+				Neben der Stadt ist kein Land frei, das etwas hergäbe. Neues kommt in Reichweite, sobald die
+				Stadt auf eine weitere Kachel hinausbaut — dann zählen auch deren Nachbarn.
+			</p>
+		{:else}
+			<p>
+				Auf einer freien Kachel neben der Stadt entsteht ein neuer Acker, Wald oder eine Grube —
+				wieder {amt.development.shiftsPerPlot} Schichten je Fläche, zum Tagelohn aus der Stadtkasse.
+				Danach stehen die Flächen zur Pacht. Es läuft immer nur eine Erschließung, Bauland eingerechnet.
+			</p>
+			<form method="POST" action="?/developUmland" use:enhance>
+				<select name="resource" aria-label="Was dort entstehen soll">
+					{#each amt.umland as art (art.resource)}
+						<option value={art.resource}>
+							{art.name} ({art.plots}
+							{art.plots === 1 ? 'Fläche' : 'Flächen'})
+						</option>
+					{/each}
+				</select>
+				<button type="submit">Erschließen lassen</button>
+			</form>
+		{/if}
+	</section>
 {/if}
 
 <section>
