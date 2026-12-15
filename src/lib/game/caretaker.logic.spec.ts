@@ -73,6 +73,7 @@ function lage(werte: Partial<NpcState> = {}): NpcState {
 		upgradeMaterialPrice: null,
 		canCraft: false,
 		inputPrice: null,
+		craftBeforeHarvest: false,
 		plotPrice: null,
 		workshopPrice: null,
 		workshopMaterialMissing: false,

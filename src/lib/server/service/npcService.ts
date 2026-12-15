@@ -1,4 +1,10 @@
 import { inventoryCapacity } from '$lib/game/inventory.logic';
+import {
+	chooseWorkshop,
+	inputPurchase,
+	SCARCE_BELOW,
+	type WorkshopOption
+} from '$lib/game/workshop.logic';
 import { landReserve } from '$lib/game/law.logic';
 import { seededRoll } from '$lib/game/testRoll';
 import { garmentIntact } from '$lib/game/attire.logic';
@@ -26,7 +32,9 @@ import {
 	isUnattended,
 	type NpcAction,
 	type NpcState,
-	REPAIR_BELOW
+	REPAIR_BELOW,
+	BREAD_RESERVE,
+	roomForGoods
 } from '$lib/game/npc.logic';
 import { getItemTemplate } from '$lib/model/itemTemplate';
 import type { BuildingTemplate } from '$lib/model/buildingTemplate';
@@ -95,7 +103,7 @@ import { canCarryNewHand, isWorthTaking } from '$lib/game/employment.logic';
  * Woche Vorrat. Wer weniger behielte, verkaufte sich in den Hunger; wer mehr behielte,
  * hielte den Markt leer, an dem die anderen essen wollen.
  */
-const EIGENER_VORRAT = 5;
+const EIGENER_VORRAT = BREAD_RESERVE;
 
 /**
  * Was ein Durchlauf bewirkt hat — fürs Log, die Tests und vor allem fürs **Messen**.
@@ -523,18 +531,43 @@ async function handelnd(
 			// Kornspeicherpreis: Sonst versucht ein NPC mit zwanzig Münzen fünf Laibe zu
 			// sechs zu kaufen, scheitert am Geld und landet doch wieder beim Amt. Genau
 			// so ist es beim ersten Durchlauf passiert.
+			// **Und nur so viel, wie in die Kammer passt** (0.14.1). Wer fünf Laibe wollte und
+			// Platz für drei hatte, bekam bis dahin keinen. Ist gar kein Platz, kommt erst
+			// etwas anderes weg: Hunger geht vor Bretter.
+			const platz: number = lage.state.inventoryFree;
+			if (platz === 0) {
+				const raus = (await needService.getStock(npcId))
+					.filter((posten) => !posten.nourishment)
+					.sort((a, b) => b.quantity - a.quantity)[0];
+				if (raus && lage.marketId) {
+					return buch(
+						'SELL',
+						await tradeService.placeOffer(
+							npcId,
+							lage.marketId,
+							raus.itemId,
+							Math.min(lage.ueberhang + BREAD_RESERVE, raus.quantity),
+							getItemTemplate(raus.itemId)?.basePrice ?? 1
+						)
+					);
+				}
+			}
 			const angebot = lage.cheapestBread;
 			if (angebot && angebot.quantity > 0 && angebot.pricePerUnit > 0) {
 				const bezahlbar: number = Math.floor(lage.money / angebot.pricePerUnit);
-				const wieviel: number = Math.min(5, angebot.quantity, bezahlbar);
+				const wieviel: number = Math.min(BREAD_RESERVE, angebot.quantity, bezahlbar, platz);
 				if (wieviel > 0) {
 					const gekauft = await tradeService.buyFromOffer(npcId, angebot.id, wieviel);
 					if (gekauft.ok) return { action: 'BUY_FOOD' };
 				}
 			}
-			return buch(
+			return buchMitKammer(
 				'BUY_FOOD',
-				await needService.buyFromGranary(npcId, 'BREAD', Math.max(1, Math.min(5, lage.leisten)))
+				await needService.buyFromGranary(
+					npcId,
+					'BREAD',
+					Math.max(1, Math.min(BREAD_RESERVE, lage.leisten, platz))
+				)
 			);
 		}
 
@@ -659,7 +692,9 @@ async function handelnd(
 		case 'CRAFT':
 			return buch(
 				'CRAFT',
-				lage.workshopId ? await productionService.craft(npcId, lage.workshopId) : undefined
+				lage.workshopId
+					? await productionService.craft(npcId, lage.workshopId, lage.craftItemId)
+					: undefined
 			);
 
 		case 'HARVEST':
@@ -701,19 +736,20 @@ async function handelnd(
 			);
 
 		case 'BUY_INPUT': {
-			// Genau so viel, wie ein Durchgang braucht — nicht das ganze Angebot. Ein Bäcker,
-			// der das Mehl der Stadt aufkauft, nimmt es dem nächsten weg und bindet sein
-			// Geld in Vorrat, den er in dieser Woche nicht verarbeitet.
+			// Für einen Durchgang, und wo reichlich liegt, für einige mehr — wie viel, sagt
+			// `inputPurchase`.
 			const angebot = lage.missingInputOffer;
 			if (!angebot) return buch('BUY_INPUT', undefined);
 
-			const bezahlbar: number = Math.floor(lage.money / angebot.pricePerUnit);
-			const wieviel: number = Math.min(
-				lage.missingInputCount,
-				angebot.quantity,
-				bezahlbar,
-				lage.state.inventoryFree
-			);
+			const wieviel: number = inputPurchase({
+				missing: lage.missingInputCount,
+				perCycle: lage.missingInputPerCycle,
+				offered: angebot.quantity,
+				price: angebot.pricePerUnit,
+				money: lage.money,
+				reserve: desiredReserve(lage.state.personality, lage.state.foodPrice),
+				inventoryFree: roomForGoods(lage.state)
+			});
 			return buch(
 				'BUY_INPUT',
 				wieviel > 0 ? await tradeService.buyFromOffer(npcId, angebot.id, wieviel) : undefined
@@ -731,7 +767,7 @@ async function handelnd(
 				lage.missingMaterialCount,
 				angebot.quantity,
 				bezahlbar,
-				lage.state.inventoryFree
+				roomForGoods(lage.state)
 			);
 			return buchMitKammer(
 				'BUY_MATERIAL',
@@ -749,7 +785,7 @@ async function handelnd(
 				lage.workshopMaterialCount,
 				angebot.quantity,
 				bezahlbar,
-				lage.state.inventoryFree
+				roomForGoods(lage.state)
 			);
 			return buchMitKammer(
 				'BUY_WORKSHOP_MATERIAL',
@@ -768,7 +804,7 @@ async function handelnd(
 				lage.upgradeMaterialCount,
 				angebot.quantity,
 				bezahlbar,
-				lage.state.inventoryFree
+				roomForGoods(lage.state)
 			);
 			return buchMitKammer(
 				'BUY_UPGRADE_MATERIAL',
@@ -804,7 +840,9 @@ async function handelnd(
 		case 'UPGRADE_WORKSHOP':
 			return buch(
 				'UPGRADE_WORKSHOP',
-				lage.workshopId ? await buildingService.upgradeBuilding(npcId, lage.workshopId) : undefined
+				lage.upgradeWorkshopId
+					? await buildingService.upgradeBuilding(npcId, lage.upgradeWorkshopId)
+					: undefined
 			);
 
 		case 'OFFER_JOB':
@@ -873,6 +911,10 @@ async function lageAufnehmen(
 			cheapestGarment?: { id: string; quantity: number; pricePerUnit: number };
 			cheapestTonic?: { id: string; quantity: number; pricePerUnit: number };
 			workshopId?: string;
+			/** Was er dort herstellt — bei mehreren Rezepten das, wofür die Zutaten reichen (0.14.1). */
+			craftItemId?: string;
+			/** Welcher Betrieb ausgebaut wird — nicht unbedingt der, in dem er heute arbeitet. */
+			upgradeWorkshopId?: string;
 			workshopOptionId?: number;
 			freePlotId?: string;
 			emptyPlotId?: string;
@@ -894,7 +936,11 @@ async function lageAufnehmen(
 			upgradeMaterialCount: number;
 			missingInputOffer?: { id: string; quantity: number; pricePerUnit: number };
 			missingInputCount: number;
+			/** Was ein Durchgang davon verbraucht (0.14.1). */
+			missingInputPerCycle: number;
 			marketId?: string;
+			/** Um wie viele Stücke die Kammer übervoll ist — etwa, weil das Haus verfallen ist (0.14.1). */
+			ueberhang: number;
 			surplus?: { itemId: string; quantity: number };
 	  }
 	| undefined
@@ -959,9 +1005,19 @@ async function lageAufnehmen(
 
 	// Was er selbst besitzt und betreibt (4.13).
 	const eigene = await buildingService.getBuildingsOfCharacter(npcId, tick);
-	const werkstatt = eigene.find(
+	const werkstaetten = eigene.filter(
 		(haus) => buildingService.getBuildingOption(haus.optionId)?.type === 'CRAFT'
 	);
+	// **Der Betrieb, in dem er heute arbeitet** (0.14.1) — nicht mehr der erste, den die
+	// Datenbank nennt.
+	const werkstatt = await heutigerBetrieb(werkstaetten, vorrat, werte.RegionId, nachschlag);
+	// **Ausgebaut wird immer derselbe**, sonst wechselte mit dem Betrieb auch das Vorhaben, und
+	// er verkaufte heute wieder, was er gestern dafür gekauft hat (Punkt 128).
+	const ausbauWerkstatt =
+		werkstaetten.find((haus) => {
+			const vorlage = buildingService.getBuildingOption(haus.optionId);
+			return vorlage !== undefined && upgradePrice(vorlage, haus.level) !== undefined;
+		}) ?? werkstaetten[0];
 	const grundstuecke = await plotService.getPlotsOfCharacter(npcId);
 	const leereGrundstuecke = grundstuecke.filter((flaeche) => !flaeche.hasBuilding);
 	// Nur für den, den es betrifft: Wer keinen leeren Grund hat, kostet keine Abfrage (Punkt 67).
@@ -994,7 +1050,11 @@ async function lageAufnehmen(
 	const freieFlaechen = flaechen.filter((flaeche) => !flaeche.leased && flaeche.resourceType);
 	const freieFlaeche =
 		freieFlaechen.find((flaeche) => gebraucht.includes(flaeche.resourceType!)) ?? freieFlaechen[0];
-	const zuVerkaufen = werkstatt ? await unverkauftes(werkstatt, vorrat) : undefined;
+	// Wer mehrere Betriebe hat, verkauft nur aus dem Lager: In seiner Kammer kann Material für
+	// einen anderen liegen — die Bretter für den Ausbau der Bäckerei etwa (0.14.1).
+	const zuVerkaufen = werkstatt
+		? await unverkauftes(werkstatt, werkstaetten.length > 1 ? [] : vorrat)
+		: undefined;
 	const werkstattLuecke = werkstatt
 		? undefined
 		: await fehlendeWerkstatt(haeuserDerStadt, npcId, werte.RegionId, nachschlag);
@@ -1071,7 +1131,11 @@ async function lageAufnehmen(
 	// `UPGRADE_WORKSHOP` — der an Quadern und Eisen scheiterte, die nie gekauft wurden.
 	// Dieselbe Bedingung wie in `eigenesDach`: verheiratet, eigenes Haus, kein Bett frei.
 	const hausVoll: boolean = werte.spouseId !== null && wohnhaus !== undefined && (platz ?? 0) <= 0;
-	const auszubauen = (hausVoll ? fertig(wohnhaus) : undefined) ?? fertig(werkstatt);
+	// **Und nur, wenn es noch wachsen kann** (0.14.1): Ein Großhaus verlangt kein Material, und
+	// dieses „nichts fehlt" galt dann auch für die Werkstatt — er wollte sie Tick für Tick ohne
+	// ein Brett ausbauen.
+	const hausWaechst: boolean = hausVoll && ausbaupreis(fertig(wohnhaus)) !== null;
+	const auszubauen = (hausWaechst ? fertig(wohnhaus) : undefined) ?? fertig(ausbauWerkstatt);
 	const ausbauVorlage = auszubauen
 		? buildingService.getBuildingOption(auszubauen.optionId)
 		: undefined;
@@ -1094,11 +1158,26 @@ async function lageAufnehmen(
 			: false;
 	// In einem Rohbau steht keine Werkbank — er zählt als eigene Werkstatt (sonst baute
 	// sein Besitzer eine zweite), aber herstellen lässt sich darin nichts.
-	const kannHerstellenJetzt =
-		werkstatt && !isUnderConstruction(werkstatt) ? await kannHerstellen(besitz, werkstatt) : false;
+	const herstellbar: string | undefined =
+		werkstatt && !isUnderConstruction(werkstatt)
+			? await machbar(besitz, werkstatt, werte.RegionId)
+			: undefined;
+	const kannHerstellenJetzt: boolean = herstellbar !== undefined;
 	const fehlendeZutat =
 		werkstatt && !kannHerstellenJetzt ? await fehlendeRezeptZutat(werkstatt, vorrat) : undefined;
 	const zutatAngebot = fehlendeZutat ? await billigstes(fehlendeZutat.itemId) : undefined;
+	// **Fehlt der Stadt, was er herstellt?** (0.14.1) Dann geht die Werkstatt der Pacht vor.
+	// Nur gefragt, wo es etwas entscheidet: Er hat eine Pacht, ihm fehlt eine Zutat, es gibt
+	// sie zu kaufen, und seine eigene Fläche gibt sie nicht her.
+	const eigeneErnte: string | undefined = productionService.harvestRecipe(
+		eigenePacht?.resourceType ?? null
+	)?.outputItemId;
+	const wareFehlt: boolean =
+		werkstatt !== undefined &&
+		eigenePacht !== undefined &&
+		zutatAngebot !== undefined &&
+		fehlendeZutat?.itemId !== eigeneErnte &&
+		(await inDerStadt(werkstatt, werte.RegionId)) < SCARCE_BELOW;
 	// Der zweite Verkaufsweg (5.18) — nur befragt, wenn der eigene Laden nichts hergibt:
 	// Was dort hängt, kostet kein Standgeld.
 	// **Erst fragen, ob es etwas zu verkaufen gibt — dann erst, wo und zu welchem Preis.**
@@ -1113,12 +1192,14 @@ async function lageAufnehmen(
 	// einer neunmal je ein bis drei Bretter auf zwölf, ohne je mehr als drei zu besitzen.
 	const rohUeberschuss = zuVerkaufen
 		? undefined
-		: await marktUeberschuss(besitz, werkstatt, [
+		: await marktUeberschuss(besitz, werkstaetten, [
 				...materialBedarf,
 				...werkstattMaterial,
 				...ausbauMaterial
 			]);
-	const marktplatz = rohUeberschuss ? marktplatzIn(haeuserDerStadt) : undefined;
+	// Auch ohne Überschuss gefragt (0.14.1): Wer hungert und die Kammer voll verplantem Material
+	// hat, muss davon etwas zum Markt tragen können. Kostet keine Abfrage.
+	const marktplatz = marktplatzIn(haeuserDerStadt);
 	const standgeld: number = rohUeberschuss ? await lawService.rate(werte.RegionId, 'STALL_FEE') : 0;
 	// **Wer das Standgeld nicht hat, hat keinen Stand.** Ohne diese Frage wählte ein
 	// mittelloser NPC `SELL` in jedem Tick aufs Neue, die Handlung scheiterte am
@@ -1251,6 +1332,7 @@ async function lageAufnehmen(
 			workshopStockToSell: zuVerkaufen?.quantity ?? 0,
 			canCraft: kannHerstellenJetzt,
 			inputPrice: zutatAngebot?.pricePerUnit ?? null,
+			craftBeforeHarvest: wareFehlt,
 			// **Nur, wenn es überhaupt etwas zu kaufen gibt.** Als feste Konstante war der
 			// Preis eine Zusage, die die Stadt nicht einlösen konnte: Ist alles Bauland
 			// vergeben, scheitert der Kauf, `hasFreePlot` bleibt falsch — und im nächsten
@@ -1281,7 +1363,7 @@ async function lageAufnehmen(
 			// (5.76): Ein Rohbau lässt sich nicht ausbauen, und ein Entschluss dazu wäre ein
 			// verbrannter Tick in jeder Stunde, in der die Unterkunft voll ist.
 			homeUpgradePrice: ausbaupreis(fertig(wohnhaus)),
-			workshopUpgradePrice: ausbaupreis(fertig(werkstatt)),
+			workshopUpgradePrice: ausbaupreis(fertig(ausbauWerkstatt)),
 			upgradeMaterialMissing: fehltAusbauMaterial !== undefined,
 			upgradeMaterialPrice: ausbauBaustoff?.pricePerUnit ?? null,
 			canOfferJob: stelleFrei,
@@ -1298,7 +1380,9 @@ async function lageAufnehmen(
 		missingMaterialOffer: material,
 		missingInputOffer: zutatAngebot,
 		missingInputCount: fehlendeZutat?.quantity ?? 0,
+		missingInputPerCycle: fehlendeZutat?.perCycle ?? 0,
 		marketId: marktplatz,
+		ueberhang: Math.max(0, -kammerFrei),
 		surplus: ueberschuss,
 		missingMaterialCount: fehltMaterial?.quantity ?? 0,
 		workshopMaterialOffer: werkstattBaustoff,
@@ -1306,6 +1390,8 @@ async function lageAufnehmen(
 		upgradeMaterialOffer: ausbauBaustoff,
 		upgradeMaterialCount: fehltAusbauMaterial?.quantity ?? 0,
 		workshopId: werkstatt?.id,
+		craftItemId: herstellbar,
+		upgradeWorkshopId: ausbauWerkstatt?.id,
 		workshopOptionId: werkstattLuecke?.optionId,
 		freePlotId: grundstuecke.find((flaeche) => !flaeche.hasBuilding)?.id,
 		leaseId: eigenePacht?.plotId,
@@ -1804,6 +1890,55 @@ async function unverkauftes(
 }
 
 /**
+ * Wie viel vom Erzeugnis eines Betriebs in der Stadt zu haben ist — am Schild und im Lager.
+ * Stellt er mehreres her, zählt das knappste.
+ */
+async function inDerStadt(werkstatt: { optionId: number }, regionId: string): Promise<number> {
+	const rezepte = buildingService.getBuildingOption(werkstatt.optionId)?.recipes ?? [];
+	let wenigstes: number = Infinity;
+	for (const rezept of rezepte) {
+		wenigstes = Math.min(
+			wenigstes,
+			await supplyService.warenbestand(regionId, rezept.outputItemId)
+		);
+	}
+	return wenigstes;
+}
+
+/**
+ * In welchem seiner Betriebe einer heute arbeitet (0.14.1) — siehe `workshop.logic.ts`.
+ * Wer höchstens einen hat, kostet keine Abfrage (Punkt 67).
+ */
+async function heutigerBetrieb<
+	T extends { id: string; optionId: number; underConstruction: boolean }
+>(
+	werkstaetten: readonly T[],
+	inventar: { itemId: string; quantity: number }[],
+	regionId: string,
+	nachschlag: Nachschlag
+): Promise<T | undefined> {
+	if (werkstaetten.length <= 1) return werkstaetten[0];
+
+	const wahl: WorkshopOption[] = [];
+	for (const haus of werkstaetten) {
+		const baustelle: boolean = isUnderConstruction(haus);
+		const kann: boolean =
+			!baustelle && (await machbar(nachschlag.besitz, haus, regionId)) !== undefined;
+		const zutat = baustelle || kann ? undefined : await fehlendeRezeptZutat(haus, inventar);
+		wahl.push({
+			id: haus.id,
+			underConstruction: baustelle,
+			hasStock: !baustelle && (await unverkauftes(haus, [])) !== undefined,
+			workable:
+				kann || (zutat !== undefined && (await nachschlag.billigstes(zutat.itemId)) !== undefined),
+			available: await inDerStadt(haus, regionId)
+		});
+	}
+	const gewaehlt: string | undefined = chooseWorkshop(wahl);
+	return werkstaetten.find((haus) => haus.id === gewaehlt);
+}
+
+/**
  * Was einer besitzt (`getOwnedStock`), erst auf Nachfrage geholt.
  */
 type Besitz = () => Promise<Map<string, number>>;
@@ -1895,15 +2030,19 @@ function marktplatzIn(haeuser: Haus[]): string | undefined {
  */
 async function marktUeberschuss(
 	besitz: Besitz,
-	werkstatt: { id: string; optionId: number } | undefined,
+	werkstaetten: readonly { id: string; optionId: number }[],
 	materialBedarf: { itemId: string; quantity: number }[]
 ): Promise<{ itemId: string; quantity: number } | undefined> {
-	const behalten = new Map<string, number>();
+	// **Den einen Trank, den er sich auf Vorrat gekauft hat, behält er** (0.14.1). Er galt als
+	// übrig und hing im nächsten Tick wieder am Markt, worauf der Nächste ihn kaufte — und er
+	// selbst einen neuen. In einer frischen Welt waren das 377 Käufe in 300 Ticks, und
+	// hergestellt wurde derweil halb so viel. Dieselbe Falle wie beim Ausbaumaterial (Punkt 128).
+	const behalten = new Map<string, number>([['TONIC', 1]]);
 
 	for (const posten of materialBedarf) {
 		behalten.set(posten.itemId, (behalten.get(posten.itemId) ?? 0) + posten.quantity);
 	}
-	if (werkstatt) {
+	for (const werkstatt of werkstaetten) {
 		for (const rezept of buildingService.getBuildingOption(werkstatt.optionId)?.recipes ?? []) {
 			// So viele Durchgänge, wie ein voller Kraftvorrat trägt — siehe oben.
 			const durchgaenge: number = Math.max(
@@ -1937,20 +2076,30 @@ async function marktUeberschuss(
  * beides verbraucht. Ein NPC, der sein Holz eingelagert hat und dann nicht sägen dürfte,
  * stünde vor demselben Rätsel wie ein Spieler vor der Umstellung.
  */
-async function kannHerstellen(
+async function machbar(
 	besitz: Besitz,
-	werkstatt: { id: string; optionId: number }
-): Promise<boolean> {
+	werkstatt: { id: string; optionId: number },
+	regionId: string
+): Promise<string | undefined> {
 	const rezepte = buildingService.getBuildingOption(werkstatt.optionId)?.recipes ?? [];
-	if (rezepte.length === 0) return false;
+	if (rezepte.length === 0) return undefined;
 
 	// **Alles, was ihm gehört** (5.25, Punkt 72) — Inventar und alle seine Häuser. Wer sein
 	// Holz auf dem Hof hat, kann in seiner Zimmerei trotzdem sägen.
 	const vorrat = await besitz();
 
-	return rezepte.some((rezept) =>
-		rezept.input.every((zutat) => (vorrat.get(zutat.itemId) ?? 0) >= zutat.quantity)
+	const moeglich: string[] = rezepte
+		.filter((rezept) =>
+			rezept.input.every((zutat) => (vorrat.get(zutat.itemId) ?? 0) >= zutat.quantity)
+		)
+		.map((rezept) => rezept.outputItemId);
+	// Nur die Alchemistenküche hat zwei Rezepte — alle anderen kostet die Wahl keine Abfrage.
+	if (moeglich.length <= 1) return moeglich[0];
+
+	const bestand = await Promise.all(
+		moeglich.map((itemId) => supplyService.warenbestand(regionId, itemId))
 	);
+	return moeglich[bestand.indexOf(Math.min(...bestand))];
 }
 
 /**
@@ -1978,7 +2127,7 @@ const WOHNHAUS_OPTION_ID = 1;
 async function fehlendeRezeptZutat(
 	werkstatt: { id: string; optionId: number },
 	inventar: { itemId: string; quantity: number }[]
-): Promise<{ itemId: string; quantity: number } | undefined> {
+): Promise<{ itemId: string; quantity: number; perCycle: number } | undefined> {
 	const rezepte = buildingService.getBuildingOption(werkstatt.optionId)?.recipes ?? [];
 	if (rezepte.length === 0) return undefined;
 
@@ -1990,12 +2139,13 @@ async function fehlendeRezeptZutat(
 		vorrat.set(posten.itemId, (vorrat.get(posten.itemId) ?? 0) + posten.quantity);
 	}
 
-	let beste: { itemId: string; quantity: number } | undefined;
+	let beste: { itemId: string; quantity: number; perCycle: number } | undefined;
 	for (const rezept of rezepte) {
 		for (const zutat of rezept.input) {
 			const fehlt: number = zutat.quantity - (vorrat.get(zutat.itemId) ?? 0);
 			if (fehlt <= 0) continue;
-			if (!beste || fehlt < beste.quantity) beste = { itemId: zutat.itemId, quantity: fehlt };
+			if (!beste || fehlt < beste.quantity)
+				beste = { itemId: zutat.itemId, quantity: fehlt, perCycle: zutat.quantity };
 		}
 	}
 	return beste;

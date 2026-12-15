@@ -63,6 +63,7 @@ function zufrieden(werte: Partial<NpcState> = {}): NpcState {
 		upgradeMaterialPrice: null,
 		canCraft: false,
 		inputPrice: null,
+		craftBeforeHarvest: false,
 		plotPrice: null,
 		workshopPrice: null,
 		workshopMaterialMissing: false,
@@ -679,6 +680,20 @@ describe('Was ein NPC tut', () => {
 			expect(decideNpcAction(sparsam({ ownsWorkshop: true, hasLease: true }))).toBe('HARVEST');
 		});
 
+		it('kauft erst die Zutat, wenn der Stadt seine Ware fehlt — sonst erntet er', () => {
+			const paechter = sparsam({
+				ownsWorkshop: true,
+				hasLease: true,
+				inputPrice: 2,
+				money: 500,
+				craftBeforeHarvest: true
+			});
+			expect(decideNpcAction(paechter)).toBe('BUY_INPUT');
+			expect(decideNpcAction({ ...paechter, craftBeforeHarvest: false })).toBe('HARVEST');
+			// Ohne Geld für die Zutat bleibt die Ernte.
+			expect(decideNpcAction({ ...paechter, money: 1 })).not.toBe('BUY_INPUT');
+		});
+
 		it('verkauft lieber, als sich zu verdingen', () => {
 			expect(decideNpcAction(sparsam({ ownsWorkshop: true, ownStockToSell: 5 }))).toBe('SELL');
 		});
@@ -1047,6 +1062,12 @@ describe('Material nur, wenn es in die Kammer passt (0.9.2)', () => {
 		// Vorher: zwanzig Laibe Wegzehrung bei zwanzig Plätzen, und Tick für Tick
 		// `BUY_MATERIAL/INVENTORY_FULL`.
 		expect(decideNpcAction(bauherr(0))).not.toBe('BUY_MATERIAL');
+	});
+
+	it('hält Platz für Brot frei (0.14.1)', () => {
+		// Fünf Plätze, kein Laib im Haus: Die gehören dem Brot, nicht den Brettern.
+		expect(decideNpcAction({ ...bauherr(5), food: 0 })).not.toBe('BUY_MATERIAL');
+		expect(decideNpcAction({ ...bauherr(6), food: 0 })).toBe('BUY_MATERIAL');
 	});
 });
 

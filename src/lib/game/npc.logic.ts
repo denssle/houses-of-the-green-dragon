@@ -178,6 +178,11 @@ export interface NpcState {
 	 * Mehl wächst auf keinem Feld.
 	 */
 	inputPrice: number | null;
+	/**
+	 * Fehlt der Stadt, was sein Betrieb herstellt, und müsste er die Zutat kaufen (0.14.1)?
+	 * Dann geht der Einkauf der Ernte vor.
+	 */
+	craftBeforeHarvest: boolean;
 	/** Was ein Grundstück kostet — nichts heißt: keines zu haben. */
 	plotPrice: number | null;
 	/** Was die billigste Werkstatt kostet, die hier fehlt. */
@@ -1055,10 +1060,25 @@ function entfaltung(state: NpcState): NpcAction | undefined {
 	// Herstellen, solange Zutaten da sind.
 	if (state.canCraft) return 'CRAFT';
 
+	const uebrig: number = state.money - desiredReserve(state.personality, state.foodPrice);
+
+	// **Die Werkstatt vor der Pacht, wenn der Stadt ihre Ware fehlt** (0.14.1). Geerntet werden
+	// kann an jedem Tag, und deshalb kam ein Pächter nie dazu, eine Zutat zu kaufen: Im
+	// Dezember 2026 holte einer Erz auf einen Haufen von 500, während seine Zimmerei stillstand
+	// und kein Brett in der Stadt zu haben war.
+	if (
+		state.hasLease &&
+		state.ownsWorkshop &&
+		state.craftBeforeHarvest &&
+		state.inputPrice !== null &&
+		uebrig >= state.inputPrice &&
+		kammerFrei(state)
+	) {
+		return 'BUY_INPUT';
+	}
+
 	// Ernten, was die gepachtete Fläche hergibt.
 	if (state.hasLease) return 'HARVEST';
-
-	const uebrig: number = state.money - desiredReserve(state.personality, state.foodPrice);
 
 	// **Zutaten kaufen, was nicht aus dem Boden kommt.** Die zweite Stufe jeder Kette hat
 	// keine Fläche: Mehl wächst nicht, es wird gemahlen. Wer einen Betrieb hat, dem die
@@ -1144,7 +1164,19 @@ function entfaltung(state: NpcState): NpcAction | undefined {
  * und Zutaten gehen alle ins Inventar, und jeder dieser Käufe scheiterte sonst Tick für Tick.
  */
 function kammerFrei(state: NpcState): boolean {
-	return state.inventoryFree > 0;
+	return roomForGoods(state) > 0;
+}
+
+/** So viele Laibe will einer in der Kammer haben — und so viel Platz hält er dafür frei. */
+export const BREAD_RESERVE = 5;
+
+/**
+ * **Wie viel Platz für alles bleibt, was kein Brot ist** (0.14.1). Bretter, Zutaten und der
+ * Trank durften die Kammer bis auf den letzten Platz füllen; wer dann Hunger bekam, stand mit
+ * Geld in der Hand vor vollen Brotständen und konnte nichts mehr kaufen.
+ */
+export function roomForGoods(state: Pick<NpcState, 'inventoryFree' | 'food'>): number {
+	return Math.max(0, state.inventoryFree - Math.max(0, BREAD_RESERVE - state.food));
 }
 
 function hilftErschliessen(state: NpcState): boolean {

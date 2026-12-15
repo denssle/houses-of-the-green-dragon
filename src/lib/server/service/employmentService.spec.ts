@@ -378,6 +378,19 @@ describe('Anstellung', () => {
 			});
 		});
 
+		it('bietet keine Stelle an, wo gerade ausgebaut wird', async () => {
+			// Der Aushang bleibt beim Ausbau hängen; annehmen ließe sich die Stelle nicht.
+			const meisterin = await person('Meisterin');
+			const werkstatt = await zimmerei(meisterin);
+			await Building.update({ offeredWage: 9 }, { where: { id: werkstatt } });
+			const gelistet = async () =>
+				(await employmentService.getOpenJobs(stadtId)).some((s) => s.buildingId === werkstatt);
+			expect(await gelistet()).toBe(true);
+
+			await Building.update({ underConstruction: true }, { where: { id: werkstatt } });
+			expect(await gelistet()).toBe(false);
+		});
+
 		it('nennt beim Aushang Art und Kasse des Betriebs', async () => {
 			// Daran entscheidet ein NPC, ob sich der Wechsel lohnt.
 			const meisterin = await person('Meisterin', 321);

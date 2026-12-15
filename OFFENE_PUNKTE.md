@@ -666,6 +666,47 @@ Land ersteigert, abgibt und wieder ersteigert. Ungemessen, ob es die Hungerlage 
 Verwalter geben nichts auf, das bleibt dem Spieler vorbehalten. Wer zu
 viel hat, kann ihn weder verkaufen noch der Stadt zurückgeben.
 
+**Der Brettermangel und die zweite Werkstatt (0.14.1, 15.12.2026).** In Grünau lagen tausende
+Stämme Holz und kein Brett, während 25 Bauplätze leer standen. Wer mehrere Werkstätten besaß,
+sah nur die erste; ein Pächter kam vor lauter Ernten nie dazu, eine Zutat zu kaufen; und Zutaten
+gab es nur für einen Durchgang je Marktgang. Geändert (`workshop.logic.ts`):
+
+- **Alle eigenen Betriebe zählen.** Gearbeitet wird dort, wo die Ware in der Stadt am knappsten
+  ist; fehlt sie (unter 12 Stück), geht der Zutatenkauf der Ernte vor.
+- **Zutaten auf Vorrat**, bis zu vier Durchgänge — höchstens ein Viertel des Angebots und nur mit
+  Geld über der Rücklage.
+
+| 500 Ticks aus der Sicherung vom 14.12., Saat 1 / Saat 2 | 0.14.0     | 0.14.1     |
+| ------------------------------------------------------- | ---------- | ---------- |
+| Vorhaben scheitert an fehlendem Baumaterial             | 600 / 452  | 90 / 61    |
+| Bretter am Markt am Ende                                | 0 / 2      | 201 / 164  |
+| Gewänder gekauft                                        | 25 / 11    | 63 / 63    |
+| Häuser begonnen                                         | 19 / 21    | 23 / 25    |
+| Brot am Markt am Ende                                   | 986 / 1165 | 941 / 1518 |
+| Tode aus Not                                            | 0 / 0      | 0 / 0      |
+
+Eine dritte Saat (ohne Vergleichslauf) endete ebenfalls ohne Tod aus Not. **In der frischen Welt
+(300 Ticks) bewegt sich beim Baumaterial nichts** (280 zu 280): Dort hat noch kaum jemand eine
+zweite Werkstatt.
+
+**Was dabei ans Licht kam und mit behoben ist:**
+
+- Ein Betrieb im Ausbau behielt seinen Aushang, und alle Arbeitslosen bewarben sich Tick für Tick
+  vergeblich (rund 2000 Versuche je Lauf).
+- Die Alchemistenküche braute immer Duftwasser, auch wenn die Kräuter nur für einen Trank
+  reichten. Seit sie Tränke braut, fiel auf, dass NPCs den eigenen Vorratstrank gleich wieder
+  verkauften und einen neuen kauften. Den einen behalten sie jetzt.
+- Wer ein fertig ausgebautes, volles Wohnhaus hatte, wollte die Werkstatt ohne Material ausbauen.
+- **Verhungern mit voller Kammer:** In einem Zwischenstand starb einer mit 738 Münzen, weil
+  verplantes Material und der Trank die Kammer füllten und fünf Laibe nicht mehr hineinpassten.
+  Jetzt bleibt Platz für fünf Laibe frei, gekauft wird, was hineinpasst, und notfalls geht
+  Material an den Markt.
+- Neue Gassen bekommen keine schon vergebene Adresse mehr; bestehende Doppelte bleiben.
+
+**Weiter offen:** warum die übrigen Besitzer ihren Baugrund leer lassen — mit Brettern am Markt
+wurden nur vier Häuser mehr begonnen, sie waren also nicht die einzige Bremse. Und NPCs verkaufen
+immer zum Grundpreis, Knappheit lohnt sich für niemanden.
+
 ### 115. Wer nichts absetzt, sattelt nicht um
 
 **Befund vom 02.10.2026.** Am Ende eines Laufs lagen 500 Bretter bei der Zimmerei, 617
@@ -1512,6 +1553,18 @@ Grünau ist jetzt der Datensatz `GRUENAU`, angelegt von `seedCity`; der Takt geh
   die Pachtregel nicht:** Mit der Lücke wieder eingebaut blieb er grün, weil die eigenen
   Flächen in der Liste zuerst stehen und in 150 Ticks niemand zur fremden griff. Die Regel
   sichert der kurze Test.
+
+**Entschieden am 15.12.2026** (mit Dominik) — wie ein Dorf entsteht:
+
+- **Wer zieht mit:** der Gründer mit Familie und etwa fünf bis acht Freiwillige, am liebsten
+  Leute ohne Haus und Betrieb.
+- **Was es kostet:** Geld, Brot und Baumaterial bringt der Gründer selbst mit. So bleibt es
+  etwas, das man einmal im Leben tut.
+- **Wann NPCs gründen:** selten — wenn einer reich und ehrgeizig ist und in seiner Stadt kein
+  Bauland mehr findet.
+- **Reihenfolge:** das Dorf als kleiner Anfang (Felder auf der eigenen Kachel; zuerst messen, ob
+  es die erste Zeit übersteht) → Gründen als Handlung → Reisen und Umziehen (41) → Handel durch
+  Mitnehmen. Neue Spieler beginnen vorerst weiter in Grünau.
 
 **Offen für die echte zweite Stadt:** wo neue Spieler anfangen (Punkt 49), Reisen (41) und
 Verbindungen zwischen Städten — `umlandOf` schließt Städte als Umland bereits aus.

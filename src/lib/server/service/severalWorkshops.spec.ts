@@ -1,0 +1,188 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { randomUUID } from 'node:crypto';
+import { sequelize } from '$lib/db/sequelize';
+import '$lib/db/db';
+import { Building } from '$lib/db/model/building';
+import { Character } from '$lib/db/model/character';
+import { Inventory } from '$lib/db/model/inventory';
+import { Lease } from '$lib/db/model/lease';
+import { Plot } from '$lib/db/model/plot';
+import { BuildingStock, ShopOffer } from '$lib/db/model/shop';
+import { World } from '$lib/db/model/world';
+import { WORLD_ID } from '$lib/db/attributes/world.attributes';
+import { findStartRegionId, seedWorld } from '$lib/db/seed';
+import { seededRoll } from '$lib/game/testRoll';
+import { yearsToTicks } from '$lib/game/time';
+import { inventoryCapacity } from '$lib/game/inventory.logic';
+import * as buildingService from '$lib/server/service/buildingService';
+import * as npcService from '$lib/server/service/npcService';
+
+/**
+ * **Wer mehrere Betriebe hat, nutzt sie auch** (0.14.1). Nachgestellt ist Hartmut aus Grünau:
+ * Bäckerei, Zimmerei und eine Erzpacht; am Markt liegt Holz, aber kein Brett.
+ */
+
+const BAECKEREI = 5;
+const ZIMMEREI = 9;
+const ALCHEMISTENKUECHE = 12;
+
+let stadtId: string;
+let tick: number;
+let marktId: string;
+
+async function unternehmer(): Promise<string> {
+	const id: string = randomUUID();
+	await Character.create({
+		id,
+		firstName: 'Hartmut',
+		role: 'NPC',
+		gender: 'MALE',
+		birthTick: tick - yearsToTicks(40),
+		lastTickProcessed: tick,
+		satiety: 100,
+		lastNeedTick: tick,
+		actionPoints: 48,
+		money: 2000,
+		wornSinceTick: tick,
+		RegionId: stadtId,
+		// Er hat ein Dach — sonst zöge er zuerst in die Unterkunft.
+		HomeBuildingId: (await Building.findOne({ where: { optionId: 3 } }))!.dataValues.id,
+		// Eigenbrötler: Er wirbt nicht, und die Frage hier ist sein Betrieb.
+		sociability: -100
+	});
+	return id;
+}
+
+async function betrieb(besitzer: string, optionId: number, id: string): Promise<string> {
+	const plotId: string = randomUUID();
+	await Plot.create({
+		id: plotId,
+		address: `Probe ${id}`,
+		type: 'BUILDING_LAND',
+		RegionId: stadtId,
+		ownerType: 'CHARACTER',
+		OwnerCharacterId: besitzer
+	});
+	await Building.create({
+		id,
+		name: `Betrieb ${optionId}`,
+		optionId,
+		condition: 100,
+		lastConditionTick: tick,
+		PlotId: plotId,
+		ownerType: 'CHARACTER',
+		OwnerCharacterId: besitzer,
+		// Der Aushang hängt schon — sonst wäre das Aushängen die erste Handlung.
+		offeredWage: 3
+	});
+	return id;
+}
+
+async function amMarkt(itemId: string, quantity: number, pricePerUnit: number): Promise<void> {
+	const verkaeufer = (await Character.findOne({ where: { firstName: 'Alheid' } }))!;
+	await ShopOffer.create({
+		id: randomUUID(),
+		BuildingId: marktId,
+		SellerCharacterId: verkaeufer.dataValues.id,
+		itemId,
+		quantity,
+		pricePerUnit
+	});
+}
+
+async function handeln(id: string, ticks: number): Promise<string[]> {
+	const getan: string[] = [];
+	for (let i = 0; i < ticks; i++) {
+		const ausgang = await npcService.ausfuehren(id, tick);
+		getan.push(ausgang.action);
+	}
+	return getan;
+}
+
+beforeEach(async () => {
+	await sequelize.sync({ force: true });
+	await seedWorld(seededRoll(11));
+	tick = (await World.findByPk(WORLD_ID))!.dataValues.currentTick;
+	stadtId = await findStartRegionId();
+	marktId = (await Building.findOne({ where: { optionId: 6 } }))!.dataValues.id;
+});
+
+describe('Wer mehrere Betriebe hat', () => {
+	it('sägt, wenn der Stadt Bretter fehlen — statt zu ernten oder nur zu backen', async () => {
+		const hartmut = await unternehmer();
+		// Die Bäckerei steht vorn; bis 0.14.0 war sie deshalb der einzige Betrieb, den er sah.
+		await betrieb(hartmut, BAECKEREI, 'a-baeckerei');
+		const zimmerei = await betrieb(hartmut, ZIMMEREI, 'b-zimmerei');
+		const grube = (await Plot.findOne({ where: { resourceType: 'ORE' } }))!;
+		await Lease.create({
+			PlotId: grube.dataValues.id,
+			CharacterId: hartmut,
+			sinceTick: tick
+		});
+		await amMarkt('WOOD', 1400, 2);
+		await amMarkt('BREAD', 700, 4);
+
+		const getan = await handeln(hartmut, 3);
+
+		expect(getan).toEqual(['BUY_INPUT', 'CRAFT', 'SELL']);
+		const schild = await ShopOffer.findOne({ where: { itemId: 'PLANK' } });
+		expect(schild?.dataValues.BuildingId).toBe(zimmerei);
+		// Auf Vorrat gekauft: vier Durchgänge zu zwei Stämmen, einer ist versägt.
+		const holz = await Inventory.findOne({ where: { CharacterId: hartmut, itemId: 'WOOD' } });
+		expect(holz?.dataValues.quantity).toBe(6);
+	});
+
+	it('braut in der Alchemistenküche, wofür die Kräuter reichen', async () => {
+		// Zwei Kräuter genügen für einen Trank, nicht für ein Duftwasser (drei).
+		const hartmut = await unternehmer();
+		const kueche = await betrieb(hartmut, ALCHEMISTENKUECHE, 'a-kueche');
+		await Inventory.create({ CharacterId: hartmut, itemId: 'HERBS', quantity: 2 });
+
+		const ausgang = await npcService.ausfuehren(hartmut, tick);
+
+		expect(ausgang).toMatchObject({ action: 'CRAFT' });
+		const lager = await BuildingStock.findAll({ where: { BuildingId: kueche } });
+		expect(lager.map((posten) => posten.dataValues.itemId)).toEqual(['TONIC']);
+	});
+
+	it('verkauft den Trank nicht wieder, den er sich auf Vorrat gekauft hat', async () => {
+		const hartmut = await unternehmer();
+		await Inventory.create({ CharacterId: hartmut, itemId: 'TONIC', quantity: 1 });
+		await amMarkt('TONIC', 5, 10);
+
+		const getan = await handeln(hartmut, 4);
+
+		expect(getan).not.toContain('SELL');
+		expect(getan).not.toContain('BUY_TONIC');
+	});
+});
+
+describe('Wer Hunger hat und eine volle Kammer', () => {
+	async function hungrigMit(frei: number, ware = 'PLANK'): Promise<string> {
+		const id = await unternehmer();
+		const haus = (await Character.findByPk(id))!.dataValues.HomeBuildingId;
+		const platz: number = inventoryCapacity(await buildingService.storageAtHome(haus, tick));
+		await Character.update({ satiety: 10 }, { where: { id } });
+		await Inventory.create({ CharacterId: id, itemId: ware, quantity: platz - frei });
+		await amMarkt('BREAD', 50, 4);
+		return id;
+	}
+
+	it('kauft so viel Brot, wie noch hineinpasst', async () => {
+		const id = await hungrigMit(3);
+		expect(await handeln(id, 2)).toEqual(['BUY_FOOD', 'EAT']);
+	});
+
+	it('macht erst Platz, wenn gar nichts mehr hineinpasst', async () => {
+		const id = await hungrigMit(0);
+		expect(await handeln(id, 3)).toEqual(['SELL', 'BUY_FOOD', 'EAT']);
+	});
+
+	it('gibt dafür auch her, was er selbst verarbeiten wollte — und bei übervoller Kammer genug', async () => {
+		// Baldemar aus dem Messlauf: Alles in seiner Kammer war verplant, also galt nichts als
+		// übrig, und er verhungerte mit 738 Münzen. Das Mehl gehört hier der eigenen Bäckerei.
+		const id = await hungrigMit(-12, 'FLOUR');
+		await betrieb(id, BAECKEREI, 'a-baeckerei');
+		expect(await handeln(id, 3)).toEqual(['SELL', 'BUY_FOOD', 'EAT']);
+	});
+});

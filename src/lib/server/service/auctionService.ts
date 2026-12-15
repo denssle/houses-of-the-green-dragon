@@ -57,15 +57,69 @@ import * as tileService from '$lib/server/service/tileService';
 
 export type AuctionResult = { ok: true } | { ok: false; reason: ActionFailureReason };
 
-/** Die Namen für neue Gassen — in dieser Reihenfolge vergeben. */
+/**
+ * Die Namen für neue Gassen — in dieser Reihenfolge vergeben, je vier Grundstücke.
+ *
+ * Bis 0.14.0 waren es sechs, und danach begann die Liste von vorn: In Grünau gab es
+ * „Lehmgrube 1" deshalb mehrfach. Jetzt reicht sie für über hundertfünfzig Grundstücke, und vergeben
+ * wird nur, was noch frei ist (`freieAdresse`).
+ */
 const NEUE_GASSEN = [
 	'Neustadt',
 	'Hinter der Mauer',
 	'Lehmgrube',
 	'Brunnenweg',
 	'Lange Zeile',
-	'Krummer Winkel'
+	'Krummer Winkel',
+	'Fischergasse',
+	'Seilerbahn',
+	'Am Anger',
+	'Lindenhof',
+	'Kupfergasse',
+	'Hopfengarten',
+	'Badergasse',
+	'Schwanengasse',
+	'Beim Brunnen',
+	'Wollweberei',
+	'Kohlmarkt',
+	'Nachtwächtergang',
+	'Obere Zeile',
+	'Untere Zeile',
+	'Apfelgasse',
+	'Sperlingsgasse',
+	'Bleichwiese',
+	'Wagnergasse',
+	'Am Wall',
+	'Zum Tor',
+	'Kesselgasse',
+	'Rosengasse',
+	'Honiggasse',
+	'Drachenstieg',
+	'Ziegelhof',
+	'Salzgasse',
+	'Laternengasse',
+	'Böttchergasse',
+	'Amselweg',
+	'Holunderweg',
+	'Schmale Gasse',
+	'Torfgasse',
+	'Weidengrund'
 ] as const;
+
+/**
+ * Die nächste freie Adresse: Gasse um Gasse, je vier Hausnummern. Ist die Liste erschöpft,
+ * werden die Gassen länger, statt sich zu wiederholen.
+ */
+export function freieAdresse(vergeben: ReadonlySet<string>): string {
+	for (let ab = 1; ; ab += 4) {
+		for (const gasse of NEUE_GASSEN) {
+			for (let nummer = ab; nummer < ab + 4; nummer++) {
+				const adresse: string = `${gasse} ${nummer}`;
+				if (!vergeben.has(adresse)) return adresse;
+			}
+		}
+	}
+}
 
 export type DevelopResult =
 	| { ok: true; plots: number; spent: number }
@@ -119,7 +173,15 @@ export async function developLand(
 
 		// Die Adresse ergibt sich aus dem, was schon steht: erst die Gasse auffüllen, dann
 		// die nächste anfangen. Sonst hieße jedes neue Grundstück „Neustadt 1".
-		const vorhanden: number = await Plot.count({ where: { RegionId: regionId }, transaction: t });
+		const vergeben = new Set<string>(
+			(
+				await Plot.findAll({
+					where: { RegionId: regionId },
+					attributes: ['address'],
+					transaction: t
+				})
+			).map((flaeche) => flaeche.dataValues.address)
+		);
 		for (let i = 0; i < count; i++) {
 			// **Auf welche Kachel** (0.13.0): erst die Stadt selbst, bis sie voll ist, dann eine
 			// Nachbarkachel — freies Land vor Umland, Korn und Wolle zuletzt.
@@ -130,14 +192,13 @@ export async function developLand(
 				count = i;
 				break;
 			}
-			const laufend: number = vorhanden + i;
-			const gasse: string = NEUE_GASSEN[Math.floor(laufend / 4) % NEUE_GASSEN.length];
-			const hausnummer: number = (laufend % 4) + 1;
+			const adresse: string = freieAdresse(vergeben);
+			vergeben.add(adresse);
 
 			await Plot.create(
 				{
 					id: randomUUID(),
-					address: `${gasse} ${hausnummer}`,
+					address: adresse,
 					type: 'BUILDING_LAND',
 					RegionId: regionId,
 					TileId: kachel ?? null,

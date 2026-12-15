@@ -524,7 +524,16 @@ export async function getOpenJobs(
 	// **Belegung, Arbeitgeber und Namen je in einem Zug** (Punkt 67). Vorher kostete jede
 	// ausgeschriebene Stelle eine Zählung, einen Arbeitgeber und dessen Namen einzeln — und
 	// jeder Einwohner fragt in jeder Lageaufnahme danach.
-	const ausgeschrieben = gebaeude.filter((eintrag) => eintrag.offeredWage !== null);
+	//
+	// **Wo gerade gebaut wird, ist keine Stelle zu haben** (0.14.1). Ein Ausbau macht aus der
+	// laufenden Werkstatt eine Baustelle, ihr Aushang bleibt aber hängen — für danach. Bis
+	// hierher stand sie deshalb weiter in dieser Liste, `takeJob` wies jeden mit
+	// `UNDER_CONSTRUCTION` ab, und alle ohne Stelle versuchten es jeden Tick aufs Neue: in
+	// 500 Ticks 1795 bis 2517 vergebliche Anläufe, auch von Zimmerleuten, die derweil kein
+	// Brett sägten.
+	const ausgeschrieben = gebaeude.filter(
+		(eintrag) => eintrag.offeredWage !== null && !isUnderConstruction(eintrag)
+	);
 	const belegung = new Map<string, number>();
 	const arbeitgeber = new Map<string, Awaited<ReturnType<typeof Character.findAll>>[number]>();
 	let namen = new Map<string, string>();
@@ -549,7 +558,7 @@ export async function getOpenJobs(
 	}
 
 	const stellen: JobOnList[] = [];
-	for (const eintrag of gebaeude) {
+	for (const eintrag of ausgeschrieben) {
 		if (eintrag.offeredWage === null) continue;
 		if (eintrag.ownerCharacterId !== null && eintrag.ownerCharacterId === seekerId) continue;
 
