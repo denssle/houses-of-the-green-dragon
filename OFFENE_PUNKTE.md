@@ -1418,14 +1418,14 @@ gebaut, weil eine Gründung nach dem Wohin fragt und eine Liste darauf keine Ant
 - **Gemessen** (Sicherung vom 14.12., 500 Ticks, Saaten 1 und 2, vorher/nachher; dazu frische
   Welt, 300 Ticks): Grünau stößt in beiden Läufen an die Grenze (98 → 100) und baut danach 24
   bzw. 30 Plätze auf die **Kräuterwiese** (Ertrag 94 bzw. 91 %). **Die Wirkung ist fast null,
-  und zwar mit Absicht:** Gewählt wird die am wenigsten knappe Ware, und Kräuter lagen zu
-  2 Münzen mit über 5000 Stück auf dem Markt. Saat 1 bitgleich bis auf den Kartenabschnitt des
+  und zwar mit Absicht:** Gewählt wird die am wenigsten knappe Ware, und Kräuter lagen zu 2 Münzen
+  tausendfach auf dem Markt (4326 Stück in der laufenden Welt am 15.12., 5469 am Ende von Saat 2; am Ende von Saat 1 keine mehr). Saat 1 bitgleich bis auf den Kartenabschnitt des
   Berichts; Saat 2 endet mit 19 Kräutern weniger (5469 statt 5488). Die frische Welt erreicht
   die Grenze nicht (32 Plätze) und bleibt bitgleich.
 - **Nebenbefund:** Grünau weist in 500 Ticks 26 bis 32 Bauplätze aus — so schnell wie nie in
   der laufenden Welt (zuletzt 14 in 600 Ticks). Die Kräuterwiese ist in einigen tausend Ticks
   voll; danach geht es an Steinbruch, Erzgrube und Wald.
-- **Ebenfalls aufgefallen:** über 5000 Kräuter auf dem Markt — ein Überfluss, der in keinem
+- **Ebenfalls aufgefallen:** über 5000 Kräuter auf dem Markt (Saat 2) — ein Überfluss, der in keinem
   Verhältnis zum Verbrauch steht. Ein eigener Befund, noch nicht untersucht.
 
 **Neues Umland, gebaut am 15.12.2026 mit 0.14.0** (`umland.logic.ts`, `umlandService.ts`).
@@ -1441,8 +1441,7 @@ und die können ja wieder erschlossen werden.“
   **und** nichts von der Ware am Markt liegt. Korn vor Wolle vor dem Rest, und vor dem Bauland.
 - **Gemessen** (dieselbe Sicherung und Saaten wie bei 0.13.0): **kein einziges Mal ausgelöst**,
   alle drei Läufe bitgleich bis auf die geänderten Berichtszeilen. Der Grund: Neben der
-  Kräuterwiese liegt nur eine nutzbare freie Kachel, eine Wiese (0,2), also kommen nur Korn,
-  Wolle und Kräuter in Frage, und daran herrscht kein Mangel. In der frischen Welt verlässt die
+  Kräuterwiese liegt nur eine nutzbare freie Kachel, eine Wiese (0,2), also kommen nur Korn, Wolle und Kräuter in Frage. Korn liegt in beiden Läufen am Markt, Wolle in Saat 1, Kräuter in Saat 2. Für Kräuter in Saat 1 und Wolle in Saat 2 gab es am Ende kein Angebot; dort war vermutlich eine Fläche frei — der Bericht weist Pachten je Ware nicht aus, das ist also erschlossen, nicht gemessen. In der frischen Welt verlässt die
   Stadt ihren Kern nicht. **Dass ein NPC es tut, belegt bisher nur ein Test** mit künstlich
   verpachteten Feldern, kein Messlauf.
 
