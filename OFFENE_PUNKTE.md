@@ -14,60 +14,68 @@ vieles, was heute im Code steht. Die Nummern bleiben, wo sie sind. Hier stehen n
 offenen: **in der Tabelle nach Nummer, darunter nach den Strängen der Bauordnung** (seit dem
 10.12.2026; vorher in der Reihenfolge, in der sie dazukamen).
 
-| #   | Punkt                                                                                                      | Baut auf                   | Art         |
-| --- | ---------------------------------------------------------------------------------------------------------- | -------------------------- | ----------- |
-| 5   | Krankheiten: Ursachen, Verlauf, Heilung                                                                    | —                          | Entwurf     |
-| 6   | Kämpfe und Verletzungen                                                                                    | —                          | Entwurf     |
-| 7   | NPC-Gewichte für Mut, Ehrgeiz und Verträglichkeit                                                          | 6, 32                      | Entwurf     |
-| 12  | Weitere öffentliche Gebäude, ihr Ausbau und ihre Wirkung                                                   | laufend                    | Entwurf     |
-| 15  | Weltinhalte: Berufe, Waren und Rezepte                                                                     | laufend                    | Entwurf     |
-| 16  | Balancing im engeren Sinn                                                                                  | laufend                    | laufend     |
-| 20  | Verschleiß von Gegenständen — **entschieden: am Gebrauch, Ausrüstung einzeln**                             | 77                         | entschieden |
-| 23  | Räuber als Beruf: Bande, Überfälle, Einbrüche — **Überfälle brauchen einen Täter**                         | 6, 44, 47                  | Entwurf     |
-| 24  | NPC-Eltern und die Schule: wer sein Kind hinschickt                                                        | 45                         | Entwurf     |
-| 30  | Was NPCs noch nicht tun — **bis auf die Schule (24) alles gebaut**                                         | laufend                    | Entwurf     |
-| 31  | Die Karte als Sechseckraster — **Karte 0.12.0, Tragfähigkeit 0.13.0, neues Umland 0.14.0**; offen: Gründen | —                          | teilweise   |
-| 32  | Die Ämter — **Zuschnitt entschieden**: zwei Wahlen, drei Ernennungen                                       | —                          | entschieden |
-| 33  | Lohn: Aushang und Verhandlung — Entlassen gebaut mit 5.31, Frist und Abfindung offen                       | 90                         | Entwurf     |
-| 34  | Wer einen Handwerksbetrieb führen darf — **entschieden: Stufe 5, Stillstand beim Tod**                     | —                          | entschieden |
-| 35  | Der Bauherr als Beruf: bauen lassen statt selbst bauen                                                     | 118                        | Entwurf     |
-| 38  | Adoption: was sie kostet, wer zustimmt, wer abgegeben werden darf                                          | —                          | Entwurf     |
-| 39  | Religion, Kirche und Feste: Zuschlag, Verteilung, Wechsel, Kirchenstreit                                   | — (Stadtreligion: 49, 119) | Entwurf     |
-| 41  | Reisen: was Anwesenheit verlangt, was eine Reise kostet, wer noch reist                                    | 31, 119                    | Entwurf     |
-| 43  | Geldverleih: Zins, Zahlungsunfähigkeit, Schulden im Erbfall                                                | 44, 118                    | Entwurf     |
-| 44  | Der Schuldturm: Haft als Zustand, Dauer, Auslösung, wer richtet                                            | 32                         | Entwurf     |
-| 45  | Die Lehre im eigenen Betrieb — **entschieden: ab zwölf, halbes Lerntempo**                                 | —                          | entschieden |
-| 46  | Zünfte: Mitgliedschaft, Meisterwürde, Preise, Zutritt, Kasse                                               | 34, 45                     | Entwurf     |
-| 47  | Ansehen und Ruf: woraus er entsteht, was er bewirkt, wie er abklingt                                       | —                          | Entwurf     |
-| 49  | Bürgerrecht und Stand: Dauer des Erwerbs, Wohnsitzwechsel, Verlust                                         | 41, 119                    | Entwurf     |
-| 50  | Zoll, Bannrechte, Bauordnung und das Bürgerrecht für Auswärtige als Gesetzesarten                          | 49, 120                    | Entwurf     |
-| 51  | Mitgift, Testament und Stiftung                                                                            | 38, 77                     | Entwurf     |
-| 61  | Wer ledig ist, baut nie etwas — Werben blockiert die Entfaltungsstufe                                      | —                          | Entwurf     |
-| 64  | Jedes Gebäude und jede Pachtfläche braucht eine eigene Seite                                               | —                          | Entwurf     |
-| 67  | Die NPC-Schleife ist zu teuer geworden — **halbiert mit 5.105, zurückgestellt**                            | —                          | Befund      |
-| 70  | Niemand lernt ein Handwerk, das es nicht gibt — **Mahlen eigenständig seit 5.96**                          | 115                        | teilweise   |
-| 73  | NPCs kaufen nur nach dem Preis, nicht nach dem Menschen                                                    | 90                         | Entwurf     |
-| 75  | Die Testläufe dauern zu lange — **Alltag 17 s, volle Suite gut zwei Minuten**                              | 67                         | teilweise   |
-| 77  | Was das Inventar noch nicht kann: Gewicht, Einzelstücke, Vererben                                          | —                          | Entwurf     |
-| 85  | Der Kornspeicher backt aus dem Nichts — **live noch da (0.5.105), Abriss in Etappe B**                     | live: Mühle, Bäckerei      | teilweise   |
-| 89  | Ein Betrieb je Handwerk, für immer — **für Nahrung behoben mit 5.95**                                      | 34                         | teilweise   |
-| 90  | Die NPC-Entscheidung hat kein Gedächtnis — **zuerst das Verkaufsgedächtnis**                               | —                          | entschieden |
-| 91  | Der Takt ist nicht atomar — **NPC-Ausnahmen behoben (5.73)**; Tick-Vermerk offen                           | —                          | teilweise   |
-| 92  | Der Verwalter arbeitet ohne Ende — **Lohngrenze gebaut mit 0.6.2**, Monokultur offen                       | —                          | teilweise   |
-| 98  | Renoviert wird fast nie — **Sparziel gebaut mit 0.11.4**; Ersetzbarkeit nach Brand offen                   | —                          | teilweise   |
-| 114 | Der Zuzug fragt nach Gebäuden, nicht nach Bedarf                                                           | 115                        | Befund      |
-| 115 | Wer nichts absetzt, sattelt nicht um — **5.98 und 5.99 gebaut, Schritt 4 offen**                           | 117                        | teilweise   |
-| 117 | Wer Grund hat, soll ihn nutzen — oder dafür zahlen                                                         | —                          | Entwurf     |
-| 118 | Verträge zwischen Charakteren — eine Form für Auftrag, Kredit und Lehrvertrag                              | —                          | Entwurf     |
-| 119 | Die zweite Stadt — alles Regionsblinde wird regionsfähig                                                   | 31                         | Entwurf     |
-| 120 | Fernhandel — Lieferungen mit Ankunft, Preisunterschiede zwischen Städten                                   | 41, 119                    | Entwurf     |
-| 121 | Weniger Geburten bei Saat 86 seit 0.5.111 — Zufall oder Mechanismus?                                       | —                          | Befund      |
-| 122 | Die Hungersnot von Grünau — **behoben mit 0.11.0**: 0 statt 18 Hungertote; offen: das Zehnt-Pendel         | —                          | Befund      |
-| 124 | Bauland entsteht zu langsam — **Mitarbeit gebaut mit 0.9.1**; die Kasse trägt es knapp                     | —                          | teilweise   |
-| 125 | Familien ziehen zu — **gebaut mit 0.9.0**; jetzt fehlen ledige Männer                                      | —                          | teilweise   |
-| 126 | Zufriedenheit am Charakter — Grundlage für Amt, Wahl, Kündigen und Wegzug                                  | 122                        | Entwurf     |
-| 127 | Wegziehen: wer lange unzufrieden ist, verlässt die Stadt — Haus, Grund und Familie                         | 126                        | Entwurf     |
-| 129 | Wo lebt es sich besser? NPCs vergleichen Städte (Steuern, Schulen, Arbeit, Sicherheit); Händler            | 41, 126, 127               | Entwurf     |
+| #   | Punkt                                                                                                      | Baut auf                        | Art         |
+| --- | ---------------------------------------------------------------------------------------------------------- | ------------------------------- | ----------- |
+| 5   | Krankheiten: Ursachen, Verlauf, Heilung                                                                    | —                               | Entwurf     |
+| 6   | Kämpfe und Verletzungen                                                                                    | —                               | Entwurf     |
+| 7   | NPC-Gewichte für Mut, Ehrgeiz und Verträglichkeit                                                          | 6, 32                           | Entwurf     |
+| 12  | Weitere öffentliche Gebäude, ihr Ausbau und ihre Wirkung                                                   | laufend                         | Entwurf     |
+| 15  | Weltinhalte: Berufe, Waren und Rezepte                                                                     | laufend                         | Entwurf     |
+| 16  | Balancing im engeren Sinn                                                                                  | laufend                         | laufend     |
+| 20  | Verschleiß von Gegenständen — **entschieden: am Gebrauch, Ausrüstung einzeln**                             | 77                              | entschieden |
+| 23  | Räuber als Beruf: Bande, Überfälle, Einbrüche — **Überfälle brauchen einen Täter**                         | 6, 44, 47                       | Entwurf     |
+| 24  | NPC-Eltern und die Schule: wer sein Kind hinschickt                                                        | 45                              | Entwurf     |
+| 30  | Was NPCs noch nicht tun — **bis auf die Schule (24) alles gebaut**                                         | laufend                         | Entwurf     |
+| 31  | Die Karte als Sechseckraster — **Karte 0.12.0, Tragfähigkeit 0.13.0, neues Umland 0.14.0**; offen: Gründen | —                               | teilweise   |
+| 32  | Die Ämter — **Zuschnitt entschieden**: zwei Wahlen, drei Ernennungen                                       | —                               | entschieden |
+| 33  | Lohn: Aushang und Verhandlung — Entlassen gebaut mit 5.31, Frist und Abfindung offen                       | 90                              | Entwurf     |
+| 34  | Wer einen Handwerksbetrieb führen darf — **entschieden: Stufe 5, Stillstand beim Tod**                     | —                               | entschieden |
+| 35  | Der Bauherr als Beruf: bauen lassen statt selbst bauen                                                     | 118                             | Entwurf     |
+| 38  | Adoption: was sie kostet, wer zustimmt, wer abgegeben werden darf                                          | —                               | Entwurf     |
+| 39  | Religion, Kirche und Feste: Zuschlag, Verteilung, Wechsel, Kirchenstreit                                   | — (Stadtreligion: 49, 119)      | Entwurf     |
+| 41  | Reisen: was Anwesenheit verlangt, was eine Reise kostet, wer noch reist                                    | 31, 119                         | Entwurf     |
+| 43  | Geldverleih: Zins, Zahlungsunfähigkeit, Schulden im Erbfall                                                | 44, 118                         | Entwurf     |
+| 44  | Der Schuldturm: Haft als Zustand, Dauer, Auslösung, wer richtet                                            | 32                              | Entwurf     |
+| 45  | Die Lehre im eigenen Betrieb — **entschieden: ab zwölf, halbes Lerntempo**                                 | —                               | entschieden |
+| 46  | Zünfte: Mitgliedschaft, Meisterwürde, Preise, Zutritt, Kasse                                               | 34, 45                          | Entwurf     |
+| 47  | Ansehen und Ruf: woraus er entsteht, was er bewirkt, wie er abklingt                                       | —                               | Entwurf     |
+| 49  | Bürgerrecht und Stand: Dauer des Erwerbs, Wohnsitzwechsel, Verlust                                         | 41, 119                         | Entwurf     |
+| 50  | Zoll, Bannrechte, Bauordnung und das Bürgerrecht für Auswärtige als Gesetzesarten                          | 49, 120                         | Entwurf     |
+| 51  | Mitgift, Testament und Stiftung                                                                            | 38, 77                          | Entwurf     |
+| 61  | Wer ledig ist, baut nie etwas — Werben blockiert die Entfaltungsstufe                                      | —                               | Entwurf     |
+| 64  | Jedes Gebäude und jede Pachtfläche braucht eine eigene Seite                                               | —                               | Entwurf     |
+| 67  | Die NPC-Schleife ist zu teuer geworden — **halbiert mit 5.105, zurückgestellt**                            | —                               | Befund      |
+| 70  | Niemand lernt ein Handwerk, das es nicht gibt — **Mahlen eigenständig seit 5.96**                          | 115                             | teilweise   |
+| 73  | NPCs kaufen nur nach dem Preis, nicht nach dem Menschen                                                    | 90                              | Entwurf     |
+| 75  | Die Testläufe dauern zu lange — **Alltag 17 s, volle Suite gut zwei Minuten**                              | 67                              | teilweise   |
+| 77  | Was das Inventar noch nicht kann: Gewicht, Einzelstücke, Vererben                                          | —                               | Entwurf     |
+| 85  | Der Kornspeicher backt aus dem Nichts — **live noch da (0.5.105), Abriss in Etappe B**                     | live: Mühle, Bäckerei           | teilweise   |
+| 89  | Ein Betrieb je Handwerk, für immer — **für Nahrung behoben mit 5.95**                                      | 34                              | teilweise   |
+| 90  | Die NPC-Entscheidung hat kein Gedächtnis — **zuerst das Verkaufsgedächtnis**                               | —                               | entschieden |
+| 91  | Der Takt ist nicht atomar — **NPC-Ausnahmen behoben (5.73)**; Tick-Vermerk offen                           | —                               | teilweise   |
+| 92  | Der Verwalter arbeitet ohne Ende — **Lohngrenze gebaut mit 0.6.2**, Monokultur offen                       | —                               | teilweise   |
+| 98  | Renoviert wird fast nie — **Sparziel gebaut mit 0.11.4**; Ersetzbarkeit nach Brand offen                   | —                               | teilweise   |
+| 114 | Der Zuzug fragt nach Gebäuden, nicht nach Bedarf                                                           | 115                             | Befund      |
+| 115 | Wer nichts absetzt, sattelt nicht um — **5.98 und 5.99 gebaut, Schritt 4 offen**                           | 117                             | teilweise   |
+| 117 | Wer Grund hat, soll ihn nutzen — oder dafür zahlen                                                         | —                               | Entwurf     |
+| 118 | Verträge zwischen Charakteren — eine Form für Auftrag, Kredit und Lehrvertrag                              | —                               | Entwurf     |
+| 119 | Die zweite Stadt — alles Regionsblinde wird regionsfähig                                                   | 31                              | Entwurf     |
+| 120 | Fernhandel — Lieferungen mit Ankunft, Preisunterschiede zwischen Städten                                   | 41, 119                         | Entwurf     |
+| 121 | Weniger Geburten bei Saat 86 seit 0.5.111 — Zufall oder Mechanismus?                                       | —                               | Befund      |
+| 122 | Die Hungersnot von Grünau — **behoben mit 0.11.0**: 0 statt 18 Hungertote; offen: das Zehnt-Pendel         | —                               | Befund      |
+| 124 | Bauland entsteht zu langsam — **Mitarbeit gebaut mit 0.9.1**; die Kasse trägt es knapp                     | —                               | teilweise   |
+| 125 | Familien ziehen zu — **gebaut mit 0.9.0**; jetzt fehlen ledige Männer                                      | —                               | teilweise   |
+| 126 | Zufriedenheit am Charakter — Grundlage für Amt, Wahl, Kündigen und Wegzug                                  | 122                             | Entwurf     |
+| 127 | Wegziehen: wer lange unzufrieden ist, verlässt die Stadt — Haus, Grund und Familie                         | 126                             | Entwurf     |
+| 129 | Wo lebt es sich besser? NPCs vergleichen Städte (Steuern, Schulen, Arbeit, Sicherheit); Händler            | 41, 126, 127                    | Entwurf     |
+| 130 | Kindersterblichkeit und der Tod im Kindbett — heute stirbt vor 40 niemand                                  | —                               | Entwurf     |
+| 131 | Missernten und Teuerung — der Acker trägt jedes Jahr gleich                                                | —                               | Entwurf     |
+| 132 | Das Land ist nur ein Rohstofflager — Dörfer, Bauern, Grundherrschaft, Stadtluft                            | 31, 119                         | Entwurf     |
+| 133 | Der Stadtherr: Privilegien, Abgaben nach oben, der Rat und die Zünfte                                      | 32, 46, 50                      | Entwurf     |
+| 134 | Gesinde: Lehrlinge, Knechte und Mägde wohnen beim Meister                                                  | 45, 33                          | Entwurf     |
+| 135 | Die Meisterwitwe führt den Betrieb weiter                                                                  | 34, 45                          | Entwurf     |
+| 136 | Fehde, Krieg und die Stadtmauer                                                                            | 6 (Krieg zwischen Städten: 119) | Entwurf     |
+| 137 | Märkte und Messen: Wochenmarkt, Jahrmarkt, Stapelrecht                                                     | 39, 120                         | Entwurf     |
 
 ## Die Bauordnung
 
@@ -109,6 +117,14 @@ das sind.
 
 **Was für sich steht, aber groß ist:** 5 (Krankheiten, mit Brunnen und Bader), 39 (Religion,
 Kirche, Feste; nur die Stadtreligion braucht 49 und 119).
+
+**Näher am Mittelalter** (seit dem 18.12.2026): **130** (Kindersterblichkeit) und **131**
+(Missernten) sind Zahlen an Systemen, die stehen, und bringen am meisten Realismus pro
+Aufwand. Beide schärfen genau das, was das Spiel trägt: die Erbfolge und den Hunger. 135
+(Meisterwitwe) hängt am Handwerksstrang, 134 (Gesinde) an Lehre und Lohn. Der große Umbau
+ist **132** (Dörfer und Grundherrschaft) mit 133 (Stadtherr) und 137 (Märkte) im Gefolge.
+Er gehört hinter 119, weil Dörfer Siedlungen sind. 136 (Fehde und Krieg) kommt nach dem Kampf
+(6).
 
 **Laufend und nie fertig:** 15 (Weltinhalte), 16 (Balancing), 30 (was NPCs noch nicht tun —
 Bedingung jedes Schritts, kein eigener), 12 (öffentliche Gebäude wachsen mit), 67 und 75
@@ -1107,6 +1123,15 @@ Fälle = Einwohner × Tick. Dahinter stehen je Zeile nur ein bis sieben Köpfe.
 - **Der pleite Arbeitgeber hätte immer ein Pfand.** Ein Kredit über den Lohn verschiebt die
   Pleite aber nur, solange der Betrieb über Bedarf herstellt (353 Quader, die niemand kauft).
 
+**Aus dem Abgleich mit dem Mittelalter (18.12.2026):** Christen war das Zinsnehmen von der
+Kirche verboten. Geliehen wurde trotzdem, über Umwege: Rentenkauf (man kauft eine jährliche
+Zahlung aus einem Grundstück), Pfandleihe, Lombarden und jüdische Geldverleiher, denen der
+Zins erlaubt und andere Gewerbe oft verschlossen waren. Das macht den Höchstzins als
+Gesetzesart historisch zu einem **Zinsverbot**, das eine Konfession betrifft und die andere
+nicht. Ob das ins Spiel gehört, hängt an der Konfessionsfrage in Punkt 39. Der **Rentenkauf**
+wäre unabhängig davon reizvoll: ein Kredit, der mit Grund und Boden gesichert ist und keinen
+Schuldturm braucht.
+
 _Fertig, wenn:_ Jemand hat sich verschuldet, gebaut, und es hat sich gelohnt — oder eben nicht. (aus dem alten Phasenplan)
 
 ### 35. Der Bauherr als Beruf
@@ -1706,6 +1731,218 @@ zeigt.
 
 _Fertig, wenn:_ Zwei Städte führen unterschiedliche Politik, und man merkt es am Preis. (aus dem alten Phasenplan)
 
+## Näher am Mittelalter
+
+**Anlass, 18.12.2026:** ein Abgleich des Spiels mit dem, was eine spätmittelalterliche Stadt
+ausmachte. Was dabei herauskam, steht hier, soweit es ein eigener Punkt ist. Was an
+vorhandene Punkte anschließt, steht dort: Seuchen unter 5, die Kirche unter 39, das
+Zinsverbot unter 43, die fehlenden Waren unter 15.
+
+**Bewusst nicht neu verhandelt** werden die Abweichungen, die `KONZEPT.md` mit Absicht
+trifft: gleiche Rechte für alle Geschlechter, „es zählen Köpfe, nicht Münzen" (Wahlrecht für
+alle, Bürgerrecht nicht käuflich) und zwei gleichwertige Konfessionen. Sie sind
+Spielentscheidungen und keine Versehen. Sie stehen hier nur, damit klar ist, dass sie beim
+Abgleich aufgefallen sind.
+
+Der Maßstab ist derselbe wie überall: Realismus, wo er Spiel erzeugt. Härte, die aus der
+Welt folgt, ist gewollt (siehe auch Punkt 122).
+
+### 130. Kindersterblichkeit und der Tod im Kindbett
+
+**Der Befund:** `mortality.logic.ts` lässt vor 40 niemanden sterben, das mittlere Sterbealter
+liegt um 70. Historisch starb grob ein Viertel der Kinder im ersten Lebensjahr und fast die
+Hälfte vor dem fünfzehnten, und jede Geburt war für die Mutter ein Risiko. Wer erwachsen
+wurde, lebte dann allerdings oft lange: Die niedrige Lebenserwartung kam vor allem aus den
+Kinderjahren.
+
+**Warum es zählt:** Die Erbfolge ist die Kernmechanik des Spiels. Solange jedes Kind sicher
+erwachsen wird, reicht ein einziges, und „Tod ohne Erben" ist ein Unfall statt einer
+Gefahr. Mit Kindersterblichkeit sind viele Kinder eine Absicherung, ein später Erbe ist ein
+Wagnis, und eine Ehe, die lange kinderlos bleibt, ist ein echtes Problem.
+
+**Zu entscheiden:**
+
+- **Die Kurve:** eine zweite Komponente neben der Gompertz-Kurve, hoch im ersten Jahr und
+  bis etwa zehn abfallend. Sie soll das Alter ergänzen, nicht ersetzen, wie es die Datei
+  für Krankheit und Hunger ohnehin vorsieht.
+- **Woran sie hängt:** Hunger der Eltern, Armut, später Krankheit (Punkt 5) und Bader. Eine
+  reine Würfelzahl ist der erste Schritt, eine, die auf die Lage des Hauses reagiert, der
+  bessere.
+- **Das Kindbett:** ein Sterberisiko bei der Geburt, das mit der Zahl der Geburten und dem
+  Alter der Mutter steigt. Danach Witwerschaft und Wiederheirat, die das Spiel schon kann.
+- **Die Geburtenrate muss mitziehen.** Ohne Ausgleich schrumpft die Stadt. Das berührt
+  Punkt 121 (weniger Geburten bei Saat 86) und das „Kinder nur, wo Platz ist" aus dem
+  Konzept. Vorher messen, wie viele Geburten eine Stadt heute je Paar hat.
+- **Der Spieler:** Der Tod eines Kindes ist für einen Spieler härter als jede Missernte.
+  Das ist gewollt, braucht aber eine Darstellung in der Chronik, die es nicht beiläufig
+  wirken lässt.
+
+_Fertig, wenn:_ Im Messlauf erreicht etwa die Hälfte der Geborenen das Erwachsenenalter, und
+die Bevölkerung hält sich trotzdem.
+
+### 131. Missernten und Teuerung
+
+**Der Befund:** Die Hungersnot von Grünau (Punkt 122) kam aus der Stadtkasse, nicht vom
+Wetter. Der Acker liefert jedes Jahr gleich viel. Historisch war die Missernte die
+häufigste Ursache von Hunger: ein nasser Sommer, Hagel, Mäuse, und im Jahr darauf kostete
+das Korn das Dreifache. Teuerungsjahre trafen die Armen zuerst, und sie trafen sie vor dem
+Tod über den Preis.
+
+**Die Idee:** Der Ertrag des Ackers schwankt von Jahr zu Jahr, gelegentlich stark und
+gelegentlich über zwei Jahre hintereinander. Der Rest folgt aus dem, was es gibt: weniger
+Getreide, höhere Preise, Armenspeisung und Stadtkasse unter Druck.
+
+**Zu entscheiden:**
+
+- **Wie oft, wie hart?** Eine leichte Schwankung jedes Jahr, eine schwere Missernte alle
+  zehn bis fünfzehn Jahre wäre die historische Größenordnung.
+- **Gilt sie für alle Felder einer Gegend zugleich?** Historisch ja, und genau das machte
+  sie gefährlich. Mit mehreren Städten (Punkt 119) gibt es dann Fernhandel als Antwort
+  (Punkt 120).
+- **Vorrat als Antwort.** Reiche Städte legten Kornspeicher an, um Teuerung abzufangen. Das
+  steht quer zum Ziel, den heutigen Kornspeicher loszuwerden (Punkt 85), und ist doch etwas
+  anderes: Der heutige backt aus dem Nichts, ein städtischer Vorrat kauft in guten Jahren
+  und gibt in schlechten ab. Das wäre eine Amtshandlung mit Geld und Risiko.
+- **Dreifelderwirtschaft und Brache.** Ein Feld, das jedes Jahr voll trägt, ist der
+  freundlichere Fall. Eine Brache im dritten Jahr wäre realistischer, kostet aber Ertrag,
+  der heute eingeplant ist. Eher ein späterer Schritt.
+
+_Fertig, wenn:_ Eine Missernte im Messlauf ist am Brotpreis zu sehen und führt ohne
+Gegenmaßnahme zu Not, mit Gegenmaßnahme nicht.
+
+### 132. Das Land ist nur ein Rohstofflager
+
+**Der Befund:** Umland-Kacheln liefern Holz, Stein, Erz, Getreide, Wolle und Kräuter, aber
+dort lebt niemand. Bewirtschaftet werden sie von Städtern als Pacht. Historisch lebten 80 bis
+90 Prozent der Menschen auf dem Land, in Dörfern, und die Stadt war die Ausnahme. Sie lebte
+vom Umland: von dem, was die Bauern auf den Markt brachten, und von den Leuten, die vom Dorf
+in die Stadt zogen.
+
+**Die Idee:** Dörfer als eigene Siedlungen auf der Karte, kleiner als eine Stadt, ohne Zünfte
+und Rat, mit Bauern als Bewohnern. Sie bauen an, essen selbst, was sie brauchen, und bringen
+den Überschuss in die Stadt. Wer dort wohnt, gehört einem **Grundherrn**: einem Adligen,
+einem Kloster oder einem reichen Bürger. Er schuldet ihm Abgaben in Naturalien und Arbeit
+(Fron), und je nach Stand darf er nicht einfach wegziehen.
+
+**Warum das mehr ist als Kulisse:**
+
+- **Zuzug bekommt eine Herkunft.** Heute kommen Fremde aus dem Nichts (Punkt 125). Mit
+  Dörfern kommt der zweite oder dritte Bauernsohn, der nichts erbt, und das ist der
+  historische Normalfall.
+- **„Stadtluft macht frei."** Wer Jahr und Tag in der Stadt lebte, ohne dass sein Herr ihn
+  zurückforderte, war frei. Das ist eine fertige Regel für das Bürgerrecht (Punkt 49), die
+  zur Festlegung „durch Bleiben, nicht durch Zahlen" passt.
+- **Grundbesitz bekommt eine zweite Bedeutung.** Ein reich gewordener Bürger kauft ein Dorf
+  und wird Grundherr. Das war der historische Weg nach oben und wäre ein Ziel für die
+  Entfaltungsstufe jenseits der Werkstatt.
+- **Der Markt bekommt Anbieter von außen.** Bauern, die verkaufen, und Städter, die ihnen
+  Werkzeug, Salz und Tuch verkaufen. Das ist die Stadt-Land-Wirtschaft, die heute fehlt.
+
+**Zu entscheiden:**
+
+- Ob Dörfer volle Regionen sind (dann hängt alles an Punkt 119) oder eine leichtere Form
+  mit pauschal gerechneter Bevölkerung. Das Zweite wäre billiger, verträgt sich aber
+  schlecht mit „NPCs tun alles, was Spieler tun".
+- Ob Spieler als Bauern beginnen können. Historisch ja, spielerisch ein ganz anderes
+  Spiel.
+- Wie viel Leibeigenschaft. Von freien Pachtbauern bis zur Schollenbindung ist alles
+  belegt. Die Spanne ist eine Setzung mit Wirkung auf Wanderung und Ruf.
+- Was aus den heutigen Pachtflächen wird: Bleiben sie neben den Dörfern bestehen, oder
+  werden sie zu Dorfland?
+
+**Baut auf:** 31 (Karte), 119 (mehrere Siedlungen). Mit 49 zusammen ergibt es die
+Stadtluft.
+
+### 133. Der Stadtherr: Privilegien, Abgaben, Rat
+
+**Der Befund:** Die Stadt ist eine kleine souveräne Republik. Über ihr steht niemand. Real
+hatte jede Stadt einen **Stadtherrn**: einen Landesfürsten, einen Bischof oder bei
+Reichsstädten den Kaiser. Von ihm kamen die Privilegien, auf denen die Stadt stand (Markt-,
+Münz-, Zoll- und Befestigungsrecht), und an ihn gingen Abgaben. Die Geschichte vieler Städte
+ist die Geschichte, wie sie ihm Recht um Recht abkauften oder abtrotzten.
+
+**Was daraus Spiel wird:**
+
+- **Privilegien als Freischaltungen.** Ein Zoll (Punkt 50) oder eine Stadtmauer ist nicht
+  einfach da, sondern ein Recht, das die Stadt erst erwerben muss, gegen Geld aus der
+  Stadtkasse oder als Gegenleistung. Das gibt der Kasse einen Zweck jenseits des Bauens.
+- **Eine Abgabe nach oben.** Ein fester jährlicher Betrag, den die Stadt schuldet. Bleibt er
+  aus, droht Entzug eines Privilegs. Das ist eine Last, die nicht aus der Stadt selbst kommt
+  und gegen die sich die Bürger einig sind.
+- **Der Rat.** Historisch regierte kein gewählter Bürgermeister allein, sondern ein Rat aus
+  Patriziern, der sich oft selbst ergänzte. Im 14. und 15. Jahrhundert kämpften die Zünfte
+  um Sitze darin, teils blutig. Mit Zünften (Punkt 46) und Ämtern (Punkt 32) ist das der
+  natürliche nächste Konflikt: Wie viele Ratssitze stehen den Zünften zu?
+
+**Zu entscheiden:** ob der Stadtherr eine Figur ist (ein NPC-Haus, mit dem man verhandelt und
+in das man einheiraten kann) oder eine Regel ohne Gesicht. Die Figur ist reicher, braucht
+aber einen Adel, den es noch nicht gibt. Und wie sich ein Rat mit „Köpfe statt Münzen"
+verträgt: Ein gewählter Rat, auf den die Zünfte Anspruch erheben, wäre der Kompromiss.
+
+**Baut auf:** 32 (Ämter), 46 (Zünfte) für den Rat; 50 für die Privilegien.
+
+### 134. Gesinde: der Haushalt als Betrieb
+
+**Der Befund:** Eine Anstellung ist heute ein Vertrag zwischen zwei Haushalten. Historisch
+wohnten Lehrlinge, Gesellen, Knechte und Mägde **im Haus des Meisters**, aßen an seinem
+Tisch und standen unter seiner Hausgewalt. Lohn war zum guten Teil Kost und Logis. Der
+Haushalt war eine Wirtschaftseinheit und nicht bloß eine Familie.
+
+**Was daraus folgt:** Ein junger Mensch ohne Erbe hätte einen Weg unter ein Dach, ohne ein
+Haus zu brauchen. Das trifft den Wohnraummangel und die Obdachlosen-Unterkunft. Der Meister
+bezahlt weniger Geld, dafür Brot und Platz. Und Heiraten wird zum Schritt aus dem Gesinde
+heraus, was historisch der Grund für das späte Heiratsalter war.
+
+**Zu entscheiden:** ob Gesinde zum Haus gehört (Dynastie) oder nur unter seinem Dach wohnt,
+wie Kost verrechnet wird und ob ein Haus dafür Platz braucht.
+
+**Baut auf:** 45 (Lehre im Betrieb), 33 (Lohn).
+
+### 135. Die Meisterwitwe
+
+**Historisch:** Starb ein Meister, durfte seine Witwe die Werkstatt meist weiterführen, oft
+für eine Frist oder bis zur Wiederheirat, mit einem Gesellen als fachlicher Kraft. Wer sie
+heiratete, bekam die Werkstatt dazu. Das war einer der häufigsten Wege für einen Gesellen,
+Meister zu werden.
+
+**Für das Spiel:** Punkt 34 hat den Stillstand beim Tod entschieden, und Punkt 89 beklagt,
+dass ein Betrieb nie den Besitzer wechselt. Ein Witwenrecht beantwortet beides: Der Betrieb
+läuft unter der Witwe weiter, solange ein Geselle da ist, und die Ehe mit ihr ist ein Weg zur
+eigenen Werkstatt. Weil Rechte im Spiel nicht am Geschlecht hängen, gilt es für Witwer
+genauso.
+
+**Baut auf:** 34, 45.
+
+### 136. Fehde, Krieg und die Stadtmauer
+
+**Der Befund:** An Unglücken gibt es Brand und Überfall (`hazard.logic.ts`). Was fehlt, ist
+Gewalt von außen in größerem Maß. Die Fehde zwischen Häusern ist im Konzept angelegt
+(Hausbeziehungen), aber ohne Folgen. Die Stadtmauer steht als öffentliches Gebäude in der
+Liste, hat aber nichts abzuwehren.
+
+**Die Idee:** Fehden, die etwas kosten (Überfälle auf Besitz des anderen Hauses, Schaden am
+Ruf), und selten ein Krieg oder eine Belagerung als großes Unglück: Plünderung des Umlands,
+Teuerung in der Stadt, Wachdienst der Bürger. Die Mauer und eine Stadtwache sind dann die
+Antwort, und ihr Unterhalt eine Frage für die Stadtkasse.
+
+**Zu entscheiden:** ob Krieg von außen kommt (ein Ereignis) oder zwischen Städten entsteht
+(Punkt 119, dann bräuchte es Gründe und Entscheidungen). Das Erste ist der kleine Schritt.
+
+**Baut auf:** 6 (Kampf), für Krieg zwischen Städten 119.
+
+### 137. Märkte und Messen
+
+**Historisch:** Gehandelt wurde nicht jeden Tag gleich. Es gab Wochenmärkte, an denen die
+Bauern kamen, Jahrmärkte und Messen mit Fernhändlern, das Stapelrecht (durchreisende
+Händler mussten ihre Ware einige Tage anbieten) und die Bannmeile, in der kein Handwerk
+außerhalb der Stadt ausgeübt werden durfte.
+
+**Für das Spiel:** Der Markttag steht schon in Punkt 39 als Fest. Mit Dörfern (Punkt 132)
+bekommt er Anbieter, mit Fernhandel (Punkt 120) bekommt die Messe Händler. Stapelrecht und
+Bannmeile sind Gesetzesarten und gehören zu Punkt 50.
+
+**Baut auf:** 39, 120; mit 132 erst richtig lebendig.
+
 ## Groß und für sich
 
 ### 5. Krankheiten
@@ -1714,6 +1951,13 @@ Beides soll es geben — Krankheit als Folge von Not, Seuche oder Alter. Zu entw
 Ansteckung, Verlauf, Heilung (Kräuter als Ware? Ein Bader als Beruf?), Auswirkung auf
 Aktionspunkte und Sterberisiko. Berührt die Ereignisse aus 4.8 (Seuchenzug) und den
 Brunnen als öffentliches Gebäude.
+
+**Aus dem Abgleich mit dem Mittelalter (18.12.2026):** Seuchen waren nicht nur Statistik.
+Die Pest von 1348 hat ganze Städte zu einem Drittel bis zur Hälfte geleert, und danach waren
+Arbeitskräfte knapp, Löhne hoch und Land billig. Eine Seuche sollte deshalb so selten und so
+schwer sein, dass sie die Wirtschaft umbaut: freie Häuser, verwaiste Betriebe, Erbfälle in
+Serie. Ruhr und Fleckfieber nach Missernten (Punkt 131) wären die häufigere, kleinere
+Form. Säuglinge und Kinder trifft Krankheit zuerst (Punkt 130).
 
 ### 39. Religion, Kirche und Feste
 
@@ -1773,6 +2017,30 @@ Zu entscheiden bleibt:
   Jahr, der zu den Jahreszeiten passt, und je Konfession mindestens eines — sonst ist die
   Gleichwertigkeit nur behauptet.
 
+**Aus dem Abgleich mit dem Mittelalter (18.12.2026)** — an drei Stellen weicht die Richtung
+deutlich von der Geschichte ab. Das ist kein Urteil über sie, aber es sollte entschieden
+sein und nicht nur passiert:
+
+- **Die Kirche als Privatbetrieb** ist das Unhistorischste im Konzept. Die mittelalterliche
+  Kirche war eine Institution mit eigenem Grundbesitz, Pfründen und eigener
+  Gerichtsbarkeit, oft der größte Grundherr der Gegend (siehe Punkt 132). Klöster waren
+  zugleich Wirtschaftsbetriebe, Schulen und Spitäler. Ein Mittelweg: Die Kirche bleibt ein
+  Betrieb, besitzt aber Land und lebt zu einem Teil von dessen Erträgen.
+- **Der Zehnt ging an die Kirche**, nicht an die Stadt. Im Spiel ist er heute eine Steuer
+  der Stadtkasse (`TITHE` in `law.logic.ts`). Wird er der Kirche zugeschlagen, hat sie
+  ein Einkommen, das nicht an Taufen hängt, und der Rat verliert einen Hebel, den er mit
+  dem Zehnt-Pendel aus Punkt 122 ohnehin schlecht bedient.
+- **Armenfürsorge, Spital und Schule** lagen fast ganz bei Kirche und frommen Stiftungen.
+  Bei uns macht das der Bürgermeister (Almosen, Schulgeld). Beides kann nebeneinander
+  stehen. Die Stiftung (Punkt 51) wäre der Weg, auf dem ein Bürger ein Spital errichtet.
+- **Katholiken und Protestanten** gibt es erst ab 1517, also in der Frühen Neuzeit. Fürs
+  Mittelalter wären Christen und **jüdische Gemeinden** die historische Paarung, mit allem,
+  was daran hing: das Zinsverbot und der Geldverleih (Punkt 43), Schutzgeld an den
+  Stadtherrn (Punkt 133), Ausgrenzung und Pogrome. Das ist schwerer Stoff, und die
+  Gleichwertigkeit der Konfessionen aus `KONZEPT.md` vertrüge sich damit nur, wenn die
+  Mehrheit die Ungleichheit über Gesetze herstellt und nicht die Regeln. Das kann die
+  Stadtreligion bereits.
+
 Der Prüfstein bleibt derselbe wie bei Waren und Bauten: **Wo wirkt es?** Eine Kirche ohne
 Wirkung ist ein teures Haus mit einem Turm.
 
@@ -1825,6 +2093,31 @@ es Waren und Berufe sind:
 - **Maß, Gewicht und Münze.** Wer betrügt, verkauft zu wenig für zu viel. Das wäre eine
   Handlung mit Risiko, die den Ruf kostet (Punkt 47), und eine Amtsaufgabe für den
   Kämmerer: eichen und prüfen. Reizvoll, aber erst sinnvoll, wenn Ruf und Ämter stehen.
+
+**Aus dem zweiten Abgleich (18.12.2026)** — die Kost ist zu einseitig, und es fehlen die
+Gewerbe, die jede Stadt hatte:
+
+- **Bier** ist nicht nur Genuss, sondern war Grundnahrungsmittel, sauberer als das Wasser.
+  Brauer und Taverne stehen oben schon als Nächstes.
+- **Vieh: Fleisch, Milch, Käse, Schmalz.** Nur von Brot lebte niemand, auch wenn Getreide
+  den Löwenanteil stellte. Weide wäre die erste Nutzung für Grasland, die nicht Acker ist,
+  und der Metzger ein Handwerk mit eigener Zunft.
+- **Hülsenfrüchte und Gemüse** aus den Gärten der Stadt, die billigste Nahrung der Armen.
+- **Salz** zum Haltbarmachen. Ohne Salz kein Vorrat an Fleisch und Fisch. Es war die
+  klassische Fernhandelsware (Punkt 120) und macht eine Stadt von anderen abhängig.
+- **Leder und Gerber.** Aus dem Vieh, für Schuhe, Gürtel, Sättel. Der Gerber stank und
+  wohnte am Rand, und mit dem Abdecker gehört er zu den verachteten Gewerben aus
+  `KONZEPT.md`, Abschnitt 15.
+- **Leinen aus Flachs** neben der Wolle, für Hemden und Bettzeug.
+- **Talg und Kerzen**, ein Nebenprodukt des Metzgers. Licht im Winter, Wachskerzen für die
+  Kirche.
+- **Töpferware**, das billigste Alltagsgerät.
+- **Duftwasser und Stärkungstrank** sind eher Fantasy-Apotheke. Historische Gegenstücke
+  wären Rosenwasser und Theriak. Die Wirkung kann bleiben, nur der Name würde passen.
+
+Alles davon unterliegt demselben Prüfstein wie unten: Jede Ware braucht eine Wirkung. Für
+die Nahrung ist das leicht zu haben, wenn Abwechslung etwas zählt, etwa für die
+Zufriedenheit (Punkt 126) oder gegen Krankheit (Punkt 5).
 
 Offen bleiben die Erzeugnisse, deren Wirkung an fehlenden Systemen hängt: Heiltrank und
 Winterkleidung warten auf Krankheit (Punkt 5), Waffen, Rüstung und Gift auf den Kampf
