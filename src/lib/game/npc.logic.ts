@@ -244,6 +244,13 @@ export interface NpcState {
 	 */
 	upgradeMaterialMissing: boolean;
 	upgradeMaterialPrice: number | null;
+	/**
+	 * **Was das ganze noch fehlende Ausbaumaterial kostet** (0.14.2) — nicht nur das nächste
+	 * Stück. Wer nach dem Stückpreis entschied, kaufte Bretter zu sechs und kam an Quader und
+	 * Eisen nie heran: In Grünau lagen im Dezember 2026 so 143 Bretter in Kammern fest, während
+	 * daneben niemand ein Haus bauen konnte.
+	 */
+	upgradeMaterialCost: number | null;
 	/** Hat sein Betrieb eine freie Stelle, für die noch kein Lohn aushängt? */
 	canOfferJob: boolean;
 
@@ -345,7 +352,7 @@ export function savingsGoal(state: NpcState): SavingsGoal | null {
 		// für Münzen, die er nie ausgibt — derselbe Fehler wie beim Bauen (5.76).
 		if (state.homeUpgradePrice !== null) {
 			return state.upgradeMaterialMissing
-				? ziel('Material für den Hausausbau', state.upgradeMaterialPrice)
+				? ziel('Material für den Hausausbau', ausbauKosten(state))
 				: null;
 		}
 	}
@@ -394,7 +401,7 @@ export function savingsGoal(state: NpcState): SavingsGoal | null {
 	if (state.ownsWorkshop && state.canCraft && isEnterprising(state.personality)) {
 		if (state.workshopUpgradePrice !== null) {
 			return state.upgradeMaterialMissing
-				? ziel('Material für den Werkstattausbau', state.upgradeMaterialPrice)
+				? ziel('Material für den Werkstattausbau', ausbauKosten(state))
 				: null;
 		}
 	}
@@ -1046,7 +1053,7 @@ function entfaltung(state: NpcState): NpcAction | undefined {
 			if (state.upgradeMaterialMissing) {
 				if (
 					state.upgradeMaterialPrice !== null &&
-					uebrigFuerAusbau >= state.upgradeMaterialPrice &&
+					uebrigFuerAusbau >= (ausbauKosten(state) ?? 0) &&
 					kammerFrei(state)
 				) {
 					return 'BUY_UPGRADE_MATERIAL';
@@ -1163,6 +1170,12 @@ function entfaltung(state: NpcState): NpcAction | undefined {
  * Passt noch etwas in seine Kammer? Ohne Platz kein Kauf (0.9.2) — Material, Gewand, Trank
  * und Zutaten gehen alle ins Inventar, und jeder dieser Käufe scheiterte sonst Tick für Tick.
  */
+/** Was der Ausbau noch kostet — im Ganzen, ersatzweise das nächste Stück. */
+function ausbauKosten(state: NpcState): number | null {
+	if (state.upgradeMaterialPrice === null) return null;
+	return Math.max(state.upgradeMaterialPrice, state.upgradeMaterialCost ?? 0);
+}
+
 function kammerFrei(state: NpcState): boolean {
 	return roomForGoods(state) > 0;
 }
@@ -1290,7 +1303,7 @@ function eigenesDach(state: NpcState): NpcAction | undefined {
 			if (state.upgradeMaterialMissing) {
 				if (
 					state.upgradeMaterialPrice !== null &&
-					uebrig >= state.upgradeMaterialPrice &&
+					uebrig >= (ausbauKosten(state) ?? 0) &&
 					kammerFrei(state)
 				) {
 					return 'BUY_UPGRADE_MATERIAL';

@@ -25,6 +25,7 @@ import * as npcService from '$lib/server/service/npcService';
 const BAECKEREI = 5;
 const ZIMMEREI = 9;
 const ALCHEMISTENKUECHE = 12;
+const STEINMETZHUETTE = 10;
 
 let stadtId: string;
 let tick: number;
@@ -184,5 +185,61 @@ describe('Wer Hunger hat und eine volle Kammer', () => {
 		const id = await hungrigMit(-12, 'FLOUR');
 		await betrieb(id, BAECKEREI, 'a-baeckerei');
 		expect(await handeln(id, 3)).toEqual(['SELL', 'BUY_FOOD', 'EAT']);
+	});
+});
+
+describe('Ausbaumaterial (0.14.2)', () => {
+	async function meister(geld: number): Promise<string> {
+		const id = await unternehmer();
+		// Ehrgeizig und fleißig — sonst denkt er an keinen Ausbau.
+		await Character.update({ money: geld, ambition: 80, diligence: 80 }, { where: { id } });
+		return id;
+	}
+
+	it('gibt angespartes Material her, wenn er den Rest nicht bezahlen kann', async () => {
+		// Sigward: sechzehn Bretter für die Bäckerei, Quader und Eisen außer Reichweite.
+		const id = await meister(60);
+		await betrieb(id, BAECKEREI, 'a-baeckerei');
+		await Inventory.create({ CharacterId: id, itemId: 'PLANK', quantity: 16 });
+		await Inventory.create({ CharacterId: id, itemId: 'FLOUR', quantity: 4 });
+		await amMarkt('BLOCK', 50, 8);
+		await amMarkt('IRON', 50, 9);
+
+		const getan = await handeln(id, 3);
+
+		expect(getan).not.toContain('BUY_UPGRADE_MATERIAL');
+		const schild = await ShopOffer.findOne({ where: { SellerCharacterId: id, itemId: 'PLANK' } });
+		expect(schild?.dataValues.BuildingId).toBe(marktId);
+	});
+
+	it('nimmt für den Ausbau die eigene Ware vom Markt, statt sie vergeblich zu suchen', async () => {
+		// Hedwig: Die Quader für ihre Steinmetzhütte lagen alle an ihrem eigenen Stand.
+		const id = await meister(400);
+		await betrieb(id, STEINMETZHUETTE, 'a-steinmetz');
+		// Ein eigenes Großhaus, damit die Kammer die Frage nicht vorwegnimmt.
+		const haus = await betrieb(id, 1, 'b-haus');
+		await Building.update({ level: 3, offeredWage: null }, { where: { id: haus } });
+		await Character.update({ HomeBuildingId: haus }, { where: { id } });
+		await Inventory.create({ CharacterId: id, itemId: 'PLANK', quantity: 15 });
+		await Inventory.create({ CharacterId: id, itemId: 'STONE', quantity: 4 });
+		await ShopOffer.create({
+			id: randomUUID(),
+			BuildingId: marktId,
+			SellerCharacterId: id,
+			itemId: 'BLOCK',
+			quantity: 40,
+			pricePerUnit: 8
+		});
+		await amMarkt('IRON', 50, 9);
+
+		const getan = await handeln(id, 4);
+
+		// Vom Markt geholt; was sie über die acht Quader hinaus hat, steht danach in ihrem Laden.
+		expect(
+			await ShopOffer.findOne({
+				where: { SellerCharacterId: id, itemId: 'BLOCK', BuildingId: marktId }
+			})
+		).toBe(null);
+		expect(getan).toContain('UPGRADE_WORKSHOP');
 	});
 });

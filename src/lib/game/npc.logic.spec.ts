@@ -61,6 +61,7 @@ function zufrieden(werte: Partial<NpcState> = {}): NpcState {
 		ownConstruction: false,
 		upgradeMaterialMissing: false,
 		upgradeMaterialPrice: null,
+		upgradeMaterialCost: null,
 		canCraft: false,
 		inputPrice: null,
 		craftBeforeHarvest: false,
@@ -913,6 +914,20 @@ describe('Was ein NPC tut', () => {
 					meister({ money: 50, upgradeMaterialMissing: true, upgradeMaterialPrice: 30 })
 				)
 			).toBe(30);
+		});
+
+		it('kauft kein Stück, solange er den ganzen Ausbau nicht bezahlen kann (0.14.2)', () => {
+			// Sigward aus Grünau: Bretter zu sechs gingen immer, Quader und Eisen nie — und so lagen
+			// sechzehn Bretter auf unabsehbare Zeit in seiner Kammer.
+			const teuer = { money: 120, upgradeMaterialMissing: true, upgradeMaterialPrice: 6 };
+			expect(decideNpcAction(meister({ ...teuer, upgradeMaterialCost: 200 }))).not.toBe(
+				'BUY_UPGRADE_MATERIAL'
+			);
+			expect(decideNpcAction(meister({ ...teuer, upgradeMaterialCost: 60 }))).toBe(
+				'BUY_UPGRADE_MATERIAL'
+			);
+			// Und gespart wird auf den ganzen Rest.
+			expect(savingsTarget(meister({ ...teuer, upgradeMaterialCost: 200 }))).toBe(200);
 		});
 
 		it('geht dafür aber nicht zum Tagelohn', () => {

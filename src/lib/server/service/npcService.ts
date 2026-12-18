@@ -18,6 +18,7 @@ import type { Building as Haus } from '$lib/model/building';
 import { Character } from '$lib/db/model/character';
 import { Inventory } from '$lib/db/model/inventory';
 import { Plot } from '$lib/db/model/plot';
+import { ShopOffer } from '$lib/db/model/shop';
 import {
 	decideCaretakerAction,
 	decideNpcActionWithStage,
@@ -34,6 +35,7 @@ import {
 	type NpcState,
 	REPAIR_BELOW,
 	BREAD_RESERVE,
+	isEnterprising,
 	roomForGoods
 } from '$lib/game/npc.logic';
 import { getItemTemplate } from '$lib/model/itemTemplate';
@@ -761,6 +763,9 @@ async function handelnd(
 			// Stück kaufte, stünde vier Ticks lang auf einem leeren Bauplatz.
 			const angebot = lage.missingMaterialOffer;
 			if (!angebot) return buch('BUY_MATERIAL', undefined);
+			if (angebot.sellerId === npcId) {
+				return buch('BUY_MATERIAL', await tradeService.withdrawOffer(npcId, angebot.id));
+			}
 
 			const bezahlbar: number = Math.floor(lage.money / angebot.pricePerUnit);
 			const wieviel: number = Math.min(
@@ -779,6 +784,9 @@ async function handelnd(
 		case 'BUY_WORKSHOP_MATERIAL': {
 			const angebot = lage.workshopMaterialOffer;
 			if (!angebot) return buch('BUY_WORKSHOP_MATERIAL', undefined);
+			if (angebot.sellerId === npcId) {
+				return buch('BUY_WORKSHOP_MATERIAL', await tradeService.withdrawOffer(npcId, angebot.id));
+			}
 
 			const bezahlbar: number = Math.floor(lage.money / angebot.pricePerUnit);
 			const wieviel: number = Math.min(
@@ -798,6 +806,9 @@ async function handelnd(
 		case 'BUY_UPGRADE_MATERIAL': {
 			const angebot = lage.upgradeMaterialOffer;
 			if (!angebot) return buch('BUY_UPGRADE_MATERIAL', undefined);
+			if (angebot.sellerId === npcId) {
+				return buch('BUY_UPGRADE_MATERIAL', await tradeService.withdrawOffer(npcId, angebot.id));
+			}
 
 			const bezahlbar: number = Math.floor(lage.money / angebot.pricePerUnit);
 			const wieviel: number = Math.min(
@@ -928,11 +939,11 @@ async function lageAufnehmen(
 			ballot?: Awaited<ReturnType<typeof electionService.getBallot>>;
 			repairId?: string;
 			ownHomeId?: string;
-			missingMaterialOffer?: { id: string; quantity: number; pricePerUnit: number };
+			missingMaterialOffer?: Bezugsquelle;
 			missingMaterialCount: number;
-			workshopMaterialOffer?: { id: string; quantity: number; pricePerUnit: number };
+			workshopMaterialOffer?: Bezugsquelle;
 			workshopMaterialCount: number;
-			upgradeMaterialOffer?: { id: string; quantity: number; pricePerUnit: number };
+			upgradeMaterialOffer?: Bezugsquelle;
 			upgradeMaterialCount: number;
 			missingInputOffer?: { id: string; quantity: number; pricePerUnit: number };
 			missingInputCount: number;
@@ -973,7 +984,7 @@ async function lageAufnehmen(
 
 	// Was er besitzt und was der Markt hergibt, ebenso einmal je Aufnahme (Punkt 67).
 	const nachschlag: Nachschlag = nachschlagFuer(npcId, werte.RegionId, haeuserDerStadt, tick);
-	const { besitz, billigstes } = nachschlag;
+	const { besitz, billigstes, baustoff } = nachschlag;
 
 	const vorrat = await needService.getStock(npcId);
 	// **Wie viel noch in seine Kammer passt** (0.9.2): Material wird ins Inventar gekauft.
@@ -1050,11 +1061,6 @@ async function lageAufnehmen(
 	const freieFlaechen = flaechen.filter((flaeche) => !flaeche.leased && flaeche.resourceType);
 	const freieFlaeche =
 		freieFlaechen.find((flaeche) => gebraucht.includes(flaeche.resourceType!)) ?? freieFlaechen[0];
-	// Wer mehrere Betriebe hat, verkauft nur aus dem Lager: In seiner Kammer kann Material für
-	// einen anderen liegen — die Bretter für den Ausbau der Bäckerei etwa (0.14.1).
-	const zuVerkaufen = werkstatt
-		? await unverkauftes(werkstatt, werkstaetten.length > 1 ? [] : vorrat)
-		: undefined;
 	const werkstattLuecke = werkstatt
 		? undefined
 		: await fehlendeWerkstatt(haeuserDerStadt, npcId, werte.RegionId, nachschlag);
@@ -1116,7 +1122,7 @@ async function lageAufnehmen(
 			? materialFor(levelOf(werkstattVorlage, 1).price, werkstattVorlage.type)
 			: [];
 	const fehltMaterial = await fehlendesMaterial(besitz, materialBedarf);
-	const material = fehltMaterial ? await billigstes(fehltMaterial.itemId) : undefined;
+	const material = fehltMaterial ? await baustoff(fehltMaterial.itemId) : undefined;
 	// Dasselbe für die Werkstatt (5.62). **Eine eigene Abfrage und keine geteilte**: Das
 	// Wohnhaus braucht Bretter, die Werkstatt Quader und Eisen dazu — wer beides über
 	// dieselbe Angabe führt, spart auf die eine Ware und kauft die andere.
@@ -1143,12 +1149,24 @@ async function lageAufnehmen(
 		ausbauVorlage && auszubauen ? upgradeMaterial(ausbauVorlage, auszubauen.level) : [];
 	const fehltAusbauMaterial = await fehlendesMaterial(besitz, ausbauMaterial);
 	const ausbauBaustoff = fehltAusbauMaterial
-		? await billigstes(fehltAusbauMaterial.itemId)
+		? await baustoff(fehltAusbauMaterial.itemId)
 		: undefined;
+	const ausbauKosten: number | null = fehltAusbauMaterial
+		? await restkosten(besitz, baustoff, ausbauMaterial)
+		: null;
+	// **Gebunden wird nur, was sich zu Ende bringen lässt** (0.14.2). Wer den Rest nicht
+	// bezahlen kann, behält das schon Gekaufte nicht länger: Es geht an den Markt, wo es einer
+	// verbaut. Spart er später genug, kauft er alles auf einmal und baut im nächsten Tick aus.
+	// Und nur, wenn er ihn überhaupt vorhat: Die Werkstatt baut nur aus, wer unternehmend ist.
+	const ausbauVorgehabt: boolean =
+		auszubauen !== undefined && (hausWaechst || isEnterprising(werte));
+	const ausbauGesichert: boolean =
+		ausbauVorgehabt &&
+		(ausbauKosten === null || werte.money - desiredReserve(werte, brot.basePrice) >= ausbauKosten);
 
 	const fehltWerkstattMaterial = await fehlendesMaterial(besitz, werkstattMaterial);
 	const werkstattBaustoff = fehltWerkstattMaterial
-		? await billigstes(fehltWerkstattMaterial.itemId)
+		? await baustoff(fehltWerkstattMaterial.itemId)
 		: undefined;
 	// **Im Rohbau wird niemand eingestellt** (0.8.4) — `offerJob` lehnt mit
 	// `UNDER_CONSTRUCTION` ab, und bis dahin versuchte der Bauherr es jeden Tick aufs Neue.
@@ -1190,12 +1208,22 @@ async function lageAufnehmen(
 	// verkaufte ein NPC die Bretter, die er im Tick davor für den Ausbau gekauft hatte, auf
 	// dem Markt wieder — und kaufte sie danach von vorn. Im Messlauf vom 10.12. kaufte so
 	// einer neunmal je ein bis drei Bretter auf zwölf, ohne je mehr als drei zu besitzen.
+	// Wer mehrere Betriebe hat, verkauft nur aus dem Lager: In seiner Kammer kann Material für
+	// einen anderen liegen — die Bretter für den Ausbau der Bäckerei etwa (0.14.1).
+	const zuVerkaufen = werkstatt
+		? await unverkauftes(
+				werkstatt,
+				werkstaetten.length > 1 ? [] : vorrat,
+				// **Und behält, was der Ausbau braucht** (0.14.2) — die Steinmetzin ihre Quader.
+				ausbauGesichert ? ausbauMaterial : []
+			)
+		: undefined;
 	const rohUeberschuss = zuVerkaufen
 		? undefined
 		: await marktUeberschuss(besitz, werkstaetten, [
 				...materialBedarf,
 				...werkstattMaterial,
-				...ausbauMaterial
+				...(ausbauGesichert ? ausbauMaterial : [])
 			]);
 	// Auch ohne Überschuss gefragt (0.14.1): Wer hungert und die Kammer voll verplantem Material
 	// hat, muss davon etwas zum Markt tragen können. Kostet keine Abfrage.
@@ -1366,6 +1394,7 @@ async function lageAufnehmen(
 			workshopUpgradePrice: ausbaupreis(fertig(ausbauWerkstatt)),
 			upgradeMaterialMissing: fehltAusbauMaterial !== undefined,
 			upgradeMaterialPrice: ausbauBaustoff?.pricePerUnit ?? null,
+			upgradeMaterialCost: ausbauKosten,
 			canOfferJob: stelleFrei,
 			// Teilhabe (4.16). Der Fortschritt ist ein Anteil, damit `votingDelay` ihn
 			// unabhängig von der Wahlkampfdauer vergleichen kann.
@@ -1861,7 +1890,8 @@ async function beschaffbar(bedarf: MaterialNeed[], nachschlag: Nachschlag): Prom
  */
 async function unverkauftes(
 	werkstatt: { id: string; optionId: number },
-	inventar: { itemId: string; quantity: number }[]
+	inventar: { itemId: string; quantity: number }[],
+	behalten: { itemId: string; quantity: number }[] = []
 ): Promise<{ itemId: string; quantity: number; inInventory: number } | undefined> {
 	const erzeugnisse: string[] = (
 		buildingService.getBuildingOption(werkstatt.optionId)?.recipes ?? []
@@ -1882,8 +1912,17 @@ async function unverkauftes(
 	for (const itemId of erzeugnisse) {
 		const imLager: number = lager.find((posten) => posten.itemId === itemId)?.quantity ?? 0;
 		const imInventar: number = inventar.find((posten) => posten.itemId === itemId)?.quantity ?? 0;
-		if (imLager + imInventar > 0) {
-			return { itemId, quantity: imLager + imInventar, inInventory: imInventar };
+		const bleibt: number = behalten
+			.filter((posten) => posten.itemId === itemId)
+			.reduce((summe, posten) => summe + posten.quantity, 0);
+		const verkaeuflich: number = imLager + imInventar - bleibt;
+		if (verkaeuflich > 0) {
+			// Aus dem Lager zuerst; aus der Kammer nur, was darüber hinaus fehlt.
+			return {
+				itemId,
+				quantity: verkaeuflich,
+				inInventory: Math.max(0, Math.min(imInventar, verkaeuflich - imLager))
+			};
 		}
 	}
 	return undefined;
@@ -1965,7 +2004,15 @@ interface Nachschlag {
 	offeneStellen: () => Promise<Awaited<ReturnType<typeof employmentService.getOpenJobs>>>;
 	/** Seine Stufe in einer Fertigkeit (`getLevel`). */
 	koennen: (fertigkeit: SkillType) => Promise<number>;
+	/**
+	 * **Woher er eine fehlende Ware bekommt** (0.14.2): zuerst aus dem eigenen Angebot, dann
+	 * vom billigsten fremden. Die eigene Ware kostet ihn nichts — er nimmt sein Schild ab.
+	 */
+	baustoff: (itemId: string) => Promise<Bezugsquelle | undefined>;
 }
+
+/** Ein Angebot, aus dem er kauft — oder sein eigenes, das er zurücknimmt. */
+type Bezugsquelle = { id: string; quantity: number; pricePerUnit: number; sellerId: string };
 
 function nachschlagFuer(
 	characterId: string,
@@ -1979,10 +2026,31 @@ function nachschlagFuer(
 	let angebote: Promise<Map<string, tradeService.OfferOnList>> | undefined;
 	let stellen: ReturnType<Nachschlag['offeneStellen']> | undefined;
 	let stufen: Promise<Map<SkillType, number>> | undefined;
+	let eigene: Promise<Map<string, Bezugsquelle>> | undefined;
+	const billigstes = async (itemId: string) =>
+		(await (angebote ??= tradeService.cheapestOffers(regionId, characterId))).get(itemId);
 	return {
 		besitz: () => (besitz ??= tradeService.getOwnedStock(characterId, tick)),
-		billigstes: async (itemId) =>
-			(await (angebote ??= tradeService.cheapestOffers(regionId, characterId))).get(itemId),
+		billigstes,
+		baustoff: async (itemId) => {
+			// Hedwig aus Grünau bot 266 Quader an und fand für ihren Ausbau keine acht: Die
+			// Suche überging eigene Angebote, und sie saß mit 300 Münzen fest.
+			eigene ??= ShopOffer.findAll({ where: { SellerCharacterId: characterId } }).then(
+				(liste) =>
+					new Map(
+						liste.map((zeile) => [
+							zeile.dataValues.itemId,
+							{
+								id: zeile.dataValues.id,
+								quantity: zeile.dataValues.quantity,
+								pricePerUnit: 0,
+								sellerId: characterId
+							}
+						])
+					)
+			);
+			return (await eigene).get(itemId) ?? (await billigstes(itemId));
+		},
 		offeneStellen: () =>
 			(stellen ??= employmentService.getOpenJobs(regionId, characterId, haeuser)),
 		koennen: async (fertigkeit) =>
@@ -2235,6 +2303,26 @@ async function kreditbedarf(
 		lage.state.money - desiredReserve(lage.state.personality, lage.state.foodPrice);
 	if (uebrig >= ziel.preis) return undefined;
 	return { art: ziel.art, luecke: ziel.preis - Math.max(0, uebrig), pfandwert: lage.pfandwert };
+}
+
+/**
+ * Was das noch fehlende Material zusammen kostet (0.14.2) — zu den Preisen am Markt, und wo
+ * nichts angeboten wird, zum Katalogpreis. Eigene Angebote kosten nichts.
+ */
+async function restkosten(
+	besitz: Besitz,
+	baustoff: Nachschlag['baustoff'],
+	bedarf: { itemId: string; quantity: number }[]
+): Promise<number> {
+	const vorrat = await besitz();
+	let summe: number = 0;
+	for (const posten of bedarf) {
+		const fehlt: number = posten.quantity - (vorrat.get(posten.itemId) ?? 0);
+		if (fehlt <= 0) continue;
+		const quelle = await baustoff(posten.itemId);
+		summe += fehlt * (quelle?.pricePerUnit ?? getItemTemplate(posten.itemId)?.basePrice ?? 0);
+	}
+	return summe;
 }
 
 async function fehlendesMaterial(
