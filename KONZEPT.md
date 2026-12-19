@@ -539,8 +539,9 @@ das Bedürfnis nach einem Dach über dem Kopf und bestimmt, wie gut man sich erh
 Handwerkshütte produziert Waren und bietet Arbeitsplätze für Angestellte.
 
 **Nicht jeder Betrieb stellt etwas her.** Der dritte Typ verkauft eine **Leistung**: Die
-Kirche tauft, traut und bestattet, die Taverne schenkt aus und gibt einen Ort zum
-Zusammensitzen, der Geldverleiher gibt Geld gegen Zins. Nichts davon landet in einem
+Taverne schenkt aus und gibt einen Ort zum Zusammensitzen, der Geldverleiher gibt Geld gegen
+Zins. (Die Kirche nimmt für Taufe, Hochzeit und Begräbnis ebenfalls Gebühren, ist aber kein
+Betrieb, den jemand besitzt, siehe Abschnitt 13.) Nichts davon landet in einem
 Vorrat, und trotzdem ist es dasselbe Gebäude — Eigentümer, Zustand, Ausbaustufe,
 Angestellte, Verfall.
 
@@ -556,7 +557,8 @@ Wirtshausabend, eine Hochzeit mit Feier und ein Begräbnis, das sich sehen läss
 genau das: Ausgaben, die niemand machen muss und die trotzdem jeder macht.
 
 **Öffentliche Gebäude** gehören keinem Charakter, sondern der Stadt: Brunnen, Schule,
-Friedhof, Stadtmauer, Unterkunft für Obdachlose, **Schuldturm**.
+Stadtmauer, Unterkunft für Obdachlose, **Schuldturm**. Kirche und Kirchhof gehören keiner
+der beiden Seiten, sondern der Kirche selbst (Abschnitt 13).
 
 **In die Unterkunft zieht, wer sonst nirgends unterkommt** — und zwar von selbst, sobald
 ein Haus erlischt oder ein neues beginnt. Das ist keine Wohltat, sondern der Zweck des
@@ -719,32 +721,46 @@ solche geplant gewesen wären:
   entscheiden: ob er in den Turm kommt und für wie lange.
 
 Der dritte Zweig fehlt bislang. Die Wache fängt jemanden, der Turm nimmt ihn auf — aber
-zwischen beidem steht ein Urteil, und dafür hat die Stadt niemanden. Also braucht sie
-einen **Richter**.
+zwischen beidem steht ein Urteil, und dafür hat die Stadt niemanden. Sie braucht also ein
+**Gericht**, und zwar eines nach mittelalterlichem Muster und nicht nach modernem (geändert
+am 18.12.2026; vorher war ein gewählter Richter vorgesehen, und eine Gewaltenteilung im
+heutigen Sinn gab es nicht).
 
-**Und er darf nicht vom Bürgermeister abhängen.** Das ist die einzige Festlegung, die aus
-der Sache selbst folgt und deshalb schon steht: Wer die Gesetze macht, die Wache befehligt
-und obendrein bestimmt, wer sitzt, ist kein Bürgermeister, sondern ein Fürst. Ein Richter,
-den der Bürgermeister ein- und absetzen kann, ist kein Gegengewicht, sondern sein
-verlängerter Arm. Er muss also selbst gewählt sein — und am besten mit einer anderen
-Amtszeit, damit nicht dieselbe Stimmung beide Ämter besetzt.
+**Das Stadtgericht hat zwei Teile: den Schultheißen und die Schöffen.**
+
+- Der **Schultheiß** leitet das Gericht, lädt vor und vollstreckt. Er findet das Urteil aber
+  nicht selbst. Historisch war er der Mann des Stadtherrn. Solange es im Spiel keinen
+  Stadtherrn gibt (offener Punkt 133), ernennt ihn der Bürgermeister.
+- Die **Schöffen** finden das Urteil, mit Mehrheit. Es sind angesehene Bürger, und sie
+  sitzen **auf Lebenszeit**. Stirbt einer, wählen die übrigen seinen Nachfolger. Ihre Zahl
+  wächst mit der Stadt: drei in einer kleinen, sieben in einer großen.
+
+**Das Gegengewicht liegt bei den Schöffen.** Wer die Gesetze macht, die Wache befehligt und
+obendrein bestimmt, wer sitzt, ist kein Bürgermeister, sondern ein Fürst. Der Bürgermeister
+kann den Schultheißen ernennen, aber keinen Schöffen absetzen, und die Schöffen ergänzen
+sich selbst. Das ist die historische Form der Unabhängigkeit: keine Wahl, sondern ein
+Kollegium, das niemand von außen besetzt. Sie hat auch die historische Schwäche, und die
+ist Spiel: Ein Schöffenstuhl wird mit den Jahren zur Sache weniger Häuser, die ihresgleichen
+nachziehen.
+
+NPC-Schöffen urteilen nach derselben Rechnung, nach der sie wählen: Zuneigung zum
+Angeklagten und sein Ruf (Abschnitt 15). Ein Angeklagter mit Freunden auf der Bank hat es
+leichter. Das ist ungerecht, und es ist mittelalterlich.
 
 Der Gewinn dieser Aufteilung ist nicht die Zahl der Posten, sondern dass Macht verhandelt
 werden muss: Heute bekommt der Wahlsieger Kasse, Wache, Bauten und Gesetze in einer Hand.
 Verteilt muss er mit Leuten auskommen, die er sich nicht ausgesucht hat, und ein Haus, das
-die Bürgermeisterwahl verloren hat, kann trotzdem ein Amt halten.
+die Bürgermeisterwahl verloren hat, kann trotzdem auf der Schöffenbank sitzen.
 
-**Der Zuschnitt** (entschieden am 11.10.2026, Punkt 32): **Gewählt** werden zwei — der
-Bürgermeister für fünf Jahre und der Richter für acht, damit nicht dieselbe Stimmung beide
-Ämter besetzt. **Ernannt** werden vom Bürgermeister der Kämmerer, der Baumeister und der
-Wachmeister: Sie führen aus, was er verantwortet, und er trägt ihre Fehler bei der nächsten
-Wahl. Die Stadtwache bleibt eine Anstellung und wird nie ein Amt.
+**Der Zuschnitt** (entschieden am 11.10.2026, Punkt 32, das Gericht geändert am 18.12.2026):
+**Gewählt** wird der Bürgermeister für fünf Jahre. **Ernannt** werden von ihm der Kämmerer,
+der Baumeister, der Wachmeister und der Schultheiß: Sie führen aus, was er verantwortet, und
+er trägt ihre Fehler bei der nächsten Wahl. Die **Schöffen** ergänzen sich selbst. Die
+Stadtwache bleibt eine Anstellung und wird nie ein Amt.
 
-Wenige Wahlen und viele Ernennungen, weil fünf Wahlen bei zwölf Einwohnern absurd wären,
+Wenige Wahlen und viele Ernennungen, weil mehrere Wahlen bei zwölf Einwohnern absurd wären,
 weil der Bürgermeister ein Amt bleiben soll, um das es sich zu kämpfen lohnt — und weil
-Ämter so zur Beute werden: Wer einen Kandidaten unterstützt, hofft auf die Kämmerei. Die
-Gewaltenteilung ist damit nur halb; genau deshalb ist der Richter die Ausnahme, denn er
-entscheidet über Freiheit.
+Ämter so zur Beute werden: Wer einen Kandidaten unterstützt, hofft auf die Kämmerei.
 
 **Das Amt ist gerechnet, nicht gespeichert.** Bürgermeister ist der bestplatzierte
 Kandidat der letzten Wahl, der noch lebt. Daraus ergibt sich die Nachfolge von selbst:
@@ -841,10 +857,11 @@ getauft ist. Eine Stellschraube darf teuer machen; sie darf niemanden aus dem Sp
 nehmen.
 
 **Es zählen Köpfe, nicht Münzen.** Jeder Erwachsene der Stadt hat eine Stimme; Besitz
-gibt keine. Wer politisch etwas will, braucht deshalb Leute: Kinder, Angestellte,
-Verbündete. NPCs stimmen für den, zu dem sie die größte Zuneigung haben — ein eigenes
-Wahlkampfsystem gibt es nicht, weil die Beziehungen bereits eines sind. Und wer selbst
-antritt, wählt sich selbst.
+gibt keine. (Mit dem Bürgerrecht aus Abschnitt 16 wird das „jeder Bürger"; der Weg in die
+Bürgerschaft kostet dann Geld, die Stimme selbst nicht.) Wer politisch etwas will, braucht
+deshalb Leute: Kinder, Angestellte, Verbündete. NPCs stimmen für den, zu dem sie die größte
+Zuneigung haben — ein eigenes Wahlkampfsystem gibt es nicht, weil die Beziehungen bereits
+eines sind. Und wer selbst antritt, wählt sich selbst.
 
 ### 6. Beziehungen — der Querschnitt
 
@@ -949,20 +966,22 @@ Nutzen jeder sofort spürt.
 
 Aus den Fertigkeiten werden **Berufe**, und jeder Beruf stellt Waren her, die anderswo im
 Spiel etwas bewirken. Der Schmied macht Waffen und Rüstungen, aber auch Alltagsgerät aus
-Metall. Der Alchemist braut Heiltränke gegen Krankheit, Duftwasser fürs Werben und Gift
-für den Kampf. Der Schneider näht Kleidung, die im Winter vor Krankheit schützt und im
-Umgang mit anderen hilft. Weitere kommen dazu.
+Metall. Der Alchemist braut Duftwasser fürs Werben und Stärkungstrank gegen die Müdigkeit.
+Der Schneider näht Kleidung, die im Winter vor Krankheit schützt und im Umgang mit anderen
+hilft. Weitere kommen dazu. Heiltrank und Gift waren hier einmal vorgesehen und sind am
+18.12.2026 gestrichen worden, weil sie Fantasy-Alchemie sind: Geheilt wird beim Bader, mit
+Kräutern und Badstube (offener Punkt 5).
 
 **Der Prüfstein für jede Ware ist dieselbe Frage wie bei Fertigkeiten und
 Persönlichkeitsachsen: Wo wirkt sie?** Ein Gegenstand, der nur Geld in Punkte verwandelt,
-ist Dekoration. Ein Heiltrank braucht Krankheiten (offener Punkt 5), Gift braucht Kämpfe
-(Punkt 6), Duftwasser wirkt auf die Zuneigung aus Abschnitt 6, Winterkleidung auf die
-Jahreszeit. Genau deshalb hängt der Warenkatalog an diesen Systemen und nicht umgekehrt —
-was keine Wirkung hat, wird nicht gebaut.
+ist Dekoration. Waffen brauchen Kämpfe (offener Punkt 6), Duftwasser wirkt auf die
+Zuneigung aus Abschnitt 6, Winterkleidung auf die Jahreszeit. Genau deshalb hängt der
+Warenkatalog an diesen Systemen und nicht umgekehrt — was keine Wirkung hat, wird nicht
+gebaut.
 
 Damit greifen die Waren in **alle** bestehenden Mechaniken hinein statt in eine eigene:
-Rüstung und Gift in den Kampf, Duftwasser ins Werben, Heiltrank in die Sterblichkeit,
-Kleidung in Krankheit und Umgang, Werkzeug in die Produktion.
+Waffen und Rüstung in den Kampf, Duftwasser ins Werben, Kleidung in Krankheit und Umgang,
+Werkzeug in die Produktion.
 
 **Der Brauer und die Taverne** sind das nächste Paar nach diesem Muster, und ein
 besonders sauberes. Bier ist eine Ware mit einer Kette, die schon steht: Getreide vom
@@ -1141,19 +1160,28 @@ Folgen. Wer ein Amt hält, wird an dem gemessen, was in der Chronik steht.
 
 **Es gibt mehr als eine.** Das ist die entscheidende Festlegung, denn eine einzige Religion
 wäre Kulisse: Etwas, das alle teilen, unterscheidet niemanden. Zum Start zwei —
-**Katholiken und Protestanten** —, und die Bauart lässt jede weitere zu.
+**Christen und Juden** —, und die Bauart lässt jede weitere zu. (Geändert am 18.12.2026:
+Vorher waren Katholiken und Protestanten vorgesehen, die es erst ab 1517 gibt, also nach
+dem Mittelalter.)
 
-**Beide sind gleich viel wert.** Keine Religion gibt bessere Boni, keine ist die richtige;
-was sie unterscheidet, ist ausschließlich, wer sonst noch dazugehört. Das ist nicht
-Zurückhaltung, sondern Spielmechanik: Sobald eine Seite mechanisch stärker wäre, gäbe es
-nichts mehr zu entscheiden, sondern nur noch eine falsche und eine richtige Wahl. Der Reiz
-liegt in der Verteilung, nicht in den Werten.
+**Beide sind mechanisch gleich viel wert.** Keine Religion gibt bessere Boni, keine ist die
+richtige; was sie unterscheidet, ist ausschließlich, wer sonst noch dazugehört. Das ist
+nicht Zurückhaltung, sondern Spielmechanik: Sobald eine Seite mechanisch stärker wäre, gäbe
+es nichts mehr zu entscheiden, sondern nur noch eine falsche und eine richtige Wahl. Der
+Reiz liegt in der Verteilung, nicht in den Werten.
 
-**Zugehörigkeit entsteht durch Taufe.** Man kann sich taufen lassen, und man tauft seine
-Kinder bei der Geburt — das ist die übliche Weise, wie jemand zu einer Religion kommt, und
-sie macht aus einer Entscheidung der Eltern etwas, das das Kind ein Leben lang trägt. Wer
-ungetauft bleibt, gehört zu keiner; das ist erlaubt und kostet die Zugehörigkeit, die
-andere haben.
+Historisch war das Verhältnis alles andere als gleich: Juden waren in den meisten Städten
+eine kleine, geduldete Minderheit, zahlten Schutzgeld, waren von Zünften und oft vom
+Bürgerrecht ausgeschlossen und lebten mit der Drohung von Vertreibung und Pogrom. Im Spiel
+entsteht diese Ungleichheit nicht aus den Regeln, sondern aus der Mehrheit: über die
+Stadtreligion (unten und Abschnitt 5) und über die Zuneigung. Wie weit das Spiel dabei
+gehen darf, regelt Abschnitt 5: Die Konfession entscheidet über Geld, nie über Rechte.
+
+**Zugehörigkeit entsteht bei der Geburt.** Christen taufen ihre Kinder, Juden nehmen sie in
+die Gemeinde auf — das ist die übliche Weise, wie jemand zu einer Religion kommt, und sie
+macht aus einer Entscheidung der Eltern etwas, das das Kind ein Leben lang trägt.
+Übertreten kann man, aber es ist ein sichtbarer Schritt, der in der Chronik steht und
+Zuneigung bei denen kostet, die man verlässt.
 
 **Die Wirkung liegt bei der Zuneigung.** Wer dieselbe Religion teilt, steht einander näher
 — ein Zuschlag auf den Grundwert, wie ihn Verwandtschaft und Hausbeziehung auch geben.
@@ -1161,43 +1189,51 @@ Damit ist Religion kein eigenes System, sondern eine weitere Schicht in dem, was
 das wichtigste Datum des Spiels ist (Abschnitt 6).
 
 Und weil an der Zuneigung die Wahl hängt, hängt an der Religion die Politik. Eine Stadt,
-in der eine Konfession die Mehrheit stellt, wählt ihresgleichen — nicht weil eine Regel es
+in der eine Religion die Mehrheit stellt, wählt ihresgleichen — nicht weil eine Regel es
 vorschriebe, sondern weil Stimmen der Zuneigung folgen. Ein Haus der Minderheit muss dann
-über andere Wege Stimmen sammeln: über Löhne, über Ehen, über Wohltaten. Wer die Konfession
-wechselt, um wählbar zu werden, tut etwas, das im Spiel sichtbar ist und in der Chronik
-steht.
+über andere Wege Stimmen sammeln: über Löhne, über Ehen, über Wohltaten. Wer übertritt, um
+wählbar zu werden, tut etwas, das im Spiel sichtbar ist und in der Chronik steht.
 
-**Die Kirche gehört keiner Stadt, sondern jemandem.** Sie ist ein Betrieb wie eine
-Schmiede — ein Spieler oder ein NPC errichtet sie auf eigenem Grund, hält sie instand und
-stellt Leute ein. Sie ist keine Amtshandlung des Bürgermeisters und wird nicht aus der
-Stadtkasse bezahlt.
+**Die Kirche gehört weder der Stadt noch einem Charakter, sondern sich selbst.** (Geändert
+am 18.12.2026: Vorher war sie als privater Betrieb vorgesehen, den jemand besitzt und
+vererbt. Das gab es im Mittelalter nicht.) Sie ist eine eigene Eigentümerin neben Stadt und
+Charakter: Ihr gehören das Gotteshaus, der Kirchhof und das Land, das ihr gestiftet wurde.
+Für die Synagoge und die jüdische Gemeinde gilt dasselbe.
 
-Das ist die folgenreichere Bauart, und zwar in beide Richtungen. Sie macht aus dem Glauben
-einen **Wirtschaftszweig**: Die Kirche lebt von Gottesdiensten, Hochzeiten und
-Begräbnissen — Handlungen, die es ohnehin gibt und die künftig jemanden bezahlen. Ein
-Geistlicher ist damit ein Beruf, der ein Auskommen hat, und eine gut besuchte Kirche ein
-Vermögen, das sich vererbt.
+**Entstehen tut sie durch eine Stiftung.** Ein Bürger, ein Haus oder die Stadt bezahlt den
+Bau und gibt Land oder Geld dazu, von dessen Ertrag der Geistliche lebt (die **Pfründe**).
+Das Geld ist danach weg, es gehört der Kirche. Was der Stifter dafür bekommt, ist
+historisch und spielerisch das Reizvolle:
 
-Und sie macht aus dem Konfessionsunterschied einen **Wettbewerb** statt einer
-Abstimmung. Wo zwei Kirchen stehen, wirbt jede um Gläubige, denn jeder Getaufte ist
-Kundschaft für ein Leben — Taufe, Hochzeit, Begräbnis. Wer die Mehrheit hinter sich hat,
-verdient daran; wer die Minderheit bedient, hat ein kleineres, aber sicheres Geschäft. Der
-Streit findet damit auf dem Markt statt und nicht im Rathaus, und niemand muss ihn
-entscheiden.
+- das **Patronatsrecht**: Er und seine Erben schlagen vor, wer die Pfarrstelle bekommt. Das
+  Recht vererbt sich mit dem Haus, und eine Pfarrstelle zu vergeben ist Macht.
+- **Ansehen** (Abschnitt 15), dauerhaft und für alle sichtbar.
 
-Der Politik bleibt trotzdem ihr Zugriff: Wer Bauland ausweist, entscheidet, ob eine zweite
-Kirche überhaupt Platz findet, und wer Steuern setzt, trifft auch sie. Das ist der feinere
-Hebel — und der ehrlichere, weil er dieselbe Handhabe ist, die jeden anderen Betrieb
-trifft.
+**Die Kirche lebt von drei Quellen:** dem Ertrag ihrer Pfründe, den Gebühren für Taufe,
+Hochzeit und Begräbnis (Handlungen, die es ohnehin gibt und die künftig jemanden bezahlen)
+und den Stiftungen der Gläubigen, die für ihr Seelenheil Geld oder Land geben. Ob dazu auch
+der Zehnt gehört, der historisch an die Kirche ging und im Spiel heute eine Stadtsteuer ist,
+ist offen (Punkt 39).
 
-Der **Friedhof** bleibt dagegen öffentlich (Abschnitt 4): Der Ort gehört der Stadt, die
-Feier der Kirche. Wer beerdigt wird, liegt bei allen anderen; wer ihn beerdigt, ist eine
-Frage des Glaubens und der Rechnung.
+**Der Geistliche ist ein Beruf mit einem Preis.** Ein christlicher Geistlicher heiratet
+nicht und hat keine Erben. Die Kirche ist damit der Ort für Kinder, die nicht erben, und ein
+Haus, das einen Sohn oder eine Tochter in die Pfarrstelle bringt, gewinnt Einfluss und
+verliert eine Linie. Weil Rechte im Spiel nicht am Geschlecht hängen, können Frauen wie
+Männer Geistliche werden. Ein Rabbiner dagegen heiratet, und die Gemeinde wählt ihn selbst.
+
+**Es gibt keinen Wettbewerb um Gläubige.** Wer Christ ist, gehört zur Pfarrei seines
+Wohnorts und zahlt dort seine Gebühren (der Pfarrzwang). Eine zweite Kirche in derselben
+Stadt ist eine Frage der Größe, nicht der Konkurrenz. Der Streit zwischen den Religionen
+findet deshalb nicht auf dem Markt statt, sondern im Rathaus, über die Stadtreligion, und in
+der Zuneigung.
+
+Der **Kirchhof** gehört zur Kirche, nicht zur Stadt: Dort liegen die Christen der Pfarrei.
+Die jüdische Gemeinde hat ihren eigenen Friedhof.
 
 **Und dann kann die Politik doch zugreifen — über das Gesetz.** Eine Stadt darf eine
 **Stadtreligion** ausrufen, und wer ihr nicht angehört, zahlt dafür (Abschnitt 5). Damit
-bekommt die Konfession dieselbe Eigenschaft wie Besitz und Umsatz: Sie ist besteuerbar,
-und damit ist sie ein Wahlkampfthema.
+bekommt die Religion dieselbe Eigenschaft wie Besitz und Umsatz: Sie ist besteuerbar, und
+damit ist sie ein Wahlkampfthema. Historisch ist das die Judensteuer und das Schutzgeld.
 
 Wer davon betroffen ist, hat drei Wege, und alle drei sind Spiel: **zahlen**, **übertreten**
 oder **fortziehen**. Der letzte ist der Grund, warum die Regel trägt, ohne dass sie
@@ -1273,11 +1309,21 @@ eine Stadt sonst binnen kurzem von Fremden bevölkert, die am Tag ihrer Ankunft 
 wer eine Wahl gewinnen will, siedelte Leute an. Das Bürgerrecht macht daraus einen Vorgang
 mit Dauer.
 
-**Erworben wird es durch Bleiben, nicht durch Zahlen.** Historisch kostete es Geld — hier
-nicht, oder nur wenig: „Es zählen Köpfe, nicht Münzen" ist eine der wenigen ausdrücklichen
-Festlegungen dieses Konzepts, und ein käufliches Wahlrecht nähme sie zurück. Wer lange
-genug in einer Stadt lebt und einen Leumund hat, wird Bürger. Kinder von Bürgern werden es
-mit der Volljährigkeit.
+**Erworben wird es durch Einkauf und Eid, wie historisch** (geändert am 18.12.2026; vorher
+hieß es „durch Bleiben, nicht durch Zahlen"). Wer Bürger werden will, zahlt das
+**Bürgergeld** in die Stadtkasse, braucht einen Leumund und schwört den Bürgereid. Kinder
+von Bürgern werden es mit der Volljährigkeit, ohne zu zahlen. Wer in eine Bürgerfamilie
+einheiratet, zahlt weniger, und das war historisch einer der häufigsten Wege hinein.
+
+**Die Höhe des Bürgergelds ist ein Gesetz.** Damit hat die Stadt eine Stellschraube mit
+klarer Abwägung: Ein hohes Bürgergeld hält die Wählerschaft klein und unter sich und füllt
+die Kasse, ein niedriges lässt Zuwanderer schnell mitreden. Wer eine Wahl gewinnen will,
+kann nicht mehr einfach Leute ansiedeln, er müsste ihnen das Bürgerrecht kaufen, und das
+ist teuer und steht in der Chronik.
+
+**„Es zählen Köpfe, nicht Münzen" gilt weiter, aber innerhalb der Bürgerschaft:** Jeder
+Bürger hat genau eine Stimme, und Besitz gibt keine zweite. Dass der Weg in die Bürgerschaft
+Geld kostet, ist die historische Härte, die der Grundsatz in Kauf nimmt.
 
 **Jeder hat genau einen Hauptwohnsitz.** Man kann sich aufhalten, wo man will, und
 irgendwann Besitz an mehreren Orten haben — aber eine Stadt ist die, zu der man **gehört**.
@@ -1295,9 +1341,9 @@ wie lange er dauert, ist noch nicht entschieden (offener Punkt 49); dass er nich
 zwei Wahlen zu machen ist, schon.
 
 **Das Bürgerrecht erwirbt man in jeder Stadt einzeln — und man darf mehrere haben.** Wer
-sich lange genug in einer zweiten Stadt aufhält, wird auch dort Bürger und darf dort
-besitzen. Gewählt wird deswegen trotzdem nur an einem Ort: am Hauptwohnsitz. Besitz ist
-teilbar, Zugehörigkeit nicht.
+sich in einer zweiten Stadt einkauft, wird auch dort Bürger und darf dort besitzen. Gewählt
+wird deswegen trotzdem nur an einem Ort: am Hauptwohnsitz. Besitz ist teilbar,
+Zugehörigkeit nicht.
 
 Damit wird die Niederlassung in einer zweiten Stadt zu dem, was sie sein sollte — ein
 großes, langsames Vorhaben für ein Haus, das schon steht. Ein Handelshaus mit einem Kontor

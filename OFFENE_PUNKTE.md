@@ -27,19 +27,19 @@ offenen: **in der Tabelle nach Nummer, darunter nach den Strängen der Bauordnun
 | 24  | NPC-Eltern und die Schule: wer sein Kind hinschickt                                                        | 45                              | Entwurf     |
 | 30  | Was NPCs noch nicht tun — **bis auf die Schule (24) alles gebaut**                                         | laufend                         | Entwurf     |
 | 31  | Die Karte als Sechseckraster — **Karte 0.12.0, Tragfähigkeit 0.13.0, neues Umland 0.14.0**; offen: Gründen | —                               | teilweise   |
-| 32  | Die Ämter — **Zuschnitt entschieden**: zwei Wahlen, drei Ernennungen                                       | —                               | entschieden |
+| 32  | Die Ämter — **Zuschnitt entschieden**: eine Wahl, vier Ernennungen, Schöffen                               | —                               | entschieden |
 | 33  | Lohn: Aushang und Verhandlung — Entlassen gebaut mit 5.31, Frist und Abfindung offen                       | 90                              | Entwurf     |
 | 34  | Wer einen Handwerksbetrieb führen darf — **entschieden: Stufe 5, Stillstand beim Tod**                     | —                               | entschieden |
 | 35  | Der Bauherr als Beruf: bauen lassen statt selbst bauen                                                     | 118                             | Entwurf     |
 | 38  | Adoption: was sie kostet, wer zustimmt, wer abgegeben werden darf                                          | —                               | Entwurf     |
-| 39  | Religion, Kirche und Feste: Zuschlag, Verteilung, Wechsel, Kirchenstreit                                   | — (Stadtreligion: 49, 119)      | Entwurf     |
+| 39  | Religion, Kirche und Feste: Christen und Juden, Kirche als Stiftung, Zuschlag, Wechsel                     | — (Stadtreligion: 49, 119)      | Entwurf     |
 | 41  | Reisen: was Anwesenheit verlangt, was eine Reise kostet, wer noch reist                                    | 31, 119                         | Entwurf     |
 | 43  | Geldverleih: Zins, Zahlungsunfähigkeit, Schulden im Erbfall                                                | 44, 118                         | Entwurf     |
 | 44  | Der Schuldturm: Haft als Zustand, Dauer, Auslösung, wer richtet                                            | 32                              | Entwurf     |
 | 45  | Die Lehre im eigenen Betrieb — **entschieden: ab zwölf, halbes Lerntempo**                                 | —                               | entschieden |
 | 46  | Zünfte: Mitgliedschaft, Meisterwürde, Preise, Zutritt, Kasse                                               | 34, 45                          | Entwurf     |
 | 47  | Ansehen und Ruf: woraus er entsteht, was er bewirkt, wie er abklingt                                       | —                               | Entwurf     |
-| 49  | Bürgerrecht und Stand: Dauer des Erwerbs, Wohnsitzwechsel, Verlust                                         | 41, 119                         | Entwurf     |
+| 49  | Bürgerrecht und Stand: Bürgergeld und Eid, Wohnsitzwechsel, Verlust                                        | 41, 119                         | Entwurf     |
 | 50  | Zoll, Bannrechte, Bauordnung und das Bürgerrecht für Auswärtige als Gesetzesarten                          | 49, 120                         | Entwurf     |
 | 51  | Mitgift, Testament und Stiftung                                                                            | 38, 77                          | Entwurf     |
 | 61  | Wer ledig ist, baut nie etwas — Werben blockiert die Entfaltungsstufe                                      | —                               | Entwurf     |
@@ -102,7 +102,7 @@ Bedarf) und 70 (Handwerke lernen, die es noch nicht gibt).
 **Zufriedenheit:** **126** (Zufriedenheit am Charakter) → 127 (Wegziehen). 126 ist zugleich die
 Grundlage für Amt, Wahl und Kündigen — und die Gegenbewegung zum Zuzug, die bisher fehlt.
 
-**Recht und Schuld:** **32** (Ämter, Richter zuerst) → 44 (Schuldturm) — und unabhängig davon
+**Recht und Schuld:** **32** (Ämter, Gericht zuerst) → 44 (Schuldturm) — und unabhängig davon
 **118** (Verträge). Beide zusammen tragen 43 (Geldverleih); 118 allein trägt 35 (Bauherr).
 **47** (Ruf) und 6 (Kampf) stehen für sich; mit 44 zusammen ergeben sie 23 (Räuber). 7
 (Mut und Ehrgeiz für NPCs) kommt nach 6 und 32.
@@ -900,55 +900,42 @@ der Maßstab, ohne Reisen der Weg.
 
 ### 32. Die Ämter: Zuschnitt, Wahl und Ernennung
 
-**Was feststeht** (`KONZEPT.md`, Abschnitt 5): Die Stadt hat drei Gewalten ausgebildet —
-Gesetze setzen, ausführen, richten. Der dritte Zweig fehlt und bekommt einen **Richter**.
-Der wird **gewählt** und nicht ernannt, weil ein Richter, den der Bürgermeister absetzen
-kann, kein Gegengewicht ist, sondern sein verlängerter Arm. Die **Stadtwache** bleibt eine
-Anstellung und wird nie ein Amt.
+**Was feststeht** (`KONZEPT.md`, Abschnitt 5): Die Stadt hat drei Zweige ausgebildet —
+Gesetze setzen, ausführen, richten. Der dritte fehlt und bekommt ein **Stadtgericht** nach
+mittelalterlichem Muster: Der **Schultheiß** leitet es und vollstreckt, die **Schöffen**
+finden das Urteil. Die **Stadtwache** bleibt eine Anstellung und wird nie ein Amt.
 
-Alles andere ist offen. Der Zuschnitt beginnt nicht bei den Posten, sondern bei den
-**Befugnissen**, die es tatsächlich schon gibt — sie liegen heute sämtlich beim
-Bürgermeister:
+Die Befugnisse, die es heute schon gibt, liegen sämtlich beim Bürgermeister:
 
-| Befugnis                                 | Zweig       | heute         |
-| ---------------------------------------- | ----------- | ------------- |
-| Gesetze erlassen (Sätze verschieben)     | Legislative | Bürgermeister |
-| Stadtkasse: auszahlen, Sold aussetzen    | Exekutive   | Bürgermeister |
-| Öffentliche Bauten errichten, herrichten | Exekutive   | Bürgermeister |
-| Land ausweisen und versteigern           | Exekutive   | Bürgermeister |
-| Abbauflächen verpachten                  | Exekutive   | Bürgermeister |
-| Urteil über Räuber und Schuldner         | Judikative  | niemand       |
+| Befugnis                                 | Zweig     | heute         |
+| ---------------------------------------- | --------- | ------------- |
+| Gesetze erlassen (Sätze verschieben)     | Gesetz    | Bürgermeister |
+| Stadtkasse: auszahlen, Sold aussetzen    | Ausführen | Bürgermeister |
+| Öffentliche Bauten errichten, herrichten | Ausführen | Bürgermeister |
+| Land ausweisen und versteigern           | Ausführen | Bürgermeister |
+| Abbauflächen verpachten                  | Ausführen | Bürgermeister |
+| Urteil über Räuber und Schuldner         | Gericht   | niemand       |
 
-**Der Vorschlag zur Diskussion — wenige Wahlen, viele Ernennungen:**
+**Entschieden am 11.10.2026, das Gericht geändert am 18.12.2026:** Gewählt wird der
+**Bürgermeister** (fünf Jahre wie bisher). Er ernennt **Kämmerer**, **Baumeister**,
+**Wachmeister** und den **Schultheißen**. Die **Schöffen** sitzen auf Lebenszeit und
+ergänzen sich selbst: Stirbt einer, wählen die übrigen den Nachfolger. Festgehalten in
+`KONZEPT.md`, Abschnitt 5.
 
-Gewählt werden **Bürgermeister** und **Richter**: zwei Wahlen, zwei Legitimationen, und der
-eine kann den anderen nicht loswerden. Ernannt werden vom Bürgermeister **Kämmerer**,
-**Baumeister** und **Wachmeister** — sie führen aus, was er verantwortet, und er trägt ihre
-Fehler bei der nächsten Wahl.
+Bis zum 18.12.2026 war stattdessen ein **gewählter Richter** mit acht Jahren Amtszeit
+vorgesehen, als Gewaltenteilung im modernen Sinn. Die ist gestrichen, weil es sie im
+Mittelalter nicht gab. Der Gedanke dahinter bleibt: Wer die Gesetze macht und die Wache
+befehligt, soll nicht auch bestimmen, wer sitzt. Nur kommt das Gegengewicht jetzt aus einem
+Kollegium, das der Bürgermeister nicht besetzen kann, statt aus einer zweiten Wahl.
 
-Dafür sprechen drei Dinge. Erstens die **Größe der Stadt**: Bei zwölf Einwohnern sind fünf
-Wahlen absurd; zwei sind gerade noch ein Wahlkampf. Zweitens bleibt der Bürgermeister ein
-Amt, um das es sich zu kämpfen lohnt — lauter Einzelwahlen ergäben eine Ämterlandschaft
-ohne Mitte, in der niemand für das Ganze verantwortlich ist. Drittens entsteht dadurch
-etwas, das ein Spiel gut gebrauchen kann: **Ämter als Beute**. Wer einen Bürgermeister
-unterstützt, hofft auf die Kämmerei, und das ist ein Grund, Bündnisse zu schließen, den
-Einzelwahlen nicht hergeben.
+Dafür spricht außerdem die **Größe der Stadt** (zwei Wahlen bei zwölf Einwohnern waren schon
+knapp), dass der Bürgermeister ein Amt bleibt, um das es sich zu kämpfen lohnt, und dass
+Ämter zur **Beute** werden: Wer einen Bürgermeister unterstützt, hofft auf die Kämmerei.
 
-Dagegen spricht, dass die Gewaltenteilung dann nur halb ist — die Exekutive hängt komplett
-am Bürgermeister. Genau deshalb ist der Richter die Ausnahme: Der eine Zweig, der ihn
-bremsen können muss, ist der, der über Freiheit entscheidet.
-
-**Entschieden am 11.10.2026: der Vorschlag.** Gewählt werden der **Bürgermeister** (fünf Jahre
-wie bisher) und der **Richter** (acht Jahre, damit er einen Bürgermeister überdauert, der ihn
-nicht wollte). Der Bürgermeister ernennt **Kämmerer**, **Baumeister** und **Wachmeister**.
-Die Stadtwache bleibt eine Anstellung. Festgehalten in `KONZEPT.md`, Abschnitt 5.
-
-Damit ist die Amtszeit des Richters aus der Liste darunter erledigt, und die Frage „wer
-zahlt, wenn ein anderer bestellt" entschärft sich wie beschrieben: Alle Ernannten dienen
-demselben Herrn. **Offen bleibt**, ob jedes Amt einen eigenen Sold-Satz bekommt — und in
-welcher Reihenfolge die Ämter gebaut werden. Naheliegend ist der Richter zuerst, weil er
-der einzige Zweig ist, der heute ganz fehlt; er braucht aber Räuber oder Schuldner, über die
-er richten kann (Punkte 23, 43).
+**Offen bleibt**, ob jedes Amt einen eigenen Sold-Satz bekommt, und in welcher Reihenfolge
+die Ämter gebaut werden. Naheliegend ist das Gericht zuerst, weil es der einzige Zweig ist,
+der heute ganz fehlt; es braucht aber Räuber oder Schuldner, über die es richten kann
+(Punkte 23, 43).
 
 **Was in jedem Fall zu klären bleibt:**
 
@@ -964,31 +951,37 @@ er richten kann (Punkte 23, 43).
   der Wache. Bei leerer Kasse fällt sie aus, und nichts wird vorgetragen — wer die Stadt
   ruiniert, bezahlt sich selbst nicht mehr.
 
-- **Die Amtszeit des Richters.** Länger als die des Bürgermeisters, damit nicht dieselbe
-  Stimmung beide Ämter besetzt — dann überdauert ein Richter den, der ihn nicht wollte.
-- **Wer zahlt, wenn ein anderer bestellt?** Baut der Baumeister und führt der Kämmerer die
-  Kasse, braucht es ein Vetorecht oder ein Budget. Das erste erzeugt Streit, das zweite
-  Buchhaltung — das eine ist Spiel, das andere Arbeit. Bei Ernennung durch den
-  Bürgermeister entschärft sich die Frage: Beide dienen demselben Herrn.
-- **Und wenn niemand da ist?** Ein unbesetztes Amt fällt an den Bürgermeister zurück; ein
-  unbesetztes **Richteramt** darf das nicht — sonst ist die Ausnahme wieder aufgehoben.
-  Naheliegend: Ohne Richter kann eine Stadt nicht vollstrecken, so wie sie es ohne Turm
+- **Die ersten Schöffen.** Ein Kollegium, das sich selbst ergänzt, braucht einen Anfang.
+  Naheliegend: die ältesten oder angesehensten Bürger bei Gründung des Gerichts (Punkt 47).
+  Und wie viele? Drei in einer kleinen Stadt, mehr, wenn sie wächst — aber wer wählt die
+  zusätzlichen?
+- **Bekommen Schöffen Sold?** Historisch war es ein Ehrenamt. Ohne Sold entscheidet sich ein
+  NPC aber gegen die Sitzung und für die Arbeit, wie es beim Bürgermeister vor 5.39 geschah.
+- **Und wenn niemand da ist?** Ein unbesetztes Amt fällt an den Bürgermeister zurück. Für
+  das Gericht darf das nicht gelten, sonst ist das Gegengewicht wieder aufgehoben.
+  Naheliegend: Ohne Schöffen kann eine Stadt nicht vollstrecken, so wie sie es ohne Turm
   nicht kann (Punkt 44). Das ist kein Fehler, sondern ein Zustand mit Folgen.
-- **Was, wenn der Richter befangen ist?** Er wird über Schuldner urteilen, deren Gläubiger
+- **Was, wenn ein Schöffe befangen ist?** Er wird über Schuldner urteilen, deren Gläubiger
   seine Verwandten sind — oder er selbst. Ein Verbot wäre schwer zu fassen und leicht zu
-  umgehen. Besser sichtbar machen: Die Chronik hält fest, wer wen wozu verurteilt hat, und
-  die nächste Wahl regelt es.
+  umgehen. Besser sichtbar machen: Die Chronik hält fest, wer wen wozu verurteilt hat.
+  Gegen eine Bank, die sich selbst ergänzt, hilft allerdings keine Wahl. Das ist die
+  historische Schwäche der Bauart, und sie ist gewollt: Ein Schöffenstuhl in der Hand
+  weniger Häuser ist eine Geschichte.
 - **Dürfen NPCs alle Ämter halten?** Sie kandidieren und regieren bereits als
   Bürgermeister (4.15). Für jedes neue Amt muss dasselbe gelten, sonst steht die Stadt
   still, sobald keine Spieler da sind — der Maßstab aus „Das Ziel" gilt auch hier.
+- **Später der Stadtherr.** Historisch ernannte der Stadtherr den Schultheißen, und viele
+  Städte kauften ihm dieses Recht ab. Mit Punkt 133 kann das Ernennungsrecht vom
+  Bürgermeister zum Stadtherrn wandern und wieder zurück erworben werden.
 
-Das Amt ist gerechnet, nicht gespeichert (Abschnitt 5) — diese Bauart trägt mehrere
-gewählte Ämter ohne Änderung, solange jede Wahl ihr eigenes `office` hat. **Ernannte Ämter
+Das Amt ist gerechnet, nicht gespeichert (Abschnitt 5) — diese Bauart trägt gewählte Ämter
+ohne Änderung, solange jede Wahl ihr eigenes `office` hat. **Ernannte Ämter und die Schöffen
 passen dagegen nicht hinein**: Sie haben keine Wahlliste, aus der sich der Inhaber
 errechnen ließe, und brauchen daher doch eine gespeicherte Zeile samt Regel für den Fall,
-dass der Ernannte stirbt. Das ist der Preis der Ernennung und gehört in die Abwägung.
+dass der Inhaber stirbt. Das ist der Preis der Ernennung und gehört in die Abwägung.
 
-_Fertig, wenn:_ Ein Bürgermeister muss mit einem Richter auskommen, den er nicht wollte. (aus dem alten Phasenplan)
+_Fertig, wenn:_ Ein Bürgermeister muss mit einer Schöffenbank auskommen, die er nicht
+besetzt hat.
 
 ### 44. Der Schuldturm
 
@@ -1012,7 +1005,7 @@ Willen geschieht**, das ihn nicht umbringt. Das ist ein neuer Zustand und verlan
   die Haft selbst nur bremsen sollte. Vermutlich braucht es eine Vertretung — wer im Turm
   sitzt, kann Anweisungen geben (siehe die Trennung Handgriff/Anweisung in Punkt 41), nur
   eben nichts selbst tun.
-- **Wer richtet?** Ein gewählter **Richter** (Punkt 32) — ausdrücklich nicht der
+- **Wer richtet?** Die **Schöffen** des Stadtgerichts (Punkt 32) — ausdrücklich nicht der
   Bürgermeister und nicht der Wachmeister, der den Räuber fängt. Wer aufgreift, soll nicht
   auch urteilen. Ein Amt, das über Freiheit entscheidet, braucht trotzdem ein Gegengewicht
   im Code: eine Höchstdauer, so wie es Höchstsätze bei den Steuern gibt.
@@ -1127,8 +1120,11 @@ Fälle = Einwohner × Tick. Dahinter stehen je Zeile nur ein bis sieben Köpfe.
 Kirche verboten. Geliehen wurde trotzdem, über Umwege: Rentenkauf (man kauft eine jährliche
 Zahlung aus einem Grundstück), Pfandleihe, Lombarden und jüdische Geldverleiher, denen der
 Zins erlaubt und andere Gewerbe oft verschlossen waren. Das macht den Höchstzins als
-Gesetzesart historisch zu einem **Zinsverbot**, das eine Konfession betrifft und die andere
-nicht. Ob das ins Spiel gehört, hängt an der Konfessionsfrage in Punkt 39. Der **Rentenkauf**
+Gesetzesart historisch zu einem **Zinsverbot**, das Christen betrifft und Juden nicht. Seit
+dem 18.12.2026 sind Christen und Juden die beiden Religionen des Spiels (Punkt 39). Ein
+Zinsverbot nur für eine Seite wäre aber genau der mechanische Unterschied, den
+`KONZEPT.md` ausschließt. Offen ist deshalb, ob es als Gesetz kommt, das die Stadt erlässt,
+oder gar nicht. Der **Rentenkauf**
 wäre unabhängig davon reizvoll: ein Kredit, der mit Grund und Boden gesichert ist und keinen
 Schuldturm braucht.
 
@@ -1219,8 +1215,7 @@ braucht ein Risiko, sonst ist er die dominante Strategie:
   und ihren Häusern. Das trifft einen Räuber dort, wo es weh tut: bei der nächsten Wahl
   und bei der Partnersuche.
 - **Verfolgung**: Was passiert mit einem überführten Räuber? Kerker, Pranger, Verbannung
-  — und wer spricht das Urteil? Naheliegend der Bürgermeister, womit das Amt seine dritte
-  Aufgabe bekäme.
+  — und wer spricht das Urteil? Das Stadtgericht aus Schultheiß und Schöffen (Punkt 32).
 
 Offen ist auch, ob NPCs den Beruf ergreifen. Die Persönlichkeitsachsen liegen bereit —
 Mut und Verträglichkeit warten seit 4.4a auf eine Handlung, und Rauben wäre für beide
@@ -1656,13 +1651,15 @@ _Fertig, wenn:_ Eine Karawane bindet Kapital und kommt an — oder nicht.
 
 **Die Richtung steht** (`KONZEPT.md`, Abschnitt 16): Nur Bürger dürfen Grundstücke und
 Gebäude besitzen sowie wählen und gewählt werden; alle anderen können arbeiten und leben.
-Erworben wird es durch Bleiben, nicht durch Zahlen — ein käufliches Wahlrecht widerspräche
-„es zählen Köpfe, nicht Münzen". Der Titel vor dem Namen (Knecht, Bürger, Meister,
+Erworben wird es **durch Einkauf und Eid**: Bürgergeld an die Stadtkasse, ein Leumund, der
+Bürgereid. Kinder von Bürgern erben es, wer einheiratet, zahlt weniger, und die Höhe des
+Bürgergelds ist ein Gesetz (geändert am 18.12.2026; vorher „durch Bleiben, nicht durch
+Zahlen", was historisch nicht stimmt). Der Titel vor dem Namen (Knecht, Bürger, Meister,
 Bürgermeister) zeigt den Stand an und wird berechnet, nicht verliehen. Und **jeder hat
 genau einen Hauptwohnsitz**: die eine Stadt, in der er wählt und besteuert wird.
 
-**Das Bürgerrecht gilt je Stadt, und man darf mehrere haben.** Wer sich lange genug in
-einer zweiten Stadt aufhält, wird auch dort Bürger und darf dort besitzen; gewählt wird
+**Das Bürgerrecht gilt je Stadt, und man darf mehrere haben.** Wer sich in einer zweiten
+Stadt einkauft, wird auch dort Bürger und darf dort besitzen; gewählt wird
 trotzdem nur am Hauptwohnsitz. Besitz ist teilbar, Zugehörigkeit nicht. Damit ist die
 Niederlassung in einer zweiten Stadt ein Fernziel für ein Haus, das schon steht — und der
 Fernhandel bekommt einen Ort, an dem er sesshaft wird.
@@ -1675,9 +1672,9 @@ die Nachbarstadt geht.
 
 Weil damit ein Besitzverbot an einem Beschluss hängt, sind zwei Dinge zu klären:
 
-- **Was, wenn eine Stadt zumacht, während jemand mitten im Erwerb steht?** Wer die Frist
-  fast voll hat, verlöre sie. Naheliegend ist ein Stichtag: Wer bei Erlass schon dort
-  wohnt, führt den Erwerb zu Ende.
+- **Was, wenn eine Stadt zumacht, während jemand auf das Bürgergeld spart?** Mit dem Einkauf
+  gibt es keine Frist mehr, die verfallen könnte. Wer bei Erlass schon dort wohnt, sollte
+  sich trotzdem noch einkaufen dürfen, sonst trifft das Gesetz Leute, die längst dazugehören.
 - **Was genau ist verboten?** Nur das Bürgerwerden — nicht der Zuzug. Wenn zumachen auch
   hieße, dass niemand mehr zuwandert (Punkt 41), wäre die Wirkung ungleich größer als
   beabsichtigt, und eine Stadt könnte sich versehentlich die Arbeitskräfte abschneiden.
@@ -1686,10 +1683,17 @@ Weil damit ein Besitzverbot an einem Beschluss hängt, sind zwei Dinge zu kläre
 
 - **Was kostet der Wohnsitzwechsel?** Er darf kein Klick sein, sonst zieht man zur Wahl um.
   Eine Frist ist das naheliegende Mittel — wer wechselt, wählt erst beim übernächsten Mal.
-- **Wie lange dauert der Erwerb?** Das ist die eine Zahl, an der alles hängt. Zu kurz, und
-  der Filter wirkt nicht; zu lang, und ein Zuwanderer ist ein halbes Leben Bürger zweiter
-  Klasse. Ein Spieljahr oder zwei klingt richtig — lang genug, um Wahlen nicht zu kippen,
-  kurz genug, um einen Neuanfang nicht zu bestrafen.
+- **Wie hoch ist das Bürgergeld, und wo liegen die Grenzen?** Das ist die eine Zahl, an
+  der alles hängt, und sie ist ein Gesetz. Zu niedrig, und der Filter wirkt nicht: Wer eine
+  Wahl gewinnen will, kauft seinen Leuten das Bürgerrecht. Zu hoch, und ein Zuwanderer
+  bleibt ein Leben lang Knecht. Historisch lag es grob bei einem halben bis ganzen
+  Jahreslohn. Dazu: ein Mindestaufenthalt neben dem Geld (historisch oft ja), der
+  Nachlass bei Einheirat und ob eine Stadt das Bürgergeld für gesuchte Handwerke erlassen
+  darf.
+- **Kann man einem anderen das Bürgerrecht kaufen?** Ein Vater seinem Sohn, ein Meister
+  seinem Gesellen: ja, das ist Familie und Patronage. Ein Kandidat zwanzig Zuwanderern vor
+  der Wahl: Das ist dasselbe, nur in groß. Sichtbar in der Chronik muss es in jedem Fall
+  sein.
 - **Was ist mit dem Anfang?** Die Startbevölkerung und jeder neue Spieler brauchen einen
   Stand. Ein Neuling ohne Bürgerrecht kann nichts besitzen — das verschärft Punkt 14
   erheblich und muss zusammen mit ihm entschieden werden. Vermutlich beginnt man als
@@ -1698,13 +1702,13 @@ Weil damit ein Besitzverbot an einem Beschluss hängt, sind zwei Dinge zu kläre
   der Sinn der Entscheidung. Aber eine Stadt führte sonst Bürger, die seit drei
   Generationen fort sind. Dagegen spricht, dass ein Kontor in einer fernen Stadt genau dann
   etwas wert ist, wenn man nicht ständig hinreisen muss.
-- **Kann man es verlieren?** Bei schwerer Verfehlung — was dem Richteramt (Punkt 32) eine
+- **Kann man es verlieren?** Bei schwerer Verfehlung — was dem Stadtgericht (Punkt 32) eine
   zweite Strafe neben dem Turm gäbe. Dann greift, was oben zum Besitz steht: Zwangsverkauf
   mit Frist, denn ohne Frist wäre es eine Enteignung.
 - **Gilt es auch für NPCs?** Muss es, sonst hat die halbe Stadt Sonderrechte. Und
   NPC-Zuwanderer brauchen denselben Weg hinein.
 
-_Fertig, wenn:_ Ein Zuwanderer arbeitet ein Jahr, bevor er mitreden darf. (aus dem alten Phasenplan)
+_Fertig, wenn:_ Ein Zuwanderer spart auf das Bürgergeld, bevor er mitreden darf.
 
 ### 50. Zoll, Bannrechte und Bauordnung
 
@@ -1738,11 +1742,15 @@ ausmachte. Was dabei herauskam, steht hier, soweit es ein eigener Punkt ist. Was
 vorhandene Punkte anschließt, steht dort: Seuchen unter 5, die Kirche unter 39, das
 Zinsverbot unter 43, die fehlenden Waren unter 15.
 
-**Bewusst nicht neu verhandelt** werden die Abweichungen, die `KONZEPT.md` mit Absicht
-trifft: gleiche Rechte für alle Geschlechter, „es zählen Köpfe, nicht Münzen" (Wahlrecht für
-alle, Bürgerrecht nicht käuflich) und zwei gleichwertige Konfessionen. Sie sind
-Spielentscheidungen und keine Versehen. Sie stehen hier nur, damit klar ist, dass sie beim
-Abgleich aufgefallen sind.
+**Bewusst nicht angeglichen** werden gleiche Rechte für alle Geschlechter (Dominik,
+18.12.2026: unrealistisch, aber niemand soll gezwungen sein, Männer zu spielen) und das
+gleiche Stimmgewicht jedes Bürgers. Beides sind Spielentscheidungen und keine Versehen.
+
+**Am selben Tag gestrichen**, weil ungebaut und historisch daneben: Katholiken und
+Protestanten (jetzt Christen und Juden), die Kirche als Privatbetrieb (jetzt eine Stiftung
+mit Patronatsrecht), der gewählte Richter (jetzt Schultheiß und Schöffen), das Bürgerrecht
+ohne Einkauf (jetzt Bürgergeld und Eid) sowie Heiltrank und Gift. Die neue Fassung steht in
+`KONZEPT.md` und in den Punkten 15, 32, 39 und 49.
 
 Der Maßstab ist derselbe wie überall: Realismus, wo er Spiel erzeugt. Härte, die aus der
 Welt folgt, ist gewollt (siehe auch Punkt 122).
@@ -1830,8 +1838,9 @@ einem Kloster oder einem reichen Bürger. Er schuldet ihm Abgaben in Naturalien 
   Dörfern kommt der zweite oder dritte Bauernsohn, der nichts erbt, und das ist der
   historische Normalfall.
 - **„Stadtluft macht frei."** Wer Jahr und Tag in der Stadt lebte, ohne dass sein Herr ihn
-  zurückforderte, war frei. Das ist eine fertige Regel für das Bürgerrecht (Punkt 49), die
-  zur Festlegung „durch Bleiben, nicht durch Zahlen" passt.
+  zurückforderte, war frei. Frei heißt noch nicht Bürger: Erst wer frei ist, darf sich ins
+  Bürgerrecht einkaufen (Punkt 49). Damit hat der Weg vom Dorf in die Bürgerschaft zwei
+  Stufen, eine aus Zeit und eine aus Geld.
 - **Grundbesitz bekommt eine zweite Bedeutung.** Ein reich gewordener Bürger kauft ein Dorf
   und wird Grundherr. Das war der historische Weg nach oben und wäre ein Ziel für die
   Entfaltungsstufe jenseits der Werkstatt.
@@ -1876,8 +1885,10 @@ ist die Geschichte, wie sie ihm Recht um Recht abkauften oder abtrotzten.
 
 **Zu entscheiden:** ob der Stadtherr eine Figur ist (ein NPC-Haus, mit dem man verhandelt und
 in das man einheiraten kann) oder eine Regel ohne Gesicht. Die Figur ist reicher, braucht
-aber einen Adel, den es noch nicht gibt. Und wie sich ein Rat mit „Köpfe statt Münzen"
-verträgt: Ein gewählter Rat, auf den die Zünfte Anspruch erheben, wäre der Kompromiss.
+aber einen Adel, den es noch nicht gibt. Und wie sich ein Rat mit dem gleichen Stimmgewicht
+jedes Bürgers verträgt: Ein gewählter Rat, auf den die Zünfte Anspruch erheben, wäre der
+Kompromiss. Mit dem Stadtherrn wandert auch die Ernennung des Schultheißen zu ihm (Punkt
+32), und die Stadt kann sie ihm abkaufen.
 
 **Baut auf:** 32 (Ämter), 46 (Zünfte) für den Rat; 50 für die Privilegien.
 
@@ -1961,90 +1972,87 @@ Form. Säuglinge und Kinder trifft Krankheit zuerst (Punkt 130).
 
 ### 39. Religion, Kirche und Feste
 
-**Die Richtung steht** (`KONZEPT.md`, Abschnitte 13 und 14): Es gibt mehrere Religionen,
-zum Start Katholiken und Protestanten, mechanisch gleichwertig. Zugehörigkeit entsteht
-durch Taufe — als Erwachsener oder als Kind bei der Geburt. Die Wirkung liegt bei der
-Zuneigung: gleiche Konfession, höherer Grundwert. Feste ergeben sich aus dem Tick, nicht
-aus einer Tabelle.
+**Die Richtung steht** (`KONZEPT.md`, Abschnitte 13 und 14, umgestellt am 18.12.2026): Es
+gibt zwei Religionen, **Christen und Juden**, mechanisch gleichwertig. Zugehörigkeit
+entsteht bei der Geburt (Taufe bzw. Aufnahme in die Gemeinde), Übertritt ist möglich und
+sichtbar. Die Wirkung liegt bei der Zuneigung: gleiche Religion, höherer Grundwert. Die
+**Kirche gehört sich selbst**: Sie entsteht durch eine Stiftung, der Stifter und seine Erben
+erhalten das Patronatsrecht über die Pfarrstelle, und sie lebt von Pfründe, Gebühren und
+Stiftungen. Für Synagoge und jüdische Gemeinde gilt dasselbe. Feste ergeben sich aus dem
+Tick, nicht aus einer Tabelle.
+
+Bis zum 18.12.2026 standen hier Katholiken und Protestanten (die es erst ab 1517 gibt) und
+eine Kirche als privater Betrieb, den jemand besitzt und vererbt, mit Wettbewerb um
+Gläubige. Beides ist gestrichen.
 
 Zu entscheiden bleibt:
 
+- **Die Kirche als Eigentümerin.** `OWNER_TYPES` kennt heute `CHARACTER`, `CITY` und
+  `NONE`. Eine Kirche, die Gebäude und Land besitzt, braucht einen vierten Eigentümer — oder
+  eine Gemeinde als eigene Körperschaft, die dann auch die jüdische Gemeinde und später
+  Zünfte (Punkt 46) tragen könnte. Das Zweite ist mehr Bauarbeit und die bessere Bauart.
 - **Wie groß ist der Zuschlag?** Er steht neben Verwandtschaft und Hausbeziehung und muss
   sich zu ihnen verhalten. Zu groß, und die Stadt zerfällt in zwei Lager, die einander nie
-  wählen; zu klein, und die Konfession ist ein Abzeichen ohne Folgen. Das ist eine
+  wählen; zu klein, und die Religion ist ein Abzeichen ohne Folgen. Das ist eine
   Balancing-Frage (Punkt 16), aber eine mit politischer Sprengkraft.
-- **Wie kommt die erste Verteilung zustande?** Wenn alle Start-NPCs dieselbe Konfession
-  haben, gibt es nichts zu verteilen. Wenn sie gleich verteilt sind, hat die Stadt von
-  Anfang an einen Riss. Beides ist eine Setzung, und sie prägt die Startstadt stärker als
-  jede Gebäudeliste.
-- **Kann man wechseln?** Naheliegend ja — sonst ist die Taufe der Eltern ein
-  Lebensurteil. Aber ein Wechsel, der nichts kostet, macht die Konfession zur Tagesform:
-  Man tauft sich um, bevor man kandidiert. Denkbar sind Aktionspunkte, eine Frist, ein
-  Eintrag in der Chronik (den alle sehen), oder ein Verlust an Zuneigung bei denen, die
-  man verlässt. Das Letzte ist das eleganteste, weil es aus dem System selbst folgt.
-- **Was kostet welche Amtshandlung?** Die Kirche ist ein privater Betrieb
-  (`KONZEPT.md`, Abschnitt 13) und lebt von Taufe, Hochzeit, Begräbnis und Gottesdienst.
-  Damit ist der Preis eine Balancing-Frage mit einer Härte darin: Ein Begräbnis, das sich
-  ein Armer nicht leisten kann, ist eine Geschichte — oder eine Grausamkeit, je nachdem,
-  ob es einen Ausweg gibt. Naheliegend ist, dass das Nötige umsonst zu haben ist und nur
-  das Ansehnliche kostet.
-- **Setzt der Wirt den Preis selbst?** Bei Waren gilt das Festpreisprinzip, jeder Betrieb
-  legt seinen Preis fest. Für Leistungen sollte dasselbe gelten — dann unterbietet die
-  Kirche der Minderheit die der Mehrheit, und der Wettbewerb ist echt.
-- **Wer darf eine Kirche führen?** Dieselbe Frage wie bei jedem Handwerk (Punkt 34): Es
-  braucht wohl einen Geistlichen — den Eigentümer selbst oder einen Angestellten. Und
-  seine Konfession bestimmt die der Kirche, sonst wechselte ein Haus die Konfession seines
-  Baus wie einen Ladenanstrich.
+- **Wie kommt die erste Verteilung zustande?** Historisch war die jüdische Gemeinde einer
+  Stadt klein, wenige Familien. Eine Startstadt mit einer christlichen Mehrheit und zwei,
+  drei jüdischen Häusern wäre realistisch, macht die Minderheit aber sehr verletzlich. Das
+  ist eine Setzung, und sie prägt die Startstadt stärker als jede Gebäudeliste.
+- **Was kostet der Übertritt?** Ein Wechsel, der nichts kostet, macht die Religion zur
+  Tagesform. Vorgesehen ist ein Verlust an Zuneigung bei denen, die man verlässt, und ein
+  Eintrag in der Chronik. Historisch war der Übertritt zum Judentum verboten und
+  gefährlich, die Taufe eines Juden dagegen erwünscht. Ob das Spiel diese Asymmetrie
+  abbildet, ist offen; sie widerspräche der mechanischen Gleichwertigkeit.
+- **Das Patronatsrecht.** Wer stiftet, schlägt den Pfarrer vor, und das Recht vererbt sich.
+  Zu klären: Kann man es verkaufen (historisch ja)? Was, wenn das Patronatshaus erlischt —
+  fällt es an die Stadt? Und wer bestätigt den Vorschlag, solange es keinen Bischof gibt?
+- **Der Geistliche ohne Erben.** Christliche Geistliche heiraten nicht. Das macht die
+  Pfarrstelle zum Platz für Kinder, die nicht erben, und kostet das Haus eine Linie. Zu
+  klären: Darf ein Spielercharakter Geistlicher werden (dann endet mit ihm die Erbfolge,
+  falls er keine Geschwister hat)? Was geschieht mit seinem Vermögen beim Tod (historisch
+  oft an die Kirche)? Frauen und Männer können es gleichermaßen (Rechte hängen nicht am
+  Geschlecht).
+- **Was kostet welche Amtshandlung?** Taufe, Hochzeit und Begräbnis kosten Gebühren. Ein
+  Begräbnis, das sich ein Armer nicht leisten kann, ist eine Geschichte — oder eine
+  Grausamkeit, je nachdem, ob es einen Ausweg gibt. Naheliegend ist, dass das Nötige
+  umsonst zu haben ist und nur das Ansehnliche kostet. Wer den Satz setzt, ist offen: der
+  Pfarrer, der Patron oder ein Gesetz der Stadt.
+- **Geht der Zehnt an die Kirche?** Historisch ja, im Spiel ist er eine Stadtsteuer
+  (`TITHE`, gebaut). Wird er der Kirche zugeschlagen, hat sie ein Einkommen, das nicht an
+  Taufen hängt, und die Stadt braucht eine andere Haupteinnahme. Das ist ein Umbau an
+  Gebautem und braucht eine eigene Messung.
+- **Spital und Armenfürsorge.** Historisch fast ganz bei Kirche und frommen Stiftungen,
+  bei uns beim Bürgermeister (Almosen, Armenspeisung seit 0.11.0). Beides kann
+  nebeneinander stehen. Ein Spital als Stiftung eines reichen Bürgers (Punkt 51) wäre der
+  Weg, auf dem Ansehen und Seelenheil sich auszahlen.
 - **Braucht die Taufe eine Kirche?** Wenn ja, hat eine Stadt ohne Kirche eine ungetaufte
-  Bevölkerung — was gut ist (die erste Kirche lohnt sich) und schlecht (die Startstadt
-  hätte gar keine Konfession, bis jemand baut). Vermutlich braucht es zum Start eine
-  vorhandene Kirche, wie es die städtische Schmiede gibt.
+  Bevölkerung. Vermutlich braucht es zum Start eine vorhandene Kirche, wie es die städtische
+  Schmiede gibt, samt einem Patronatsrecht, das bei der Stadt liegt.
 - **Wie hoch darf die Abgabe für Andersgläubige sein?** Die **Stadtreligion** ist als
   Gesetzesart entschieden (`KONZEPT.md`, Abschnitt 5), samt der Grenze, dass sie nur Geld
   kostet und nie Rechte. Offen ist die Obergrenze — und sie ist heikler als die des
   Zehnten, weil eine Mehrheit sie gegen eine Minderheit setzt, die sich nicht wehren kann.
-  Zu hoch, und Auswanderung ist die einzige Antwort; das entvölkert Städte schneller, als
-  sie wachsen.
+  Historisch ist das die Judensteuer. Zu hoch, und Auswanderung ist die einzige Antwort;
+  das entvölkert Städte schneller, als sie wachsen.
 - **Wie schnell wandert man aus?** Die Auswanderung ist das Gegengewicht zur Stadtreligion
-  und trägt nur, wenn sie tatsächlich geschieht — also müssen NPCs sie vollziehen (Punkt
-  41). Ohne wandernde NPCs bleibt die Abgabe eine Einnahme ohne Folgen, und dann ist die
-  Regel kaputt.
+  und trägt nur, wenn sie tatsächlich geschieht — also müssen NPCs sie vollziehen (Punkte
+  41, 127). Ohne wandernde NPCs bleibt die Abgabe eine Einnahme ohne Folgen, und dann ist
+  die Regel kaputt.
 - **Was bewirkt ein Fest?** Naheliegend die Zuneigung: viele auf einmal treffen, statt
-  einen nach dem anderen zu besuchen. Zu klären ist, ob es Aktionspunkte kostet, ob die
-  Stadtkasse zahlt, und ob NPCs hingehen — ein Fest, auf dem niemand ist, ist keins.
+  einen nach dem anderen zu besuchen. Zu klären ist, ob es Aktionspunkte kostet, wer zahlt
+  (Stadtkasse, Kirche, Zunft), und ob NPCs hingehen — ein Fest, auf dem niemand ist, ist
+  keins.
 - **Welche Feste, und wann?** Erntedank nach der Ernte und ein Markttag sind gesetzt, weil
-  sie an vorhandene Mechaniken andocken. Die religiösen Feste brauchen einen Platz im
-  Jahr, der zu den Jahreszeiten passt, und je Konfession mindestens eines — sonst ist die
-  Gleichwertigkeit nur behauptet.
-
-**Aus dem Abgleich mit dem Mittelalter (18.12.2026)** — an drei Stellen weicht die Richtung
-deutlich von der Geschichte ab. Das ist kein Urteil über sie, aber es sollte entschieden
-sein und nicht nur passiert:
-
-- **Die Kirche als Privatbetrieb** ist das Unhistorischste im Konzept. Die mittelalterliche
-  Kirche war eine Institution mit eigenem Grundbesitz, Pfründen und eigener
-  Gerichtsbarkeit, oft der größte Grundherr der Gegend (siehe Punkt 132). Klöster waren
-  zugleich Wirtschaftsbetriebe, Schulen und Spitäler. Ein Mittelweg: Die Kirche bleibt ein
-  Betrieb, besitzt aber Land und lebt zu einem Teil von dessen Erträgen.
-- **Der Zehnt ging an die Kirche**, nicht an die Stadt. Im Spiel ist er heute eine Steuer
-  der Stadtkasse (`TITHE` in `law.logic.ts`). Wird er der Kirche zugeschlagen, hat sie
-  ein Einkommen, das nicht an Taufen hängt, und der Rat verliert einen Hebel, den er mit
-  dem Zehnt-Pendel aus Punkt 122 ohnehin schlecht bedient.
-- **Armenfürsorge, Spital und Schule** lagen fast ganz bei Kirche und frommen Stiftungen.
-  Bei uns macht das der Bürgermeister (Almosen, Schulgeld). Beides kann nebeneinander
-  stehen. Die Stiftung (Punkt 51) wäre der Weg, auf dem ein Bürger ein Spital errichtet.
-- **Katholiken und Protestanten** gibt es erst ab 1517, also in der Frühen Neuzeit. Fürs
-  Mittelalter wären Christen und **jüdische Gemeinden** die historische Paarung, mit allem,
-  was daran hing: das Zinsverbot und der Geldverleih (Punkt 43), Schutzgeld an den
-  Stadtherrn (Punkt 133), Ausgrenzung und Pogrome. Das ist schwerer Stoff, und die
-  Gleichwertigkeit der Konfessionen aus `KONZEPT.md` vertrüge sich damit nur, wenn die
-  Mehrheit die Ungleichheit über Gesetze herstellt und nicht die Regeln. Das kann die
-  Stadtreligion bereits.
+  sie an vorhandene Mechaniken andocken. Dazu Weihnachten und Ostern, Pessach und
+  Laubhüttenfest, Kirchweih als Fest der Pfarrei. Je Religion mindestens eines — sonst ist
+  die Gleichwertigkeit nur behauptet.
 
 Der Prüfstein bleibt derselbe wie bei Waren und Bauten: **Wo wirkt es?** Eine Kirche ohne
 Wirkung ist ein teures Haus mit einem Turm.
 
-_Fertig, wenn:_ Eine Stadt hat eine Mehrheit, eine Minderheit und einen Streit darüber. (aus dem alten Phasenplan)
+_Fertig, wenn:_ Eine Stadt hat eine Mehrheit, eine Minderheit und einen Streit darüber, und
+ein Haus hat eine Pfarrstelle zu vergeben.
 
 ## Laufend und nie fertig
 
@@ -2062,8 +2070,9 @@ und 4.6.
 
 **Die Richtung steht** (siehe `KONZEPT.md`, Abschnitt 8): Aus Fertigkeiten werden
 Berufe, jeder Beruf hat sein Gebäude und seine Rezepte. Skizziert sind der **Schmied**
-(Waffen, Rüstungen, Alltagsgerät aus Metall), der **Alchemist** (Heiltrank, Duftwasser,
-Gift) und der **Schneider** (Kleidung gegen Kälte, Kleidung für den Umgang mit anderen).
+(Waffen, Rüstungen, Alltagsgerät aus Metall), der **Alchemist** (Duftwasser,
+Stärkungstrank; Heiltrank und Gift am 18.12.2026 als Fantasy-Alchemie gestrichen, Heilung
+läuft über den Bader) und der **Schneider** (Kleidung gegen Kälte, Kleidung für den Umgang mit anderen).
 Weitere kommen dazu.
 
 **Mit Phase 4.10 gebaut:** die **Baukette** — Holzfäller und Steinmetz gewinnen Holz,
@@ -2119,8 +2128,8 @@ Alles davon unterliegt demselben Prüfstein wie unten: Jede Ware braucht eine Wi
 die Nahrung ist das leicht zu haben, wenn Abwechslung etwas zählt, etwa für die
 Zufriedenheit (Punkt 126) oder gegen Krankheit (Punkt 5).
 
-Offen bleiben die Erzeugnisse, deren Wirkung an fehlenden Systemen hängt: Heiltrank und
-Winterkleidung warten auf Krankheit (Punkt 5), Waffen, Rüstung und Gift auf den Kampf
+Offen bleiben die Erzeugnisse, deren Wirkung an fehlenden Systemen hängt: Winterkleidung
+und die Kunst des Baders warten auf Krankheit (Punkt 5), Waffen und Rüstung auf den Kampf
 (Punkt 6).
 
 Der Prüfstein bleibt derselbe wie bei Fertigkeiten und Persönlichkeitsachsen: **Wo wirkt
@@ -2129,8 +2138,8 @@ Systemen, die es noch nicht gibt:
 
 | Ware                    | wirkt auf             | wartet auf              |
 | ----------------------- | --------------------- | ----------------------- |
-| Heiltrank               | Krankheit             | Punkt 5                 |
-| Gift, Rüstung           | Kampf                 | Punkt 6                 |
+| Bader, Heilkräuter      | Krankheit             | Punkt 5                 |
+| Waffen, Rüstung         | Kampf                 | Punkt 6                 |
 | Duftwasser              | Zuneigung beim Werben | nichts — 4.3 steht      |
 | Winterkleidung          | Krankheit, Kälte      | Punkt 5, Jahreszeiten ✓ |
 | Kleidung fürs Auftreten | Zuneigung             | nichts — 4.3 steht      |
@@ -2207,9 +2216,11 @@ damit eine Stelle — wer eine größere Wache will, müsste ausbauen können, u
 heute nur ein privater Eigentümer. Ausbauen oder ein zweites danebenstellen sind zwei
 Wege zum selben Ziel; vermutlich braucht es nur einen.
 
-**Die Kirche gehört ausdrücklich nicht dazu** (Punkt 39): Sie ist ein privater Betrieb, der
-von Gottesdiensten, Hochzeiten und Begräbnissen lebt, kein Bau aus der Stadtkasse. Der
-**Friedhof** dagegen schon — der Ort gehört der Stadt, die Feier der Kirche.
+**Die Kirche gehört ausdrücklich nicht dazu** (Punkt 39): Sie gehört sich selbst, entsteht
+durch eine Stiftung und lebt von Pfründe, Gebühren und Stiftungen. Die Stadt kann eine
+stiften, dann aus der Stadtkasse und mit dem Patronatsrecht bei der Stadt. Der **Kirchhof**
+gehört zur Kirche, nicht zur Stadt (geändert am 18.12.2026; vorher war der Friedhof ein
+öffentlicher Bau).
 
 Der Prüfstein ist derselbe wie bei Waren und Fertigkeiten: **Wo wirkt der Bau?** Ein
 Brunnen gegen Seuchen setzt Punkt 5 voraus; eine Mauer gegen Räuber und ein Löschteich
