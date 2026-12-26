@@ -7,8 +7,10 @@ import {
 	foundingSites,
 	nameProblem,
 	siteProblem,
+	chooseVolunteers,
 	type Founder,
-	type SiteTile
+	type SiteTile,
+	type VolunteerCandidate
 } from '$lib/game/village.logic';
 import { hexSpiral } from '$lib/game/hex.logic';
 
@@ -97,5 +99,81 @@ describe('nameProblem', () => {
 		expect(nameProblem('A'.repeat(31))).toBe('TOO_LONG');
 		expect(nameProblem('<script>')).toBe('INVALID');
 		expect(nameProblem('Dorf 2')).toBe('INVALID');
+	});
+});
+
+describe('chooseVolunteers (0.17.0)', () => {
+	const frei = (id: string, courage: number, werte: Partial<VolunteerCandidate> = {}) => ({
+		id,
+		spouseId: null,
+		isAdult: true,
+		isNpc: true,
+		isSettled: false,
+		ownsHome: false,
+		holdsOffice: false,
+		courage,
+		...werte
+	});
+
+	it('nimmt die Mutigsten, höchstens acht', () => {
+		const leute = Array.from({ length: 12 }, (_, i) => frei(`p${i}`, 10 + i));
+		const gewaehlt = chooseVolunteers(leute);
+		expect(gewaehlt).toHaveLength(8);
+		expect(gewaehlt[0]).toBe('p11');
+		expect(gewaehlt).not.toContain('p0');
+	});
+
+	it('lässt die Vorsichtigen, die Sesshaften, die Amtsträger und die Kinder', () => {
+		expect(
+			chooseVolunteers([
+				frei('vorsichtig', -20),
+				frei('meister', 50, { isSettled: true }),
+				frei('schulze', 50, { holdsOffice: true }),
+				frei('kind', 50, { isAdult: false }),
+				frei('spieler', 50, { isNpc: false }),
+				frei('mutig', 30)
+			])
+		).toEqual(['mutig']);
+	});
+
+	it('wer ein Haus hat, geht erst nach den Besitzlosen — aber er geht', () => {
+		expect(chooseVolunteers([frei('haus', 90, { ownsHome: true }), frei('frei', 10)], 1)).toEqual([
+			'frei'
+		]);
+		expect(chooseVolunteers([frei('haus', 90, { ownsHome: true })])).toEqual(['haus']);
+	});
+
+	it('ein Paar entscheidet mit dem Mut beider im Mittel', () => {
+		expect(
+			chooseVolunteers([frei('a', 40, { spouseId: 'b' }), frei('b', -10, { spouseId: 'a' })])
+		).toEqual(['a', 'b']);
+		expect(
+			chooseVolunteers([frei('a', 10, { spouseId: 'b' }), frei('b', -30, { spouseId: 'a' })])
+		).toEqual([]);
+	});
+
+	it('Ehepaare gemeinsam oder gar nicht', () => {
+		expect(
+			chooseVolunteers([
+				frei('a', 40, { spouseId: 'b' }),
+				frei('b', 20, { spouseId: 'a' }),
+				frei('c', 50, { spouseId: 'd' }),
+				frei('d', 50, { spouseId: 'c', isSettled: true })
+			])
+		).toEqual(['a', 'b']);
+	});
+
+	it('ein Paar passt nicht mehr hinein, ein Einzelner schon', () => {
+		const gewaehlt = chooseVolunteers(
+			[frei('a', 40, { spouseId: 'b' }), frei('b', 40, { spouseId: 'a' }), frei('c', 10)],
+			2
+		);
+		expect(gewaehlt).toEqual(['a', 'b']);
+		expect(
+			chooseVolunteers(
+				[frei('a', 40, { spouseId: 'b' }), frei('b', 40, { spouseId: 'a' }), frei('c', 10)],
+				1
+			)
+		).toEqual(['c']);
 	});
 });

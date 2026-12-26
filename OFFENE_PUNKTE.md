@@ -1687,8 +1687,25 @@ die Familie kein Haus — die Gründerin tut als untätiger Spieler nichts, und 
 vierten Platz und baute darauf eine Werkstatt statt eines Hauses. Ungeprüft, woher das
 nachgekaufte Brot kam; einen Bäcker gibt es im Dorf nicht.
 
-**Als Nächstes:** Freiwillige, die mitziehen; NPCs, die selbst gründen; dann Reisen (41) und
-Handel durch Mitnehmen.
+**Freiwillige, gebaut mit 0.17.0 (26.12.2026).** Mit dem Gründer ziehen bis zu acht Erwachsene aus
+der alten Stadt, samt ihren Kindern unter sechzehn (`chooseVolunteers`):
+
+- **Wer von einem Betrieb, einer Pacht oder einem Amt lebt, bleibt.**
+- **Wer nichts besitzt, geht zuerst, wer nur ein Wohnhaus hat, danach** — das Haus behält er.
+  Die erste Fassung ließ nur Besitzlose ziehen; in Grünau besaßen am 26.12. aber 46 von 47
+  erwachsenen NPCs ein Haus, und mitgekommen wäre niemand.
+- **Die Mutigen zuerst** — die erste Handlung, an der der Mut hängt. Wer vorsichtig ist (Mut ≤ 0),
+  bleibt. Ehepaare ziehen gemeinsam, mit dem Mut beider im Mittel.
+- Das Dorf hat dafür eine zweite Gasse: acht Grundstücke statt vier.
+
+**Kontrollrunde** aus der Sicherung vom 24.12. (Spielerin gründet, 300 Ticks): Fünf zogen mit,
+Grünau ging von 77 auf 71 und stand am Ende bei 95 (Zuzug füllt nach). Im Dorf lebten am Ende
+sieben (eine Geburt), niemand starb; ein Freiwilliger baute gleich eine Zimmerei, später begann
+eine Schule. **Offen:** Ein Wohnhaus baute niemand, drei hatten am Ende ein Dach. Die Dorfkasse
+sank von 200 auf 63 — in gut hundert weiteren Ticks wäre sie leer. Und der Brotvorrat schrumpfte
+von 80 auf 49, ohne Bäckerei im Dorf.
+
+**Als Nächstes:** NPCs, die selbst gründen; dann Reisen (41) und Handel durch Mitnehmen.
 
 **Offen für die echte zweite Stadt:** wo neue Spieler anfangen (Punkt 49), Reisen (41) und
 Verbindungen zwischen Städten — `umlandOf` schließt Städte als Umland bereits aus.

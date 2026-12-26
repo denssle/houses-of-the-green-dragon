@@ -15,7 +15,8 @@ import { WORLD_ID } from '$lib/db/attributes/world.attributes';
 import { tileId } from '$lib/db/attributes/tile.attributes';
 import { findCityIds, findStartRegionId, seedWorld } from '$lib/db/seed';
 import { seededRoll } from '$lib/game/testRoll';
-import { TICKS_PER_YEAR } from '$lib/game/time';
+import { ageInYears, TICKS_PER_YEAR } from '$lib/game/time';
+import { Op } from 'sequelize';
 import { FOUNDING_BREAD, FOUNDING_MONEY, FOUNDING_PLANKS } from '$lib/game/village.logic';
 import { tickWorld } from '$lib/server/worldTick';
 import * as electionService from '$lib/server/service/electionService';
@@ -131,6 +132,25 @@ describe('Die Gründung', () => {
 		}
 		expect((await Character.findByPk(erwachsenesKind))!.dataValues.RegionId).toBe(gruenauId);
 		expect(await Employment.count({ where: { EmployeeCharacterId: gatte } })).toBe(0);
+	});
+
+	it('nimmt mutige Freiwillige ohne Besitz mit, aber keinen Vorsichtigen (0.17.0)', async () => {
+		const imDorf = await Character.findAll({
+			where: { RegionId: dorfId, id: { [Op.notIn]: [gruenderin, gatte, kind] } }
+		});
+		expect(imDorf.length).toBeGreaterThan(0);
+		expect(imDorf.length).toBeLessThanOrEqual(8);
+		for (const p of imDorf) {
+			expect(p.dataValues.role).toBe('NPC');
+			if (ageInYears(p.dataValues.birthTick, jetzt) >= 16) {
+				expect(p.dataValues.courage).toBeGreaterThan(0);
+			}
+		}
+		expect(await Event.count({ where: { kind: 'ARRIVED', RegionId: dorfId } })).toBeGreaterThan(0);
+	});
+
+	it('hat Platz für sie: zwei Gassen, acht Grundstücke', async () => {
+		expect(await Plot.count({ where: { RegionId: dorfId, type: 'BUILDING_LAND' } })).toBe(8);
 	});
 
 	it('macht die Gründerin zur Schulzin', async () => {

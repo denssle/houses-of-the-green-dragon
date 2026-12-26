@@ -171,7 +171,8 @@
 				<small>
 					Wer gründet, legt {f.needs.money} Münzen in die Dorfkasse, nimmt {f.needs.bread} Brote Proviant
 					und {f.needs.planks} Bretter fürs erste Haus mit und wird Schulze. Ehepartner und kleine Kinder
-					ziehen mit, eine Anstellung in der alten Stadt endet. Das tut man einmal im Leben.
+					ziehen mit, eine Anstellung in der alten Stadt endet. Dazu kommen bis zu acht Mutige aus der
+					Stadt, die dort weder Haus noch Betrieb haben. Das tut man einmal im Leben.
 				</small>
 			</p>
 			{#if f.status}

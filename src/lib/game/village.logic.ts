@@ -130,3 +130,89 @@ export function nameProblem(name: string): NameProblem | undefined {
 	if (!/^[\p{L}][\p{L} -]*[\p{L}]$/u.test(sauber)) return 'INVALID';
 	return undefined;
 }
+
+// --- Wer mitzieht (0.17.0) -------------------------------------------------------------
+
+/** Höchstens so viele Erwachsene ziehen außer der Familie des Gründers mit. */
+export const VOLUNTEERS_MAX = 8;
+
+/**
+ * Ab welchem Mut einer überhaupt mitgeht. Null ist die Mitte: Wer eher vorsichtig ist, bleibt,
+ * wo er sein Auskommen kennt — auch ohne Haus.
+ */
+export const VOLUNTEER_COURAGE = 0;
+
+export interface VolunteerCandidate {
+	id: string;
+	spouseId: string | null;
+	isAdult: boolean;
+	isNpc: boolean;
+	/** Hat er einen Betrieb oder eine Pacht? Dann bleibt er — davon lebt er. */
+	isSettled: boolean;
+	/** Besitzt er ein Wohnhaus? Dann geht er nur, wenn sich niemand Freieres findet. */
+	ownsHome: boolean;
+	/** Trägt er ein Amt in der alten Stadt? */
+	holdsOffice: boolean;
+	courage: number;
+}
+
+/**
+ * **Wer mit dem Gründer zieht** (0.17.0, Punkt 119) — die Ids der Erwachsenen.
+ *
+ * Beschlossen am 15.12.2026: fünf bis acht Freiwillige, am liebsten Leute ohne Haus und Betrieb.
+ * Hier heißt das:
+ *
+ * - **Wer von einem Betrieb oder einer Pacht lebt, bleibt**, ebenso wer ein Amt trägt: Davon
+ *   hängt die Stadt ab, und der Betrieb stünde sonst still.
+ * - **Wer nichts besitzt, geht zuerst; wer nur ein Wohnhaus hat, danach.** Das Haus behält er,
+ *   wie der Gründer das seine. Die erste Fassung ließ nur Besitzlose ziehen — und in Grünau
+ *   hatte im Dezember 2026 jeder Erwachsene bis auf einen ein Haus, mitgekommen wäre niemand.
+ * - **Die Mutigen zuerst** — die erste Handlung, an der der Mut hängt. Wer vorsichtig ist
+ *   (`VOLUNTEER_COURAGE`), geht gar nicht.
+ * - **Ehepaare gemeinsam oder gar nicht**, mit dem Mut beider im Mittel. Zählt der Partner nicht
+ *   als frei, bleibt auch der andere; und ein Paar nimmt zwei Plätze.
+ *
+ * Kinder unter sechzehn ziehen mit ihren Eltern und zählen nicht mit — das ist Sache des Dienstes.
+ */
+export function chooseVolunteers(
+	candidates: readonly VolunteerCandidate[],
+	max: number = VOLUNTEERS_MAX
+): string[] {
+	const nachId = new Map(candidates.map((c) => [c.id, c]));
+	const frei = (c: VolunteerCandidate | undefined): boolean =>
+		c !== undefined && c.isNpc && c.isAdult && !c.isSettled && !c.holdsOffice;
+
+	// Ein Paar ist eine Einheit; es entscheidet gemeinsam, mit dem Mut beider im Mittel.
+	const einheiten: { ids: string[]; courage: number; hausbesitz: boolean }[] = [];
+	const gesehen = new Set<string>();
+	for (const c of candidates) {
+		if (gesehen.has(c.id) || !frei(c)) continue;
+		if (c.spouseId) {
+			const partner = nachId.get(c.spouseId);
+			if (!frei(partner)) continue;
+			gesehen.add(c.id).add(partner!.id);
+			einheiten.push({
+				ids: [c.id, partner!.id],
+				courage: (c.courage + partner!.courage) / 2,
+				hausbesitz: c.ownsHome || partner!.ownsHome
+			});
+		} else {
+			gesehen.add(c.id);
+			einheiten.push({ ids: [c.id], courage: c.courage, hausbesitz: c.ownsHome });
+		}
+	}
+
+	einheiten.sort(
+		(a, b) =>
+			Number(a.hausbesitz) - Number(b.hausbesitz) ||
+			b.courage - a.courage ||
+			a.ids[0].localeCompare(b.ids[0])
+	);
+	const gewaehlt: string[] = [];
+	for (const einheit of einheiten) {
+		if (einheit.courage <= VOLUNTEER_COURAGE) continue;
+		if (gewaehlt.length + einheit.ids.length > max) continue;
+		gewaehlt.push(...einheit.ids);
+	}
+	return gewaehlt;
+}
