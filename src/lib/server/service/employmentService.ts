@@ -191,6 +191,10 @@ export async function takeJob(
 
 		const bewerber = await Character.findByPk(characterId, { transaction: t });
 		if (!bewerber) return { ok: false, reason: 'NO_SUCH_PERSON' } as const;
+		// **Angetreten wird vor Ort** (0.18.0, Punkt 41).
+		if (!(await vorOrt(bewerber.dataValues, buildingId))) {
+			return { ok: false, reason: 'WRONG_REGION' } as const;
+		}
 
 		// **Der Amtsinhaber tritt keine städtische Stelle an.** Sonst setzte er sich selbst
 		// den Höchstsold aus und hobe ihn ab — die Stadtkasse wäre eine zweite Börse. Bei
@@ -381,6 +385,11 @@ export async function workForEmployer(employeeId: string): Promise<ShiftResult> 
 		// endet mit ihm.
 		await endEmployment(employeeId, 'GONE');
 		return { ok: false, reason: 'NO_JOB_OFFERED' };
+	}
+	// **Gearbeitet wird vor Ort** (0.18.0): Wer verreist ist, steht nicht an der Werkbank.
+	const arbeiter = await Character.findByPk(employeeId);
+	if (arbeiter && !(await vorOrt(arbeiter.dataValues, gebaeude.id))) {
+		return { ok: false, reason: 'WRONG_REGION' };
 	}
 
 	// Angestellte machen das **erste** Erzeugnis des Betriebs: Wer wählt, ist der
@@ -644,6 +653,16 @@ export function currentSeason(tick: number) {
 }
 
 /** In welcher Stadt ein Gebäude steht — über sein Grundstück. */
+/** Ist er in der Stadt, zu der dieses Haus gehört? Ein Hof im Umland gehört zu seiner Stadt. */
+async function vorOrt(
+	person: Parameters<typeof characterService.whereabouts>[0],
+	buildingId: string
+): Promise<boolean> {
+	const region: string | undefined = await regionOf(buildingId);
+	if (!region) return true;
+	return (await regionService.cityOf(region)) === characterService.whereabouts(person);
+}
+
 async function regionOf(buildingId: string): Promise<string | undefined> {
 	const gebaeude = await Building.findByPk(buildingId);
 	if (!gebaeude?.dataValues.PlotId) return undefined;

@@ -388,6 +388,10 @@ export async function placeOffer(
 	return sequelize.transaction(async (t: Transaction) => {
 		const verkaeufer = await characterService.loadForAction(sellerId, tick, t);
 		if (!verkaeufer) return { ok: false, reason: 'NO_SUCH_PERSON' } as const;
+		// Verkauft auch (0.18.0): Den Stand schlägt auf, wer am Markt steht.
+		if (laden.cityId && laden.cityId !== characterService.whereabouts(verkaeufer.dataValues)) {
+			return { ok: false, reason: 'WRONG_REGION' } as const;
+		}
 
 		// **Am Markt verkauft einer aus allem, was ihm gehört** (5.67) — im eigenen Laden
 		// nur aus dessen Lager.
@@ -556,6 +560,10 @@ export async function buyFromOffer(
 		if (!kaeufer) return { ok: false, reason: 'NO_SUCH_PERSON' } as const;
 
 		const laden = await alsLaden(angebot.dataValues.BuildingId);
+		// **Gekauft wird vor Ort** (0.18.0, Punkt 41) — wer reist, kauft dort, wo er ankommt.
+		if (laden?.cityId && laden.cityId !== characterService.whereabouts(kaeufer.dataValues)) {
+			return { ok: false, reason: 'WRONG_REGION' } as const;
+		}
 		const steuersatz: number = laden?.cityId
 			? await lawService.rate(laden.cityId, 'SALES_TAX', t)
 			: 0;

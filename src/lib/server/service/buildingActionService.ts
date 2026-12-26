@@ -7,6 +7,8 @@ import { repairForHire, REPAIR_ACTION_POINT_COST } from '$lib/game/buildingActio
 import { CONDITION_MAX } from '$lib/game/building.logic';
 import * as buildingService from '$lib/server/service/buildingService';
 import * as characterService from '$lib/server/service/characterService';
+import * as regionService from '$lib/server/service/regionService';
+import { Character as CharacterModel } from '$lib/db/model/character';
 import * as employmentService from '$lib/server/service/employmentService';
 import * as skillService from '$lib/server/service/skillService';
 import * as worldService from '$lib/server/service/worldService';
@@ -60,6 +62,14 @@ async function fuerLohnHerrichten(characterId: string, buildingId: string): Prom
 	const gebäude = await buildingService.getBuilding(buildingId);
 	const regionId = await buildingService.getBuildingRegionId(buildingId);
 	if (!gebäude || !regionId) return { ok: false, reason: 'NOT_A_WORKPLACE' };
+	// **Vor Ort** (0.18.0, Punkt 41): Wer verreist ist, richtet hier nichts her.
+	const arbeiter = await CharacterModel.findByPk(characterId);
+	if (
+		arbeiter &&
+		(await regionService.cityOf(regionId)) !== characterService.whereabouts(arbeiter.dataValues)
+	) {
+		return { ok: false, reason: 'WRONG_REGION' };
+	}
 
 	// **Öffentliche Bauten immer, alles andere nur mit Auftrag** (5.27, Punkt 74). Ohne den
 	// Auftrag richtete jeder ungefragt fremde Häuser her und schickte die Rechnung — deshalb

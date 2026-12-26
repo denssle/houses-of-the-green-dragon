@@ -239,3 +239,22 @@ export async function update(character: Character): Promise<void> {
 		{ where: { id: character.id } }
 	);
 }
+
+/**
+ * **Wo einer gerade ist** (0.18.0, Punkt 41) — für jede Prüfung „seid ihr am selben Ort?".
+ *
+ * Bis zum Reisen war das immer der Wohnort. Jetzt ist es der Aufenthalt, und unterwegs ist man
+ * nirgends: Dann gibt es eine Kennung, die zu keinem Ort und keinem anderen Reisenden passt —
+ * zwei, die zur selben Stunde unterwegs sind, stehen deshalb nicht nebeneinander.
+ *
+ * Für NPCs ändert sich nichts: Sie reisen nicht, ihr Aufenthalt ist ihr Wohnort.
+ */
+export function whereabouts(person: {
+	id: string;
+	RegionId: string;
+	LocationRegionId: string | null;
+	TravelDestinationId: string | null;
+}): string {
+	if (person.TravelDestinationId !== null) return `unterwegs:${person.id}`;
+	return person.LocationRegionId ?? person.RegionId;
+}

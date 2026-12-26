@@ -1705,7 +1705,7 @@ eine Schule. **Offen:** Ein Wohnhaus baute niemand, drei hatten am Ende ein Dach
 sank von 200 auf 63 — in gut hundert weiteren Ticks wäre sie leer. Und der Brotvorrat schrumpfte
 von 80 auf 49, ohne Bäckerei im Dorf.
 
-**Als Nächstes:** NPCs, die selbst gründen; dann Reisen (41) und Handel durch Mitnehmen.
+**Als Nächstes:** NPCs, die selbst gründen; Reisen für Spieler kam mit 0.18.0 (Punkt 41).
 
 **Offen für die echte zweite Stadt:** wo neue Spieler anfangen (Punkt 49), Reisen (41) und
 Verbindungen zwischen Städten — `umlandOf` schließt Städte als Umland bereits aus.
@@ -1759,6 +1759,28 @@ _Fertig, wenn:_ Wer in einer anderen Stadt etwas will, ist erst einmal ein paar 
 - **Die Reihenfolge:** Aufenthalt (0.11.11) → zweite Stadt mit Verbindung zu Grünau → Reisen
   für Spieler samt der Liste, was Anwesenheit verlangt → Handel durch Mitnehmen (die Kammer
   reist mit) → später Karawanen (`shipment`, Punkt 120).
+
+**Reisen für Spieler, gebaut mit 0.18.0 (26.12.2026).** Auf der Karte steht, wo man ist und
+wohin es geht; der Weg kostet **zwei Stunden je Kachel** (gemessen zwischen den nächsten
+Kacheln zweier Orte), ein Dorf in drei Kacheln Abstand liegt also sechs Stunden entfernt.
+Unterwegs ist man **nirgends** (`whereabouts`), angekommen wird zu Beginn des Takts, vor
+allem anderen. Das Inventar reist mit, ein Fuhrwerk oder andere Kosten gibt es nicht,
+umkehren auch nicht — man reist zurück, wenn man angekommen ist.
+
+**Was Anwesenheit verlangt**, die Liste von oben, entschieden nach „Handgriff oder Anweisung":
+
+- **Handgriffe, vor Ort:** am Markt kaufen und verkaufen, eine Stelle antreten und arbeiten,
+  für Lohn herrichten, bauen, Land kaufen, pachten, werben, besuchen, beim Meister lernen,
+  ein Kind zur Schule schicken. Die Marktseite zeigt den Markt dort, wo man ist.
+- **Anweisungen, von überall:** Stellen ausschreiben, Preise im eigenen Laden setzen,
+  Gesetze, Wahl und Kandidatur am Wohnort. Die übrigen Seiten (Stellen, Grund, Rathaus)
+  zeigen weiter den Wohnort; wer dort eine Handlung versucht, während er fort ist, bekommt
+  „falscher Ort".
+
+NPCs reisen nicht; für sie fallen Aufenthalt und Wohnsitz zusammen, und die neuen Prüfungen
+greifen bei ihnen nie. **Kontrollrunde** aus der Sicherung vom 24.12. über 150 Ticks: kein
+einziger Fehlschlag wegen des Orts. **Offen:** Die übrigen Seiten zeigen den Wohnort, nicht
+den Aufenthalt; mit dem ersten Spieler, der regelmäßig reist, gehört das nachgezogen.
 
 ### 120. Fernhandel
 

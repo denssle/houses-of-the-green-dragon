@@ -40,6 +40,7 @@ import type {
 } from '$lib/db/attributes/building.attributes';
 import { Region as RegionModel } from '$lib/db/model/region';
 import * as characterService from '$lib/server/service/characterService';
+import * as regionService from '$lib/server/service/regionService';
 import * as electionService from '$lib/server/service/electionService';
 import * as skillService from '$lib/server/service/skillService';
 import * as tradeService from '$lib/server/service/tradeService';
@@ -442,6 +443,13 @@ export async function build(
 
 		const grundstück = await PlotModel.findByPk(plotId, { transaction: t, lock: t.LOCK.UPDATE });
 		if (!grundstück) return { ok: false, reason: 'PLOT_NOT_OWNED' } as const;
+		// **Gebaut wird vor Ort** (0.18.0, Punkt 41).
+		if (
+			(await regionService.cityOf(grundstück.dataValues.RegionId)) !==
+			characterService.whereabouts(bauherr.dataValues)
+		) {
+			return { ok: false, reason: 'WRONG_REGION' } as const;
+		}
 
 		const schonBebaut = await BuildingModel.count({ where: { PlotId: plotId }, transaction: t });
 		const grenzeErreicht = await limitReached(option, grundstück.dataValues.RegionId, t);

@@ -181,6 +181,15 @@ test.describe.serial('Ein Leben von vorn', () => {
 		await expect(page.getByText(/Münzen: \d+ von 200/)).toBeVisible();
 	});
 
+	test('sagt auf der Karte, wo man ist, und auf dem Markt, welcher es ist (0.18.0)', async () => {
+		await page.goto(BASIS + '/map');
+		await expect(page.getByRole('heading', { name: 'Reisen' })).toBeVisible();
+		await expect(page.getByText(/Du bist in Grünau/)).toBeVisible();
+
+		await page.goto(BASIS + '/market');
+		await expect(page.getByRole('heading', { name: 'Was in Grünau zu haben ist' })).toBeVisible();
+	});
+
 	test('meldet ab und lässt die Chronik trotzdem offen', async () => {
 		await page.goto(BASIS + '/');
 		await page.getByRole('button', { name: 'Abmelden' }).click();

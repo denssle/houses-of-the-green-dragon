@@ -152,7 +152,7 @@ export async function buyPlot(plotId: string, characterId: string): Promise<BuyR
 		}
 
 		const ergebnis = buyPlotLogic(
-			{ money: käufer.dataValues.money, regionId: käufer.dataValues.RegionId },
+			{ money: käufer.dataValues.money, regionId: characterService.whereabouts(käufer.dataValues) },
 			{
 				ownerCharacterId: grundstück.dataValues.OwnerCharacterId,
 				ownerType: grundstück.dataValues.ownerType,

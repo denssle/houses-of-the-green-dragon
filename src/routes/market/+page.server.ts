@@ -4,6 +4,7 @@ import * as buildingService from '$lib/server/service/buildingService';
 import * as tradeService from '$lib/server/service/tradeService';
 import { actionMessage } from '$lib/actionMessage';
 import * as lawService from '$lib/server/service/lawService';
+import * as regionService from '$lib/server/service/regionService';
 
 /**
  * Der Markt einer Stadt — alle Preisschilder auf einen Blick.
@@ -18,15 +19,24 @@ export const load: PageServerLoad = async ({ locals }) => {
 		error(404, 'Not Found');
 	}
 
+	// **Der Markt dort, wo man ist** (0.18.0, Punkt 41) — nicht der am Wohnort. Wer unterwegs
+	// ist, steht an keinem Markt.
+	const hier: string | null = character.travel ? null : character.locationRegionId;
+	if (!hier) {
+		return { traveling: true as const, offers: [], money: character.money };
+	}
 	return {
-		offers: await tradeService.getOffersInRegion(character.regionId, character.id),
+		traveling: false as const,
+		placeName: (await regionService.getRegion(hier))?.name,
+		atHome: hier === character.regionId,
+		offers: await tradeService.getOffersInRegion(hier, character.id),
 		// **Der Weg zum Marktplatz** (5.58). Diese Seite vergleicht Preise; ausgehängt wird
 		// in einem Laden oder am Marktplatz, und der ist ein Haus mit eigener Seite.
-		marketId: (await buildingService.getBuildingsInRegion(character.regionId)).find(
+		marketId: (await buildingService.getBuildingsInRegion(hier)).find(
 			(haus) => haus.optionId === tradeService.MARKET_OPTION_ID
 		)?.id,
-		stallFee: await lawService.rate(character.regionId, 'STALL_FEE'),
-		salesTax: await lawService.rate(character.regionId, 'SALES_TAX'),
+		stallFee: await lawService.rate(hier, 'STALL_FEE'),
+		salesTax: await lawService.rate(hier, 'SALES_TAX'),
 		money: character.money
 	};
 };

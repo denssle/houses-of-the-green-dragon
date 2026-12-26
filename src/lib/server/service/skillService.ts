@@ -138,7 +138,10 @@ export async function learnFrom(
 		if (!schueler) return { ok: false, reason: 'NO_SUCH_PERSON' } as const;
 
 		// Lernen heißt beisammen sein — dieselbe Prüfung wie beim Werben und Arbeiten.
-		if (schueler.dataValues.RegionId !== meister.dataValues.RegionId) {
+		if (
+			characterService.whereabouts(schueler.dataValues) !==
+			characterService.whereabouts(meister.dataValues)
+		) {
 			return { ok: false, reason: 'WRONG_REGION' } as const;
 		}
 

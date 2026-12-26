@@ -22,6 +22,7 @@ import type { NpcTick } from '$lib/server/service/npcService';
 import type { OrphanCare } from '$lib/server/service/orphanService';
 import type { Stipend, TaxRun } from '$lib/server/service/lawService';
 import { findCityIds } from '$lib/db/seed';
+import * as travelService from '$lib/server/service/travelService';
 
 /**
  * **Eine Stunde in dieser Welt — an einer Stelle.**
@@ -109,6 +110,9 @@ export async function tickWorld(tick: number, options: WorldTickOptions = {}): P
 	const { roll = Math.random, elapsedTicks = 1 } = options;
 	const stadtIds: string[] = options.cityIds ?? (await findCityIds());
 
+	// **Wer ankommt, zuerst** (0.18.0, Punkt 41): Wer zur vollen Stunde eintrifft, steht in
+	// dieser Stunde schon am Ziel. Verbraucht keinen Würfel — Messläufe bleiben, wie sie waren.
+	await travelService.arrive(tick);
 	const family = await familyService.advanceFamilies(tick, roll);
 	const npcs = await npcService.actForNpcs(tick);
 

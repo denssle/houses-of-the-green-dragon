@@ -161,6 +161,44 @@
 		{/if}
 	</ul>
 
+	{#if data.travel}
+		{@const t = data.travel}
+		<h3 class="mt-6">Reisen</h3>
+		{#if t.on}
+			<p>
+				Du bist unterwegs nach <b>{t.on.to}</b> und kommst
+				{t.on.in <= 1 ? 'zur nächsten Stunde' : `in ${t.on.in} Stunden`} an. Bis dahin bist du nirgends
+				— kein Markt, keine Arbeit.
+			</p>
+		{:else}
+			<p>
+				Du bist in <b>{t.here}</b>.
+				<small>
+					Unterwegs geht nichts, was Anwesenheit verlangt; was du dabeihast, kommt mit. Je Kachel
+					dauert der Weg zwei Stunden.
+				</small>
+			</p>
+			{#if t.destinations.length === 0}
+				<p><i>Von hier führt kein Weg zu einem anderen Ort.</i></p>
+			{:else}
+				<ul class="text-sm">
+					{#each t.destinations as ziel (ziel.id)}
+						<li class="flex flex-wrap items-center gap-2">
+							<form method="POST" action="?/travel" use:enhance>
+								<input type="hidden" name="destination" value={ziel.id} />
+								<button type="submit">Nach {ziel.name}</button>
+							</form>
+							<span>{ziel.ticks} Stunden{ziel.isHome ? ' — nach Hause' : ''}</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		{/if}
+		{#if form?.travelMessage}
+			<p class="text-red-800">{form.travelMessage}</p>
+		{/if}
+	{/if}
+
 	{#if data.founding}
 		{@const f = data.founding}
 		<h3 class="mt-6">Ein Dorf gründen</h3>

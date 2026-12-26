@@ -2,6 +2,10 @@ import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import * as mapService from '$lib/server/service/mapService';
 import * as villageService from '$lib/server/service/villageService';
+import * as regionService from '$lib/server/service/regionService';
+import * as travelService from '$lib/server/service/travelService';
+import * as worldService from '$lib/server/service/worldService';
+import type { TravelProblem } from '$lib/game/travel.logic';
 import {
 	FOUNDING_BREAD,
 	FOUNDING_MONEY,
@@ -23,6 +27,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	return {
 		tiles: await mapService.getMap(),
 		homeRegionId: character?.regionId ?? null,
+		travel: character ? await reiseStand(character) : null,
 		founding: character
 			? {
 					sites: await villageService.getFoundingSites(),
@@ -31,6 +36,34 @@ export const load: PageServerLoad = async ({ locals }) => {
 				}
 			: null
 	};
+};
+
+/** Wo er ist, wohin er unterwegs ist und wohin er könnte (0.18.0, Punkt 41). */
+async function reiseStand(character: NonNullable<App.Locals['currentCharacter']>) {
+	const name = async (id: string) => (await regionService.getRegion(id))?.name ?? '?';
+	if (character.travel) {
+		return {
+			on: {
+				to: await name(character.travel.destinationId),
+				in: Math.max(0, character.travel.arrivalTick - (await worldService.currentTick()))
+			},
+			here: null,
+			destinations: []
+		};
+	}
+	return {
+		on: null,
+		here: await name(character.locationRegionId),
+		destinations: await travelService.getDestinations(character.id)
+	};
+}
+
+const REISEGRUENDE: Record<TravelProblem | 'NO_SUCH_PERSON', string> = {
+	DEAD: 'Wer gestorben ist, reist nicht mehr.',
+	ALREADY_TRAVELING: 'Du bist schon unterwegs.',
+	ALREADY_THERE: 'Da bist du schon.',
+	NO_SUCH_PLACE: 'Dorthin führt kein Weg.',
+	NO_SUCH_PERSON: 'Dich gibt es nicht — oder nicht mehr.'
 };
 
 const GRUENDE: Record<
@@ -56,6 +89,14 @@ const GRUENDE: Record<
 };
 
 export const actions = {
+	travel: async ({ request, locals }) => {
+		if (!locals.currentCharacter) return fail(401, { message: 'Nicht angemeldet' });
+		const ziel = (await request.formData()).get('destination')?.toString();
+		if (!ziel) return fail(400, { travelMessage: 'Wohin soll es gehen?' });
+		const ergebnis = await travelService.startTravel(locals.currentCharacter.id, ziel);
+		if (!ergebnis.ok) return fail(400, { travelMessage: REISEGRUENDE[ergebnis.reason] });
+		return { departed: true };
+	},
 	found: async ({ request, locals }) => {
 		if (!locals.currentCharacter) return fail(401, { message: 'Nicht angemeldet' });
 		const formular = await request.formData();

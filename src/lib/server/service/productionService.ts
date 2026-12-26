@@ -145,9 +145,12 @@ export async function leasePlot(characterId: string, plotId: string): Promise<Le
 		const paechter = await characterService.loadForAction(characterId, tick, t);
 		if (!paechter) return { ok: false, reason: 'NO_SUCH_PERSON' } as const;
 		// Gepachtet wird im Umland der eigenen Stadt (0.11.10). Die Liste zeigt nur dieses;
-		// hier steht die Regel, damit sie nicht an der Oberfläche hängt.
+		// hier steht die Regel, damit sie nicht an der Oberfläche hängt. **Und vor Ort**
+		// (0.18.0): Wer gerade woanders ist, pachtet zu Hause nichts.
+		const stadtDerFlaeche: string = await regionService.cityOf(flaeche.dataValues.RegionId);
 		if (
-			(await regionService.cityOf(flaeche.dataValues.RegionId)) !== paechter.dataValues.RegionId
+			stadtDerFlaeche !== paechter.dataValues.RegionId ||
+			stadtDerFlaeche !== characterService.whereabouts(paechter.dataValues)
 		) {
 			return { ok: false, reason: 'WRONG_REGION' } as const;
 		}

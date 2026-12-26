@@ -241,9 +241,9 @@ export async function spendTimeWith(
 		const geplant = socialize(
 			{
 				actionPoints: besucher.dataValues.actionPoints,
-				regionId: besucher.dataValues.RegionId
+				regionId: characterService.whereabouts(besucher.dataValues)
 			},
-			{ regionId: anderer.dataValues.RegionId }
+			{ regionId: characterService.whereabouts(anderer.dataValues) }
 		);
 		if (!geplant.ok) return geplant;
 

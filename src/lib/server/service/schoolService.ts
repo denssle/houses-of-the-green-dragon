@@ -130,7 +130,7 @@ export async function attend(
 		if (ageInYears(kind.dataValues.birthTick, tick) >= AGE_OF_MAJORITY) {
 			return { ok: false, reason: 'TOO_YOUNG' } as const;
 		}
-		if (kind.dataValues.RegionId !== regionId) {
+		if (characterService.whereabouts(kind.dataValues) !== regionId) {
 			return { ok: false, reason: 'WRONG_REGION' } as const;
 		}
 

@@ -205,6 +205,9 @@ export async function foundVillage(
 		{
 			RegionId: dorfId,
 			LocationRegionId: dorfId,
+			// Wer gerade unterwegs war, ist jetzt angekommen — im eigenen Dorf (0.18.0).
+			TravelDestinationId: null,
+			travelArrivalTick: null,
 			HomeBuildingId: null,
 			arrivedTick: tick
 		},
