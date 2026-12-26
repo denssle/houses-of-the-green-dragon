@@ -723,6 +723,84 @@ zweite Werkstatt.
 wurden nur vier Häuser mehr begonnen, sie waren also nicht die einzige Bremse. Und NPCs verkaufen
 immer zum Grundpreis, Knappheit lohnt sich für niemanden.
 
+**Ausbaumaterial (0.14.2, 18.12.2026).** Live lagen 143 Bretter in Kammern und keines am Markt.
+Zwei Fehler steckten dahinter:
+
+- **Stückweise gekauft, nie fertig geworden.** Arme Werkstattbesitzer kauften Material für den
+  Werkstattausbau, sobald sie das nächste Stück bezahlen konnten — nicht das Ganze. Die billigen
+  Bretter kamen zuerst, Quader und Eisen nie. Jetzt kauft nur, wer das gesamte noch fehlende
+  Material bezahlen kann; wer das nicht kann, bietet Gekauftes am Markt an.
+- **Eigene Angebote zählten nicht.** Eine Steinmetzin brauchte acht Quader, und alle 266 am Markt
+  waren ihre eigenen. Die Suche übersprang sie. Jetzt nimmt man das eigene Schild ab.
+
+| 500 Ticks aus der Sicherung vom 18.12., Saat 1 / Saat 2 | 0.14.1    | 0.14.2    |
+| ------------------------------------------------------- | --------- | --------- |
+| Bretter am Markt am Ende                                | 67 / 265  | 711 / 823 |
+| Bretter in Kammern am Ende                              | 170 / 138 | 96 / 48   |
+| Renovierungen                                           | 493 / 452 | 610 / 601 |
+| Häuser begonnen                                         | 16 / 16   | 16 / 16   |
+
+**Nebenwirkung:** Weil die Quader-Nachfrage der unfertigen Ausbauten wegfiel, zahlte die
+Steinmetzhütte im Lauf 172- bzw. 208-mal keinen Lohn. Live zeigte sich das nicht.
+
+**Die leeren Plätze, Befund vom 24.12.2026.** 21 Plätze im Ortskern standen leer, alle mit
+Besitzer. Am Material lag es nicht mehr. Die Besitzer hatten ein Haus und einen zweiten Platz
+**auf Vorrat** gekauft, oft für eine bis fünfzehn Münzen bei Versteigerungen, auf die sonst keiner
+bot (die Regel stammte aus 0.8.2). Bauen konnten sie darauf nichts, was gebraucht wurde: Eine
+Werkstatt schlug das Spiel nur vor, wenn ein Handwerk fehlte oder knapp war, und gründen durfte
+sie nur, wer noch keine hatte. In Kurzläufen waren diese Besitzer 45 bis 49 von 50 Ticks
+„zufrieden“ — sie verfolgten schlicht kein Ziel. Entschieden: der zweite Betrieb, dazu kein Land
+mehr auf Vorrat. Grundstückshandel zwischen den Leuten (Punkt 118) bleibt außen vor.
+
+**Der zweite Betrieb (0.15.0, 25.12.2026).** Geändert:
+
+- **Wer gründet:** Ehrgeizige Werkstattbesitzer, deren Betriebe fertig ausgebaut und keine
+  Baustelle sind, wenn sie Grundstück und Material ganz bezahlen können und die Rücklage bleibt.
+  Der Schritt steht vor `CRAFT`, wie der Ausbau — sonst erreichte ihn kein laufender Betrieb.
+- **Was:** ein Betrieb, dessen Ware unter 25 Stück liegt und für dessen Zutat es mindestens vier
+  Durchgänge gibt, an dem gerade niemand baut, und **höchstens einer je Art auf 40 Erwachsene**
+  (`chooseSecondWorkshop` in `workshop.logic.ts`). Können geht vor Knappheit, dann der Preis.
+- **Stellen** schreibt ein Besitzer jetzt in jedem seiner Betriebe aus, nicht nur dort, wo er
+  selbst arbeitet.
+- **Kein Land auf Vorrat**, weder bei Versteigerungen noch zum Festpreis. Für Bauland bietet ein
+  Werkstattbesitzer nur noch, wenn er einen zweiten Betrieb gründen will.
+- **Erst reparieren, dann bauen.** Wer etwas instand zu setzen hat, fängt kein Haus an: Die
+  Angabe „Material fehlt“ meinte dann das Reparaturbrett, nicht die vier Bretter fürs Haus. Ein
+  Bäcker versuchte im Messlauf 191-mal vergeblich zu bauen. Der Fehler war alt und kam erst ans
+  Licht, als die Bauplätze anders verteilt wurden.
+
+**Was die Messungen zeigten.** Ohne Grenze gründete fast jeder Reiche eine Alchemistenküche — elf
+und neun am Ende, in Saat 2 waren alle Kräuter aufgebraucht, und die Küchen zahlten 175-mal keinen
+Lohn: Ein Trank bleibt knapp, solange ihn jemand kauft. Mit einer Grenze nach allen Einwohnern
+waren es noch vier, und die zahlten 138-mal keinen Lohn. Deshalb zählen jetzt nur Erwachsene.
+
+| 500 Ticks aus der Sicherung vom 24.12., Saat 1 / Saat 2 | 0.14.2     | 0.15.0     |
+| ------------------------------------------------------- | ---------- | ---------- |
+| Werkstätten neu gebaut                                  | 1 / 1      | 4 / 2      |
+| Alchemistenküchen am Ende                               | 1 / 1      | 3 / 2      |
+| Stellen angetreten                                      | 7 / 9      | 14 / 12    |
+| Renovierungen                                           | 552 / 614  | 721 / 513  |
+| Häuser begonnen                                         | 20 / 23    | 20 / 17    |
+| Hausbau scheitert an Brettern                           | 0 / 0      | 0 / 0      |
+| Lohnausfall Bäckerei                                    | 316 / 284  | 405 / 306  |
+| Lohnausfall Steinmetzhütte                              | 56 / 28    | 112 / 0    |
+| Lohnausfall Alchemistenküche                            | 0 / 0      | 0 / 0      |
+| Zuzug                                                   | 8 / 15     | 8 / 8      |
+| Stadtkasse am Ende                                      | 1798 / 491 | 1415 / 198 |
+
+Tode aus Not gab es in keinem Lauf. Die dritte Küche in Saat 1 baute jemand ohne Werkstatt über
+den alten Weg (Handwerk knapp), für den die Grenze nicht gilt. **Ungeklärt:** In Saat 2 zogen 8
+statt 15 Leute zu, und die Kasse endete niedriger; in Saat 1 blieb der Zuzug gleich. Die
+Lohnausfälle der Bäckerei streuen zwischen den Saaten, ein Zusammenhang mit dem zweiten Betrieb
+ist nicht belegt.
+
+**In der frischen Welt (300 Ticks) ändert sich nichts:** Dort hat noch niemand eine ausgebaute
+Werkstatt und Geld genug.
+
+**Weiter offen:** Die 21 alten Vorratsplätze bleiben leer — ihre Besitzer können sie nur an die
+Stadt zurückgeben, nicht verkaufen (Punkt 118), und eine Last auf leerem Grund gibt es noch nicht
+(Variante A oben).
+
 ### 115. Wer nichts absetzt, sattelt nicht um
 
 **Befund vom 02.10.2026.** Am Ende eines Laufs lagen 500 Bretter bei der Zimmerei, 617

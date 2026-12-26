@@ -125,6 +125,12 @@ export interface NpcState {
 	// --- Was zum Unternehmen gehört (4.13) --------------------------------------------
 	/** Gehört ihm eine Werkstatt? */
 	ownsWorkshop: boolean;
+	/**
+	 * **Gründet er einen zweiten Betrieb?** (0.15.0, Punkt 117) Wahr nur, wenn er schon einen hat,
+	 * ein Handwerk in Frage kommt (`chooseSecondWorkshop`) und er Grundstück und Material ganz
+	 * bezahlen kann. `workshopPrice` und das Werkstattmaterial meinen dann diesen Betrieb.
+	 */
+	secondWorkshop: boolean;
 	/** Hat er ein unbebautes eigenes Grundstück? */
 	hasFreePlot: boolean;
 	/** Wie viele eigene Grundstücke leer stehen (0.8.0). */
@@ -362,7 +368,7 @@ export function savingsGoal(state: NpcState): SavingsGoal | null {
 	//
 	// **Und nur, wenn sie zu bauen ist** (Punkt 87): Bis hierher sparte einer auf den Boden,
 	// ohne zu fragen, ob danach etwas darauf steht — und kaufte ihn auch.
-	if (!state.ownsWorkshop && isEnterprising(state.personality) && werkstattErreichbar(state)) {
+	if (werkstattGesucht(state) && werkstattErreichbar(state)) {
 		if (!state.hasFreePlot) return ziel('Grundstück für die Werkstatt', state.plotPrice);
 		// **Der Preis des Werkstattmaterials, nicht der des Hausmaterials** (5.62). Bis
 		// dahin stand hier `materialPrice`: die Bretter für die Kate, während es an
@@ -573,7 +579,7 @@ export function idleReason(state: NpcState): IdleReason {
 	// in `savingsTarget` und `entfaltung`. Stehen alle Handwerke, hat er nichts vor.
 	const willBauen: boolean =
 		(state.isMarried && !state.ownsHome && state.homePrice !== null) ||
-		(!state.ownsWorkshop && isEnterprising(state.personality) && state.workshopPrice !== null);
+		(werkstattGesucht(state) && state.workshopPrice !== null);
 	// **Und es muss wirklich unbezifferbar sein** (5.76). Seit der Bau selbst keine Münze
 	// mehr kostet, ist „kein Sparziel" auch der Zustand dessen, der alles beisammen hat —
 	// der baut im selben Tick und ist gar nicht müßig. Diagnostiziert wird deshalb nur der
@@ -612,8 +618,7 @@ export function idleDetail(state: NpcState, grund: IdleReason): string {
 				teile.push(`Haus: ${state.materialMissingItem ?? '?'} nicht am Markt`);
 			}
 			if (
-				!state.ownsWorkshop &&
-				isEnterprising(state.personality) &&
+				werkstattGesucht(state) &&
 				state.workshopPrice !== null &&
 				state.workshopMaterialMissing &&
 				state.workshopMaterialPrice === null
@@ -630,7 +635,7 @@ export function idleDetail(state: NpcState, grund: IdleReason): string {
 			return savingsGoal(state)?.art ?? 'unbekannt';
 		case 'CONTENT': {
 			const stand: string = state.isMarried ? 'verheiratet' : 'ledig';
-			if (state.ownsWorkshop) return `${stand}, hat eine Werkstatt`;
+			if (state.ownsWorkshop && !state.secondWorkshop) return `${stand}, hat eine Werkstatt`;
 			if (!isEnterprising(state.personality)) return `${stand}, nicht unternehmungslustig`;
 			if (state.workshopPrice === null) return `${stand}, kein Handwerk fehlt`;
 			// **Woran die Werkstatt hängt** (0.8.4) — dieselben Bedingungen wie in `entfaltung`,
@@ -667,13 +672,10 @@ function werkstattHakt(state: NpcState): string | undefined {
 	if (state.plotPrice === null) return 'kein Bauland zu haben';
 	if (uebrig < state.plotPrice) return 'Grundstück zu teuer';
 	if (werkstattErreichbar(state)) return undefined;
-	if (uebrig - state.plotPrice >= state.landReserve) return undefined;
-	// Weder baubar noch auf Vorrat haltbar — sagen, woran es am Bau hinge.
-	const fehlt: string =
-		state.workshopMaterialMissing && state.workshopMaterialPrice === null
-			? `${state.workshopMaterialMissingItem ?? '?'} nicht am Markt`
-			: 'nicht baubar';
-	return `${fehlt}, Rücklage reicht nicht für Land auf Vorrat`;
+	// Nicht baubar — sagen, woran es am Bau hinge. Auf Vorrat kauft seit 0.15.0 niemand mehr.
+	return state.workshopMaterialMissing && state.workshopMaterialPrice === null
+		? `${state.workshopMaterialMissingItem ?? '?'} nicht am Markt`
+		: 'nicht baubar';
 }
 
 /**
@@ -1064,6 +1066,23 @@ function entfaltung(state: NpcState): NpcAction | undefined {
 		}
 	}
 
+	// **Ein zweiter Betrieb** (0.15.0, Punkt 117) — an derselben Stelle wie der Ausbau und aus
+	// demselben Grund: Was hinter `CRAFT` und `HARVEST` steht, sieht ein laufender Betrieb nie.
+	// Ob er sich das leisten kann, ist mit `secondWorkshop` schon beantwortet, und zwar für das
+	// Ganze — Boden und Material. Wer nur das nächste Stück bezahlen kann, fängt nicht an
+	// (dieselbe Lehre wie beim Ausbaumaterial, 0.14.2).
+	if (state.ownsWorkshop && state.secondWorkshop && isEnterprising(state.personality)) {
+		if (!state.hasFreePlot) {
+			if (state.plotPrice !== null) return 'BUY_PLOT';
+		} else if (state.workshopMaterialMissing) {
+			if (state.workshopMaterialPrice !== null && kammerFrei(state)) {
+				return 'BUY_WORKSHOP_MATERIAL';
+			}
+		} else {
+			return 'BUILD';
+		}
+	}
+
 	// Herstellen, solange Zutaten da sind.
 	if (state.canCraft) return 'CRAFT';
 
@@ -1140,11 +1159,11 @@ function entfaltung(state: NpcState): NpcAction | undefined {
 		state.plotPrice !== null &&
 		uebrig >= state.plotPrice &&
 		isEnterprising(state.personality) &&
-		// **Für eine Werkstatt, die er bauen kann — oder auf Vorrat, wenn er ihn halten kann**
-		// (0.8.2, Punkt 87). Wer sie heute nicht bauen kann, aber genug übrig hat, kauft den
-		// Boden trotzdem und spart darauf. Gespart wird darauf nicht: Ein Vorrat ist, was man
-		// sich nebenher leistet, kein Ziel.
-		(werkstattErreichbar(state) || uebrig - state.plotPrice >= state.landReserve)
+		// **Für eine Werkstatt, die er bauen kann** (Punkt 87). Bis 0.15.0 kaufte er den Boden
+		// auch auf Vorrat, wenn er ihn halten konnte — und so standen in Grünau im Dezember 2026
+		// 21 Plätze leer, deren Besitzer nichts darauf vorhatten. Dieselbe Regel wie bei der
+		// Versteigerung (`bauabsicht`).
+		werkstattErreichbar(state)
 	) {
 		return 'BUY_PLOT';
 	}
@@ -1196,8 +1215,7 @@ function hilftErschliessen(state: NpcState): boolean {
 	if (!state.isAdult || state.actionPoints < REPAIR_ACTION_POINT_COST) return false;
 	if (!state.surveyAvailable || state.plotPrice !== null || state.hasFreePlot) return false;
 	const fuersHaus: boolean = state.isMarried && !state.ownsHome && state.homePrice !== null;
-	const fuerDieWerkstatt: boolean =
-		!state.ownsWorkshop && state.workshopPrice !== null && isEnterprising(state.personality);
+	const fuerDieWerkstatt: boolean = werkstattGesucht(state) && state.workshopPrice !== null;
 	return fuersHaus || fuerDieWerkstatt;
 }
 
@@ -1253,6 +1271,13 @@ export const ENTERPRISE_THRESHOLD = 20;
  * beim Sparen, beim Kauf des Bodens und in der Diagnose. Laufen die drei auseinander, kauft
  * einer Bauland, auf dem er nie baut, und `idleReason` nennt das Sparen.
  */
+/**
+ * Arbeitet er auf eine Werkstatt hin — die erste oder, seit 0.15.0, eine weitere?
+ */
+function werkstattGesucht(state: NpcState): boolean {
+	return (!state.ownsWorkshop || state.secondWorkshop) && isEnterprising(state.personality);
+}
+
 function werkstattErreichbar(state: NpcState): boolean {
 	return (
 		state.workshopPrice !== null &&
@@ -1334,6 +1359,14 @@ function eigenesDach(state: NpcState): NpcAction | undefined {
 	// Dieselbe Regel steht ein paar Zeilen weiter oben schon geschrieben — laufen Sparen
 	// und Handeln auseinander, spart einer auf etwas, das er nie tut.
 	const uebrig: number = state.money - desiredReserve(state.personality, state.foodPrice);
+
+	// **Erst instand setzen, dann bauen** (0.15.0). Steht etwas zur Reparatur an, meint
+	// `materialMissing` das Material dafür — ein Brett statt der vier fürs Haus. Bis hierher
+	// las der Hausbau dieselbe Angabe: Ein Bäcker mit baufälliger Backstube, einem Brett in der
+	// Kammer und einem Bauplatz versuchte im Messlauf 191-mal zu bauen und scheiterte jedes Mal
+	// an `NOT_IN_STOCK`. Die Reparatur kommt oben in der Sicherheitsstufe dran, sobald Kraft und
+	// Geld reichen.
+	if (state.repairNeeded) return undefined;
 
 	if (state.materialMissing) {
 		return state.materialPrice !== null && uebrig >= state.materialPrice && kammerFrei(state)

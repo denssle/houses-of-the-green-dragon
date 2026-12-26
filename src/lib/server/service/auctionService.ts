@@ -26,14 +26,11 @@ import {
 } from '$lib/game/auction.logic';
 import { Building } from '$lib/db/model/building';
 import { AGE_OF_MAJORITY, ageInYears, TICKS_PER_YEAR } from '$lib/game/time';
-import { landReserve } from '$lib/game/law.logic';
-import { PLOT_PRICE } from '$lib/game/economy';
 import type { BuildingTemplate } from '$lib/model/buildingTemplate';
 import * as buildingService from '$lib/server/service/buildingService';
 import * as characterService from '$lib/server/service/characterService';
 import * as chronicleService from '$lib/server/service/chronicleService';
 import * as electionService from '$lib/server/service/electionService';
-import * as lawService from '$lib/server/service/lawService';
 import * as nameService from '$lib/server/service/nameService';
 import * as regionService from '$lib/server/service/regionService';
 import * as skillService from '$lib/server/service/skillService';
@@ -660,21 +657,23 @@ async function bauabsicht(characterId: string, regionId: string): Promise<BidInt
 	const hat = (typ: string): boolean =>
 		eigene.some((eigenes) => buildingService.getBuildingOption(eigenes.optionId)?.type === typ);
 	if (!hat('RESIDENCE')) return 'MEDIUM';
-	if (hat('CRAFT')) return 'NONE';
 
-	// **Für eine Werkstatt, die er bauen kann, bietet er normal** (0.8.0, Punkt 87).
+	// **Wer schon einen Betrieb hat, bietet für den zweiten** (0.15.0, Punkt 117).
 	//
 	// Dynamisch geladen, weil `npcService` diesen Dienst selbst einbindet.
-	const { werkstattErreichbarFuer } = await import('$lib/server/service/npcService');
-	if (await werkstattErreichbarFuer(characterId, regionId)) return 'MEDIUM';
+	const npc = await import('$lib/server/service/npcService');
+	if (hat('CRAFT'))
+		return (await npc.zweiterBetriebFuer(characterId, regionId)) ? 'MEDIUM' : 'NONE';
 
-	// **Sonst auf Vorrat, und nur niedrig** (0.8.2) — wenn er nach dem Gebot noch hält, was
-	// `landReserve` verlangt. Dieselbe Regel wie beim Kauf zum Festpreis in `npc.logic`.
-	const person = await Character.findByPk(characterId, { attributes: ['money'] });
-	const geld: number = person?.dataValues.money ?? 0;
-	const satz: number = await lawService.rate(regionId, 'PROPERTY_TAX');
-	const nachDemGebot: number = geld - npcBidLimit(geld, 'LOW');
-	return nachDemGebot >= landReserve(satz, grund.length + 1, PLOT_PRICE) ? 'LOW' : 'NONE';
+	// **Für eine Werkstatt, die er bauen kann, bietet er normal** (0.8.0, Punkt 87).
+	if (await npc.werkstattErreichbarFuer(characterId, regionId)) return 'MEDIUM';
+
+	// **Auf Vorrat bietet niemand mehr** (0.15.0). Bis dahin bot, wer ein Haus und keinen Plan
+	// hatte, niedrig mit, solange seine Rücklage hielt — und weil sonst kaum einer bot, gewann
+	// er: In Grünau gingen so Bauplätze für eine Münze an Leute, die nie darauf bauten, und im
+	// Dezember 2026 lagen 21 davon leer. Was keiner will, bleibt bei der Stadt und geht zum
+	// Festpreis an den, der es braucht.
+	return 'NONE';
 }
 
 /**

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { chooseWorkshop, inputPurchase, type WorkshopOption } from '$lib/game/workshop.logic';
+import {
+	chooseSecondWorkshop,
+	chooseWorkshop,
+	inputPurchase,
+	type SecondWorkshopOption,
+	type WorkshopOption
+} from '$lib/game/workshop.logic';
 
 const betrieb = (id: string, werte: Partial<WorkshopOption> = {}): WorkshopOption => ({
 	id,
@@ -75,5 +81,47 @@ describe('Wie viel Zutat einer auf einmal kauft', () => {
 
 	it('kauft nicht mehr, als in die Kammer passt', () => {
 		expect(inputPurchase({ ...markt, inventoryFree: 3 })).toBe(3);
+	});
+});
+
+describe('chooseSecondWorkshop (0.15.0)', () => {
+	const kueche: SecondWorkshopOption = {
+		optionId: 12,
+		price: 210,
+		stock: 12,
+		inputStock: 4800,
+		inputPerCycle: 3,
+		skill: 0,
+		underConstruction: false,
+		existing: 1
+	};
+	const baeckerei: SecondWorkshopOption = { ...kueche, optionId: 5, price: 220, stock: 1000 };
+
+	it('wählt, was knapp ist und wofür es Zutaten gibt', () => {
+		expect(chooseSecondWorkshop([baeckerei, kueche], 80)?.optionId).toBe(12);
+	});
+
+	it('baut nichts, wovon die Stadt genug hat', () => {
+		expect(chooseSecondWorkshop([baeckerei], 80)).toBeUndefined();
+	});
+
+	it('baut nichts, dessen Zutat fehlt', () => {
+		expect(chooseSecondWorkshop([{ ...kueche, inputStock: 5 }], 80)).toBeUndefined();
+	});
+
+	it('wartet, solange schon einer an so einem baut', () => {
+		expect(chooseSecondWorkshop([{ ...kueche, underConstruction: true }], 80)).toBeUndefined();
+	});
+
+	it('nimmt das Handwerk, das er kann, vor dem knapperen', () => {
+		const muehle: SecondWorkshopOption = { ...kueche, optionId: 4, stock: 20, skill: 5 };
+		expect(chooseSecondWorkshop([kueche, muehle], 80)?.optionId).toBe(4);
+	});
+
+	it('gründet nicht mehr, als die Stadt trägt', () => {
+		// Achtzig Erwachsene tragen zwei Küchen: Der zweiten steht nichts im Weg, der dritten schon.
+		expect(chooseSecondWorkshop([kueche], 80)?.optionId).toBe(12);
+		expect(chooseSecondWorkshop([{ ...kueche, existing: 2 }], 80)).toBeUndefined();
+		expect(chooseSecondWorkshop([{ ...kueche, existing: 2 }], 81)?.optionId).toBe(12);
 	});
 });

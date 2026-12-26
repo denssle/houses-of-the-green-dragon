@@ -243,3 +243,46 @@ describe('Ausbaumaterial (0.14.2)', () => {
 		expect(getan).toContain('UPGRADE_WORKSHOP');
 	});
 });
+
+describe('Ein zweiter Betrieb (0.15.0)', () => {
+	it('gründet, wer Geld hat, eine Alchemistenküche, wenn Kräuter da sind und Tränke fehlen', async () => {
+		// Grünau im Dezember 2026: 4800 Kräuter am Markt, zwölf Tränke, und daneben fünf Leute
+		// mit zusammen über 5000 Münzen, die nichts vorhatten.
+		const hartmut = await unternehmer();
+		await Character.update({ ambition: 80, diligence: 80 }, { where: { id: hartmut } });
+		// Schon ausgebaut — sonst ginge der Ausbau vor.
+		await betrieb(hartmut, BAECKEREI, 'a-baeckerei');
+		await Building.update({ level: 2 }, { where: { id: 'a-baeckerei' } });
+		await Inventory.create({ CharacterId: hartmut, itemId: 'FLOUR', quantity: 4 });
+		await amMarkt('HERBS', 500, 2);
+		await amMarkt('BREAD', 500, 4);
+		await amMarkt('PLANK', 50, 6);
+		await amMarkt('BLOCK', 50, 8);
+		await amMarkt('IRON', 50, 9);
+
+		// Er wohnt in der Unterkunft und trägt das Material in mehreren Gängen heim.
+		const getan = await handeln(hartmut, 16);
+
+		expect(getan).toContain('BUY_PLOT');
+		expect(getan).toContain('BUILD');
+		const neu = await Building.findOne({
+			where: { OwnerCharacterId: hartmut, optionId: ALCHEMISTENKUECHE }
+		});
+		expect(neu).not.toBeNull();
+	});
+
+	it('gründet nichts, wovon die Stadt genug hat', async () => {
+		const hartmut = await unternehmer();
+		await Character.update({ ambition: 80, diligence: 80 }, { where: { id: hartmut } });
+		// Schon ausgebaut — sonst ginge der Ausbau vor.
+		await betrieb(hartmut, BAECKEREI, 'a-baeckerei');
+		await Building.update({ level: 2 }, { where: { id: 'a-baeckerei' } });
+		await Inventory.create({ CharacterId: hartmut, itemId: 'FLOUR', quantity: 4 });
+		await amMarkt('BREAD', 500, 4);
+
+		const getan = await handeln(hartmut, 4);
+
+		expect(getan).not.toContain('BUY_PLOT');
+		expect(getan).not.toContain('BUILD');
+	});
+});

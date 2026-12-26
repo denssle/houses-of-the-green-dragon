@@ -3,13 +3,17 @@ import {
 	chooseWorkshop,
 	inputPurchase,
 	SCARCE_BELOW,
-	type WorkshopOption
+	type WorkshopOption,
+	chooseSecondWorkshop,
+	SECOND_WORKSHOP_BELOW,
+	type SecondWorkshopOption
 } from '$lib/game/workshop.logic';
 import { landReserve } from '$lib/game/law.logic';
 import { seededRoll } from '$lib/game/testRoll';
 import { garmentIntact } from '$lib/game/attire.logic';
 import { CAMPAIGN_TICKS, isSettled, npcChoice } from '$lib/game/election.logic';
 import * as householdService from '$lib/server/service/householdService';
+import * as worldService from '$lib/server/service/worldService';
 import { Op } from 'sequelize';
 import { Region } from '$lib/db/model/region';
 import { levelOf, upgradePrice } from '$lib/model/buildingTemplate';
@@ -861,8 +865,8 @@ async function handelnd(
 			// wäre großzügig auf Kosten des eigenen Ertrags.
 			return buch(
 				'OFFER_JOB',
-				lage.workshopId
-					? await employmentService.offerJob(npcId, lage.workshopId, TAGELOHN)
+				lage.jobWorkshopId
+					? await employmentService.offerJob(npcId, lage.jobWorkshopId, TAGELOHN)
 					: undefined
 			);
 
@@ -922,6 +926,8 @@ async function lageAufnehmen(
 			cheapestGarment?: { id: string; quantity: number; pricePerUnit: number };
 			cheapestTonic?: { id: string; quantity: number; pricePerUnit: number };
 			workshopId?: string;
+			/** Der Betrieb, in dem er eine Stelle aushängen will (0.15.0). */
+			jobWorkshopId?: string;
 			/** Was er dort herstellt — bei mehreren Rezepten das, wofür die Zutaten reichen (0.14.1). */
 			craftItemId?: string;
 			/** Welcher Betrieb ausgebaut wird — nicht unbedingt der, in dem er heute arbeitet. */
@@ -1061,8 +1067,25 @@ async function lageAufnehmen(
 	const freieFlaechen = flaechen.filter((flaeche) => !flaeche.leased && flaeche.resourceType);
 	const freieFlaeche =
 		freieFlaechen.find((flaeche) => gebraucht.includes(flaeche.resourceType!)) ?? freieFlaechen[0];
+	// **Wer schon einen Betrieb hat, darf einen zweiten gründen** (0.15.0, Punkt 117) — wenn er
+	// unternehmend ist, keiner seiner Betriebe gerade Baustelle ist und er alles bezahlen kann.
+	const zweiter =
+		werkstatt && isEnterprising(werte) && !werkstaetten.some(isUnderConstruction)
+			? await zweiterBetrieb(haeuserDerStadt, werte.RegionId, nachschlag, tick)
+			: undefined;
+	const zweiterBezahlbar: boolean =
+		zweiter !== undefined &&
+		werte.money - desiredReserve(werte, brot.basePrice) >=
+			(grundstuecke.some((flaeche) => !flaeche.hasBuilding)
+				? 0
+				: freiesBauland
+					? PLOT_PRICE
+					: Infinity) +
+				(await zweiterBetriebMaterial(zweiter.optionId, besitz, baustoff));
 	const werkstattLuecke = werkstatt
-		? undefined
+		? zweiterBezahlbar
+			? zweiter
+			: undefined
 		: await fehlendeWerkstatt(haeuserDerStadt, npcId, werte.RegionId, nachschlag);
 
 	// Ein eigenes Dach und was daran hängt (4.14).
@@ -1170,10 +1193,18 @@ async function lageAufnehmen(
 		: undefined;
 	// **Im Rohbau wird niemand eingestellt** (0.8.4) — `offerJob` lehnt mit
 	// `UNDER_CONSTRUCTION` ab, und bis dahin versuchte der Bauherr es jeden Tick aufs Neue.
-	const stelleFrei =
-		werkstatt && !isUnderConstruction(werkstatt)
-			? await employmentService.hasUnofferedPosition(werkstatt)
-			: false;
+	//
+	// **Und in jedem seiner Betriebe** (0.15.0): Bis hierher suchte einer nur dort Leute, wo er
+	// heute selbst arbeitete — wer einen zweiten Betrieb gründete, hätte ihn allein betrieben.
+	let stellenBetrieb: string | undefined;
+	for (const haus of werkstatt ? [werkstatt, ...werkstaetten] : []) {
+		if (isUnderConstruction(haus)) continue;
+		if (await employmentService.hasUnofferedPosition(haus)) {
+			stellenBetrieb = haus.id;
+			break;
+		}
+	}
+	const stelleFrei: boolean = stellenBetrieb !== undefined;
 	// In einem Rohbau steht keine Werkbank — er zählt als eigene Werkstatt (sonst baute
 	// sein Besitzer eine zweite), aber herstellen lässt sich darin nichts.
 	const herstellbar: string | undefined =
@@ -1341,6 +1372,7 @@ async function lageAufnehmen(
 			// Die fünfte Stufe (4.13).
 			ownsWorkshop: werkstatt !== undefined,
 			hasFreePlot: grundstuecke.some((flaeche) => !flaeche.hasBuilding),
+			secondWorkshop: werkstatt !== undefined && werkstattLuecke !== undefined,
 			emptyPlots: leereGrundstuecke.length,
 			plotTaxDueSoon: steuerNaht,
 			materialMissingItem: fehltMaterial?.itemId ?? null,
@@ -1419,6 +1451,7 @@ async function lageAufnehmen(
 		upgradeMaterialOffer: ausbauBaustoff,
 		upgradeMaterialCount: fehltAusbauMaterial?.quantity ?? 0,
 		workshopId: werkstatt?.id,
+		jobWorkshopId: stellenBetrieb,
 		craftItemId: herstellbar,
 		upgradeWorkshopId: ausbauWerkstatt?.id,
 		workshopOptionId: werkstattLuecke?.optionId,
@@ -2303,6 +2336,133 @@ async function kreditbedarf(
 		lage.state.money - desiredReserve(lage.state.personality, lage.state.foodPrice);
 	if (uebrig >= ziel.preis) return undefined;
 	return { art: ziel.art, luecke: ziel.preis - Math.max(0, uebrig), pfandwert: lage.pfandwert };
+}
+
+/**
+ * **Welcher zweite Betrieb in Frage käme** (0.15.0) — gesammelt für `chooseSecondWorkshop`.
+ *
+ * Gefragt wird nur nach Handwerken, deren Ware knapp ist; alle anderen kosten keine Abfrage
+ * nach ihren Zutaten.
+ */
+async function zweiterBetrieb(
+	haeuser: Haus[],
+	regionId: string,
+	nachschlag: Nachschlag,
+	tick?: number
+): Promise<{ optionId: number; price: number } | undefined> {
+	const { erwachsene, handwerke } = await handwerksLage(regionId, tick);
+	const optionen: SecondWorkshopOption[] = [];
+	for (const { vorlage, bestand, zutat } of handwerke) {
+		optionen.push({
+			optionId: vorlage.optionId,
+			price: levelOf(vorlage, 1).price,
+			stock: bestand,
+			inputStock: zutat.stock,
+			inputPerCycle: zutat.perCycle,
+			skill: vorlage.skill ? await nachschlag.koennen(vorlage.skill) : 0,
+			// Aus den Häusern dieser Lageaufnahme, nicht aus dem Zwischenspeicher: Wer im selben
+			// Tick zu bauen anfängt, soll den Nächsten schon abhalten.
+			underConstruction: haeuser.some(
+				(haus) => haus.optionId === vorlage.optionId && haus.underConstruction
+			),
+			existing: haeuser.filter(
+				(haus) => haus.optionId === vorlage.optionId && haus.ownerType === 'CHARACTER'
+			).length
+		});
+	}
+	const wahl = chooseSecondWorkshop(optionen, erwachsene);
+	return wahl ? { optionId: wahl.optionId, price: wahl.price } : undefined;
+}
+
+type Handwerkslage = {
+	erwachsene: number;
+	handwerke: {
+		vorlage: BuildingTemplate;
+		bestand: number;
+		zutat: { stock: number; perCycle: number };
+	}[];
+};
+
+/** Einmal je Tick und Stadt (0.15.0) — die Bestände ändern sich in einer Stunde kaum. */
+let handwerksSpeicher: { schluessel: string; lage: Promise<Handwerkslage> } | undefined;
+
+/**
+ * **Was die Stadt an Handwerken knapp hat** — für alle Werkstattbesitzer derselbe Blick. Bis
+ * dahin fragte ihn jeder für sich, und der Lauf wurde um ein Fünftel langsamer.
+ */
+function handwerksLage(regionId: string, tick?: number): Promise<Handwerkslage> {
+	const schluessel: string = `${regionId}:${tick}`;
+	if (tick !== undefined && handwerksSpeicher?.schluessel === schluessel) {
+		return handwerksSpeicher.lage;
+	}
+	const lage = (async (): Promise<Handwerkslage> => {
+		const handwerke: Handwerkslage['handwerke'] = [];
+		for (const vorlage of buildingService.getBuildingOptions()) {
+			const rezept = vorlage.type === 'CRAFT' ? vorlage.recipes?.[0] : undefined;
+			if (!rezept || rezept.input.length === 0) continue;
+			const bestand: number = await inDerStadt(vorlage, regionId);
+			// Was nicht knapp ist, kostet keine Frage nach seinen Zutaten.
+			if (bestand >= SECOND_WORKSHOP_BELOW) continue;
+
+			// Die knappste Zutat, gemessen an dem, was ein Durchgang von ihr braucht.
+			let zutat = { stock: Infinity, perCycle: 1 };
+			for (const posten of rezept.input) {
+				const da: number = await supplyService.warenbestand(regionId, posten.itemId);
+				if (da / posten.quantity < zutat.stock / zutat.perCycle) {
+					zutat = { stock: da, perCycle: posten.quantity };
+				}
+			}
+			handwerke.push({ vorlage, bestand, zutat });
+		}
+		const jetzt: number = tick ?? (await worldService.currentTick());
+		const erwachsene: number =
+			handwerke.length === 0
+				? 0
+				: await Character.count({
+						where: {
+							RegionId: regionId,
+							deathTick: null,
+							birthTick: { [Op.lte]: jetzt - yearsToTicks(AGE_OF_MAJORITY) }
+						}
+					});
+		return { erwachsene, handwerke };
+	})();
+	if (tick !== undefined) handwerksSpeicher = { schluessel, lage };
+	return lage;
+}
+
+/** Was das Material für einen neuen Betrieb dieser Art noch kostet, über das Vorhandene hinaus. */
+async function zweiterBetriebMaterial(
+	optionId: number,
+	besitz: Besitz,
+	baustoff: Nachschlag['baustoff']
+): Promise<number> {
+	const vorlage = buildingService.getBuildingOption(optionId);
+	if (!vorlage) return Infinity;
+	const bedarf: MaterialNeed[] = vorlage.recipes?.some((rezept) =>
+		producesBuildingMaterial(rezept.outputItemId)
+	)
+		? []
+		: materialFor(levelOf(vorlage, 1).price, vorlage.type);
+	return restkosten(besitz, baustoff, bedarf);
+}
+
+/**
+ * **Lohnt einem Werkstattbesitzer ein Grundstück?** (0.15.0) Für die Versteigerung: Er bietet,
+ * wenn ein zweiter Betrieb in Frage kommt und er ihn samt Boden bezahlen kann.
+ */
+export async function zweiterBetriebFuer(characterId: string, regionId: string): Promise<boolean> {
+	const person = await Character.findByPk(characterId);
+	if (!person || !isEnterprising(person.dataValues)) return false;
+	const haeuser = await buildingService.getBuildingsInRegion(regionId);
+	const nachschlag = nachschlagFuer(characterId, regionId, haeuser);
+	const wahl = await zweiterBetrieb(haeuser, regionId, nachschlag);
+	if (!wahl) return false;
+	const brotpreis: number = getItemTemplate('BREAD')!.basePrice;
+	const kosten: number =
+		PLOT_PRICE +
+		(await zweiterBetriebMaterial(wahl.optionId, nachschlag.besitz, nachschlag.baustoff));
+	return person.dataValues.money - desiredReserve(person.dataValues, brotpreis) >= kosten;
 }
 
 /**

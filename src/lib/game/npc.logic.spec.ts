@@ -62,6 +62,7 @@ function zufrieden(werte: Partial<NpcState> = {}): NpcState {
 		upgradeMaterialMissing: false,
 		upgradeMaterialPrice: null,
 		upgradeMaterialCost: null,
+		secondWorkshop: false,
 		canCraft: false,
 		inputPrice: null,
 		craftBeforeHarvest: false,
@@ -355,13 +356,11 @@ describe('Was ein NPC tut', () => {
 				expect(idleReason(gruender(nichtsZuBauen))).toBe('CONTENT');
 			});
 
-			it('kauft auf Vorrat, wer ihn halten kann, und spart nicht darauf (0.8.2)', () => {
-				// 76 Münzen, Rücklage 36, Grundstück 40: Es bleibt nichts übrig.
-				expect(decideNpcAction(gruender({ ...ohneMaterial, landReserve: 40 }))).not.toBe(
-					'BUY_PLOT'
-				);
+			it('kauft keinen Boden auf Vorrat, auch nicht, wer ihn halten könnte (0.15.0)', () => {
+				// Bis 0.15.0 kaufte er hier: In Grünau lagen so 21 Plätze leer, deren Besitzer
+				// nichts darauf vorhatten.
 				const wohlhabend = gruender({ ...ohneMaterial, money: 36 + 40 + 40, landReserve: 40 });
-				expect(decideNpcAction(wohlhabend)).toBe('BUY_PLOT');
+				expect(decideNpcAction(wohlhabend)).not.toBe('BUY_PLOT');
 				expect(savingsTarget(wohlhabend)).toBeNull();
 			});
 
@@ -879,6 +878,58 @@ describe('Was ein NPC tut', () => {
 				...werte
 			});
 		}
+
+		it('baut kein Haus, solange erst etwas zu reparieren ist (0.15.0)', () => {
+			// Das Material, das „nicht fehlt", ist dann das Brett für die Reparatur — nicht die
+			// vier Bretter fürs Haus.
+			const baecker = zufrieden({
+				isMarried: true,
+				ownsHome: false,
+				homePrice: 100,
+				hasFreePlot: true,
+				materialMissing: false,
+				repairNeeded: true,
+				// Die Reparatur kann er sich heute nicht leisten — sie fällt also durch.
+				repairCost: 1_000_000
+			});
+			expect(decideNpcAction(baecker)).not.toBe('BUILD_HOME');
+			expect(decideNpcAction({ ...baecker, repairNeeded: false })).toBe('BUILD_HOME');
+		});
+
+		describe('und gründet einen zweiten Betrieb (0.15.0)', () => {
+			// Schon ausgebaut, sonst ginge der Ausbau vor.
+			const gruender = (werte: Partial<NpcState> = {}): NpcState =>
+				meister({
+					workshopUpgradePrice: null,
+					secondWorkshop: true,
+					workshopPrice: 210,
+					plotPrice: 40,
+					...werte
+				});
+
+			it('kauft erst den Boden, dann das Material, dann baut er', () => {
+				expect(decideNpcAction(gruender())).toBe('BUY_PLOT');
+				expect(
+					decideNpcAction(
+						gruender({
+							hasFreePlot: true,
+							workshopMaterialMissing: true,
+							workshopMaterialPrice: 6
+						})
+					)
+				).toBe('BUY_WORKSHOP_MATERIAL');
+				expect(decideNpcAction(gruender({ hasFreePlot: true }))).toBe('BUILD');
+			});
+
+			it('arbeitet weiter, wenn kein zweiter Betrieb in Frage kommt', () => {
+				expect(decideNpcAction(gruender({ secondWorkshop: false }))).toBe('CRAFT');
+			});
+
+			it('und nur, wer unternehmend ist', () => {
+				const gemuetlich = gruender({ personality: anlagen({ ambition: -50, diligence: -50 }) });
+				expect(decideNpcAction(gemuetlich)).toBe('CRAFT');
+			});
+		});
 
 		it('vergrößert die Werkstatt, ehe es in ihr weitergeht', () => {
 			// Die Stelle vor `CRAFT` ist die einzige, die ein laufender Betrieb je

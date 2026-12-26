@@ -72,6 +72,7 @@ function lage(werte: Partial<NpcState> = {}): NpcState {
 		upgradeMaterialMissing: false,
 		upgradeMaterialPrice: null,
 		upgradeMaterialCost: null,
+		secondWorkshop: false,
 		canCraft: false,
 		inputPrice: null,
 		craftBeforeHarvest: false,
@@ -356,16 +357,15 @@ describe('idleDetail (0.8.3)', () => {
 			);
 		});
 
-		it('nicht baubar und keine Rücklage für Land auf Vorrat', () => {
+		it('nicht baubar — und auf Vorrat kauft seit 0.15.0 niemand', () => {
 			const zustand = ohneWerkstatt({
 				plotPrice: 40,
 				workshopMaterialMissing: true,
 				workshopMaterialPrice: null,
-				workshopMaterialMissingItem: 'IRON',
-				landReserve: Number.POSITIVE_INFINITY
+				workshopMaterialMissingItem: 'IRON'
 			});
 			expect(idleDetail(zustand, 'CONTENT')).toBe(
-				'verheiratet, Werkstatt Mühle: IRON nicht am Markt, Rücklage reicht nicht für Land auf Vorrat'
+				'verheiratet, Werkstatt Mühle: IRON nicht am Markt'
 			);
 		});
 	});

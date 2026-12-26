@@ -86,3 +86,79 @@ export function inputPurchase(lage: {
 		)
 	);
 }
+
+// --- Der zweite Betrieb (0.15.0) ------------------------------------------------------
+
+/**
+ * Unter welchem Bestand ein Erzeugnis einen zweiten Betrieb rechtfertigt. Höher als
+ * `SCARCE_BELOW`, weil es hier nicht um den nächsten Handgriff geht, sondern um eine Werkstatt,
+ * die jahrelang laufen soll: Ein Dutzend Tränke für achtzig Leute ist kein Markt, der satt ist.
+ */
+export const SECOND_WORKSHOP_BELOW = 25;
+
+/**
+ * **Für wie viele Erwachsene ein Betrieb jeder Art reicht** (0.15.0). Ohne diese Grenze gründete
+ * jeder Reiche dasselbe: Im ersten Messlauf standen nach 500 Ticks elf Alchemistenküchen in einer
+ * Stadt von achtzig Leuten, die Kräuter waren aufgebraucht, und die Küchen zahlten keinen Lohn
+ * mehr. Ein knapper Trank bleibt knapp, solange ihn jemand kauft — die Knappheit allein sagt
+ * nicht, wann genug Betriebe da sind.
+ *
+ * **Gezählt werden Erwachsene**, denn sie sind die Kundschaft. Mit allen Einwohnern trug eine
+ * Stadt von hundert Leuten drei Küchen, und die zahlten im Messlauf 138-mal keinen Lohn.
+ */
+export const ADULTS_PER_WORKSHOP = 40;
+
+/** Wie viele Betriebe einer Art eine Stadt mit so vielen Erwachsenen trägt — mindestens einen. */
+export function workshopsSupported(adults: number): number {
+	return Math.max(1, Math.ceil(adults / ADULTS_PER_WORKSHOP));
+}
+
+export interface SecondWorkshopOption {
+	optionId: number;
+	price: number;
+	/** Wie viel vom Erzeugnis in der Stadt zu haben ist; bei mehreren das knappste. */
+	stock: number;
+	/** Wie viel von der knappsten Zutat in der Stadt liegt. */
+	inputStock: number;
+	/** Was ein Durchgang davon braucht. */
+	inputPerCycle: number;
+	/** Seine Stufe im Handwerk. */
+	skill: number;
+	/** Baut schon jemand in der Stadt an genau so einem? */
+	underConstruction: boolean;
+	/** Wie viele Betriebe dieser Art in der Stadt schon in Bürgerhand sind. */
+	existing: number;
+}
+
+/**
+ * **Welchen zweiten Betrieb einer gründet — wenn überhaupt** (0.15.0, Punkt 117).
+ *
+ * Bis hierher baute eine Werkstatt nur, wer keine hatte, und nur ein Handwerk, das in der Stadt
+ * fehlte oder dessen Ware knapp war. Wer Geld und Unternehmungsgeist hatte, saß deshalb darauf:
+ * In Grünau besaßen im Dezember 2026 fünf Leute zusammen über 5000 Münzen, und daneben lagen
+ * 4800 Kräuter am Markt und zwölf Tränke.
+ *
+ * In Frage kommt ein Betrieb, wenn
+ *
+ * - **seine Ware knapp ist** — sonst baute er den Nachbarn um ihr Auskommen,
+ * - **es die Zutat gibt**, für mehrere Durchgänge — sonst stünde der neue Betrieb still,
+ * - **noch niemand an einem baut** — sonst gründeten in derselben Stunde alle Reichen dasselbe,
+ * - **die Stadt noch einen trägt** (`workshopsSupported`).
+ *
+ * Unter denen gewinnt, was er kann, dann was am knappsten ist, dann was am wenigsten kostet.
+ */
+export function chooseSecondWorkshop(
+	options: readonly SecondWorkshopOption[],
+	adults: number
+): SecondWorkshopOption | undefined {
+	const grenze: number = workshopsSupported(adults);
+	return options
+		.filter(
+			(o) =>
+				!o.underConstruction &&
+				o.existing < grenze &&
+				o.stock < SECOND_WORKSHOP_BELOW &&
+				o.inputStock >= o.inputPerCycle * INPUT_CYCLES
+		)
+		.sort((a, b) => b.skill - a.skill || a.stock - b.stock || a.price - b.price)[0];
+}
