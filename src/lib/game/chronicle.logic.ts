@@ -51,7 +51,10 @@ export const EVENT_KINDS = [
 	// **Wer von außerhalb kommt** (5.24). Ein Fremder, der ankommt, ist ein Ereignis: Nach
 	// fünf Generationen heißt sonst jeder Müller oder Schmied, und niemand sähe, woher das
 	// Handwerk kam, das die Stadt plötzlich hat.
-	'ARRIVED'
+	'ARRIVED',
+	// **Ein neuer Ort** (0.16.0): Wer ein Dorf gründet, schreibt die erste Zeile seiner
+	// Chronik — und eine in die der Stadt, die er verlässt.
+	'VILLAGE_FOUNDED'
 ] as const;
 
 export type EventKind = (typeof EVENT_KINDS)[number];

@@ -20,11 +20,20 @@ export interface RegionAttributes {
 	lastTaxDue: number | null;
 	/** Was davon nicht einzutreiben war (0.10.0) — der Maßstab für ein knappes Jahr. */
 	lastTaxShortfall: number | null;
+	/** Wer den Ort gegründet hat (0.16.0) — leer bei allem, was seit Weltbeginn steht. */
+	FounderCharacterId: string | null;
+	/** Wann er gegründet wurde (0.16.0). */
+	foundedTick: number | null;
 }
 
 export type RegionCreationAttributes = Optional<
 	RegionAttributes,
-	'treasury' | 'lastTaxTick' | 'lastTaxDue' | 'lastTaxShortfall'
+	| 'treasury'
+	| 'lastTaxTick'
+	| 'lastTaxDue'
+	| 'lastTaxShortfall'
+	| 'FounderCharacterId'
+	| 'foundedTick'
 >;
 
 export function convertToRegion(attributes: RegionAttributes): Region {

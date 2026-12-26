@@ -183,6 +183,10 @@ function satz(entry: ChronicleLine): string {
 			return entry.detail
 				? `${wer} ist in der Stadt angekommen und bringt ein Handwerk mit: ${fach(entry.detail)}.`
 				: `${wer} ist in der Stadt angekommen.`;
+		case 'VILLAGE_FOUNDED':
+			// `detail` trägt den Namen des Dorfes — in der Chronik der alten Stadt steht sonst
+			// nur, dass jemand gegangen ist.
+			return `${wer} hat das Dorf ${entry.detail ?? 'unbekannt'} gegründet.`;
 		case 'PLOT_GIVEN_UP':
 			return `${wer} hat das Grundstück ${entry.detail ?? 'unbekannt'} aufgegeben.`;
 		case 'PLOT_BOUGHT':

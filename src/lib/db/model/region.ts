@@ -17,7 +17,10 @@ export const Region: ModelStatic<Model<RegionAttributes, RegionCreationAttribute
 			treasury: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
 			lastTaxTick: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
 			lastTaxDue: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
-			lastTaxShortfall: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null }
+			lastTaxShortfall: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null },
+			// Wer den Ort gegründet hat und wann (0.16.0, Migration 0036).
+			FounderCharacterId: { type: DataTypes.STRING, allowNull: true, defaultValue: null },
+			foundedTick: { type: DataTypes.INTEGER, allowNull: true, defaultValue: null }
 		},
 		{ timestamps: true }
 	);

@@ -1664,6 +1664,32 @@ Grünau ist jetzt der Datensatz `GRUENAU`, angelegt von `seedCity`; der Takt geh
   es die erste Zeit übersteht) → Gründen als Handlung → Reisen und Umziehen (41) → Handel durch
   Mitnehmen. Neue Spieler beginnen vorerst weiter in Grünau.
 
+**Ein Dorf gründen, gebaut mit 0.16.0 (26.12.2026)** — der erste Schritt der Reihenfolge, vorerst
+nur für Spieler. Auf der Karte sind freie Plätze gestrichelt umrandet; wer einen wählt und einen
+Namen gibt, gründet dort (`village.logic.ts`, `villageService.ts`):
+
+- **Der Platz:** Mitte und erster Ring frei und auf der Karte, kein Wasser, mindestens drei
+  Kacheln bis zur nächsten Stadtkachel.
+- **Was es kostet:** 200 Münzen in die Dorfkasse; dazu muss man 10 Brote und 4 Bretter (eine
+  Kate) dabeihaben. Einmal im Leben (`regions.FounderCharacterId`, Migration 0036).
+- **Was entsteht:** ein Dorf aus derselben Blaupause wie Grünau (`seedCity`) — Dorfplatz mit vier
+  Grundstücken, Rathaus und Markt darauf, der dritte Platz gehört dem Gründer; im Ring ein Acker
+  (Korn, zwei Flächen) und ein Wald. Keine Schmiede, keine Unterkunft, kein Waisenhaus.
+- **Wer mitzieht:** Ehepartner und Kinder unter sechzehn. Eine Anstellung in der alten Stadt
+  endet, das Dach dort auch; Haus und Betriebe bleiben dem Gründer.
+- **Der Gründer ist Schulze**, eine volle Amtszeit lang, danach wird gewählt.
+- In beiden Chroniken steht die Gründung (`VILLAGE_FOUNDED`).
+
+**Eine Kontrollrunde** (Probe mit Gründerin als untätigem Spieler, NPC-Ehemann und Kind, 300
+Ticks nach 200 Ticks Grünau): Alle drei leben am Ende, gegessen wird regelmäßig, nach dem
+Proviant kaufen sie Brot nach, und nach fünf Jahren wählt das Dorf. **Offen:** Nach 300 Ticks hat
+die Familie kein Haus — die Gründerin tut als untätiger Spieler nichts, und der Ehemann kaufte den
+vierten Platz und baute darauf eine Werkstatt statt eines Hauses. Ungeprüft, woher das
+nachgekaufte Brot kam; einen Bäcker gibt es im Dorf nicht.
+
+**Als Nächstes:** Freiwillige, die mitziehen; NPCs, die selbst gründen; dann Reisen (41) und
+Handel durch Mitnehmen.
+
 **Offen für die echte zweite Stadt:** wo neue Spieler anfangen (Punkt 49), Reisen (41) und
 Verbindungen zwischen Städten — `umlandOf` schließt Städte als Umland bereits aus.
 

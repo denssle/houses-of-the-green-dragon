@@ -170,6 +170,17 @@ test.describe.serial('Ein Leben von vorn', () => {
 		await expect(page.getByText(/gekauft/).first()).toBeVisible();
 	});
 
+	test('zeigt auf der Karte, wo man ein Dorf gründen kann (0.16.0)', async () => {
+		await page.goto(BASIS + '/map');
+		await expect(page.getByRole('heading', { name: 'Ein Dorf gründen' })).toBeVisible();
+
+		// Ein Platz lässt sich wählen; gründen geht mit den paar Münzen eines Neulings nicht.
+		await page.locator('svg polygon.platz').first().click();
+		await expect(page.getByLabel('Name des Dorfes')).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Hier gründen' })).toBeDisabled();
+		await expect(page.getByText(/Münzen: \d+ von 200/)).toBeVisible();
+	});
+
 	test('meldet ab und lässt die Chronik trotzdem offen', async () => {
 		await page.goto(BASIS + '/');
 		await page.getByRole('button', { name: 'Abmelden' }).click();

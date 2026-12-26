@@ -1,8 +1,19 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import type { Terrain } from '$lib/db/attributes/enums';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
+
+	/** Wo man gründen kann (0.16.0) — nur für Angemeldete. */
+	const plaetze = $derived(new Set((data.founding?.sites ?? []).map((p) => `${p.q},${p.r}`)));
+	let gewaehlt: { q: number; r: number } | null = $state(null);
+	let dorfname: string = $state('');
+
+	function waehle(q: number, r: number): void {
+		if (!plaetze.has(`${q},${r}`)) return;
+		gewaehlt = gewaehlt?.q === q && gewaehlt?.r === r ? null : { q, r };
+	}
 
 	/** Spitze oben: So liegen die Reihen waagerecht, wie man eine Landkarte liest. */
 	const GROESSE = 18;
@@ -70,10 +81,21 @@
 		{#each data.tiles as kachel (`${kachel.q},${kachel.r}`)}
 			<polygon
 				class="kachel"
+				class:platz={plaetze.has(`${kachel.q},${kachel.r}`)}
 				points={ecken(kachel.q, kachel.r)}
 				fill={ARTEN[kachel.terrain].farbe}
 				stroke={kachel.region ? '#4a3b2a' : '#ffffff'}
 				stroke-width={kachel.region ? 1.5 : 0.6}
+				role="button"
+				tabindex={plaetze.has(`${kachel.q},${kachel.r}`) ? 0 : -1}
+				aria-disabled={!plaetze.has(`${kachel.q},${kachel.r}`)}
+				onclick={() => waehle(kachel.q, kachel.r)}
+				onkeydown={(ereignis) => {
+					if (ereignis.key === 'Enter' || ereignis.key === ' ') {
+						ereignis.preventDefault();
+						waehle(kachel.q, kachel.r);
+					}
+				}}
 			>
 				<title>
 					{kachel.region ? `${kachel.region.name} — ` : ''}{ARTEN[kachel.terrain]
@@ -90,6 +112,15 @@
 				/>
 			{/if}
 		{/each}
+		{#if gewaehlt}
+			<polygon
+				points={ecken(gewaehlt.q, gewaehlt.r)}
+				fill="none"
+				stroke="#7a2e1d"
+				stroke-width="2.5"
+				pointer-events="none"
+			/>
+		{/if}
 		{#each staedte as stadt (stadt.region!.id)}
 			{@const p = mitte(stadt.q, stadt.r)}
 			<circle cx={p.x} cy={p.y} r={GROESSE / 3} fill="#7a2e1d" />
@@ -122,5 +153,71 @@
 			<span class="inline-block h-3 w-3 rounded-sm" style="background: #8f8475"></span>
 			bebaut (je dunkler, desto voller)
 		</li>
+		{#if data.founding}
+			<li class="flex items-center gap-1">
+				<span class="inline-block h-3 w-3 rounded-sm border border-dashed border-[#7a2e1d]"></span>
+				hier ließe sich ein Dorf gründen
+			</li>
+		{/if}
 	</ul>
+
+	{#if data.founding}
+		{@const f = data.founding}
+		<h3 class="mt-6">Ein Dorf gründen</h3>
+		{#if form?.founded}
+			<p><b>{form.founded} ist gegründet.</b> Du bist dort jetzt Schulze — bau dir dein Haus.</p>
+		{:else}
+			<p>
+				<small>
+					Wer gründet, legt {f.needs.money} Münzen in die Dorfkasse, nimmt {f.needs.bread} Brote Proviant
+					und {f.needs.planks} Bretter fürs erste Haus mit und wird Schulze. Ehepartner und kleine Kinder
+					ziehen mit, eine Anstellung in der alten Stadt endet. Das tut man einmal im Leben.
+				</small>
+			</p>
+			{#if f.status}
+				<ul class="text-sm">
+					<li>
+						Münzen: {f.status.money} von {f.needs.money}{f.status.money >= f.needs.money
+							? ' ✓'
+							: ''}
+					</li>
+					<li>
+						Brot: {f.status.bread} von {f.needs.bread}{f.status.bread >= f.needs.bread ? ' ✓' : ''}
+					</li>
+					<li>
+						Bretter: {f.status.planks} von {f.needs.planks}{f.status.planks >= f.needs.planks
+							? ' ✓'
+							: ''}
+					</li>
+				</ul>
+			{/if}
+			{#if f.sites.length === 0}
+				<p><i>Auf der Karte ist kein Platz mehr frei.</i></p>
+			{:else if !gewaehlt}
+				<p><i>Klick auf eine gestrichelt umrandete Kachel, um den Platz zu wählen.</i></p>
+			{:else}
+				<form method="POST" action="?/found" use:enhance class="flex flex-wrap items-end gap-2">
+					<input type="hidden" name="q" value={gewaehlt.q} />
+					<input type="hidden" name="r" value={gewaehlt.r} />
+					<label class="flex flex-col text-sm">
+						Name des Dorfes
+						<input name="name" bind:value={dorfname} maxlength="30" required class="border px-1" />
+					</label>
+					<button type="submit" disabled={!!f.status?.problem}>Hier gründen</button>
+				</form>
+			{/if}
+			{#if form?.message}
+				<p class="text-red-800">{form.message}</p>
+			{/if}
+		{/if}
+	{/if}
 {/if}
+
+<style>
+	.platz {
+		cursor: pointer;
+		stroke: #7a2e1d;
+		stroke-dasharray: 3 2;
+		stroke-width: 1.2;
+	}
+</style>
